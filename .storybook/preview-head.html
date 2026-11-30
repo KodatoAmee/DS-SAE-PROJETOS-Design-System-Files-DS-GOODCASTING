@@ -1,3 +1,32 @@
+<script>
+  (function () {
+    var theme = "light";
+    try {
+      var globals = new URLSearchParams(window.location.search).get("globals") || "";
+      globals.split(";").forEach(function (pair) {
+        var i = pair.indexOf(":");
+        if (i > 0 && pair.slice(0, i) === "theme") theme = pair.slice(i + 1) === "dark" ? "dark" : "light";
+      });
+    } catch (e) {}
+    var root = document.documentElement;
+    root.setAttribute("data-theme", theme);
+    root.style.backgroundColor = "var(--gc-base, " + (theme === "dark" ? "#000000" : "#ffffff") + ")";
+  })();
+</script>
+<style>
+  html[data-theme="dark"] .sb-preparing-story,
+  html[data-theme="dark"] .sb-preparing-docs,
+  html[data-theme="dark"] .sb-previewBlock,
+  html[data-theme="dark"] .sb-argstableBlock-body td {
+    background-color: var(--gc-base, #000000);
+  }
+  html[data-theme="dark"] .sb-previewBlock_icon {
+    background: #2c2c2c;
+  }
+  html[data-theme="dark"] .sb-argstableBlock-body tr:not(:first-child) {
+    border-top-color: #2c2c2c;
+  }
+</style>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Bodoni+Moda:wght@400;500;600;700&display=swap" rel="stylesheet" />

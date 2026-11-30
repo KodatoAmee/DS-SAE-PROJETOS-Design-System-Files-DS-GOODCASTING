@@ -99,7 +99,7 @@ Com Tailwind v4 no app, use o `theme.css` no lugar do `styles.css` (ele já impo
 1. **O tema vai no `<html>`:** `<html data-theme="light">` ou `<html data-theme="dark">`. Sem o atributo vale o claro. O tema é escolha do app: o DS não segue `prefers-color-scheme` sozinho.
 2. **Sem piscar o claro:** grave o `data-theme` já no HTML inicial, no servidor ou num script inline no `<head>` (exemplo abaixo). Aplicado só depois do JS do app, a página abre clara e troca.
 3. **Ilha de tema:** um `data-theme` em outro elemento troca o tema só ali dentro. Tokens e `color-scheme` (barra de rolagem, lista do `<select>`) seguem o `[data-theme]` mais próximo.
-4. **Portais herdam o tema:** `Modal`, `Drawer`, `MenuDrawer` e `ToastProvider` vão por portal para o `<body>`, mas repetem o tema do lugar onde estão na árvore: abertos numa ilha escura, saem escuros. A prop `container` muda onde o portal é montado, não o tema. Exemplo em Fundações › Tema.
+4. **Portais e tema:** `Modal`, `Drawer`, `MenuDrawer` e `ToastProvider` vão por portal para o `<body>`. Modal, Drawer e MenuDrawer repetem o tema do lugar onde estão na árvore: abertos numa ilha escura, saem escuros. O `ToastProvider` usa o tema da página (`<html>`, depois `<body>`, depois o ancestral temático mais externo), porque flutua sobre a página sem backdrop. A prop `container` muda onde o portal é montado, não o tema. Exemplo em Fundações › Tema.
 
 ```html
 <!-- No <head>, antes do CSS e do JS do app: o tema salvo vale já na primeira pintura. -->

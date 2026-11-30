@@ -82,13 +82,14 @@ export function Modal({
   const descriptionId = useId();
   const close = () => setOpen(false);
 
-  useOverlay({ active: open, panelRef, onDismiss: close, initialFocusRef });
   // O portal sai da árvore: a âncora fica no lugar do Modal e a raiz do portal repete o tema da ilha.
-  const { anchorRef, theme } = usePortalTheme(open);
+  // `ready`: o portal só entra depois da montagem, para o HTML do servidor casar com o 1º render.
+  const { anchorRef, theme, ready } = usePortalTheme(open);
+  useOverlay({ active: open && ready, panelRef, onDismiss: close, initialFocusRef });
 
-  if (!open || typeof document === "undefined") return null;
+  if (!open) return null;
 
-  const portal = createPortal(
+  const portal = ready && createPortal(
     <div data-theme={theme} className="fixed inset-0 z-overlay flex items-center justify-center p-4">
       <div
         aria-hidden

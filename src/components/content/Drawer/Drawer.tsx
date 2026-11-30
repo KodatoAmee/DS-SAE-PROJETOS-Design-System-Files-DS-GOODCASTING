@@ -118,13 +118,14 @@ export function Drawer({
     if (open) setOpen(false);
   };
 
-  useOverlay({ active: open && present, panelRef, onDismiss: close, initialFocusRef });
   // O portal sai da árvore: a âncora fica no lugar do Drawer e a raiz do portal repete o tema da ilha.
-  const { anchorRef, theme } = usePortalTheme(present);
+  // `ready`: o portal só entra depois da montagem, para o HTML do servidor casar com o 1º render.
+  const { anchorRef, theme, ready } = usePortalTheme(present);
+  useOverlay({ active: open && present && ready, panelRef, onDismiss: close, initialFocusRef });
 
-  if (!present || typeof document === "undefined") return null;
+  if (!present) return null;
 
-  const portal = createPortal(
+  const portal = ready && createPortal(
     <div data-theme={theme} className="fixed inset-0 z-overlay" data-state={open ? "open" : "closed"}>
       <div
         aria-hidden

@@ -41,9 +41,9 @@ const meta = {
         component: `
 **Tema da página.** O tema vai no \`<html>\` (\`data-theme="light"\` ou \`"dark"\`). Os tokens semânticos (\`base\`, \`surface\`, \`content\`, \`overlay\`…) e o \`color-scheme\` saem do \`[data-theme]\` mais próximo.
 
-**Ilha de tema.** Um bloco com \`data-theme\` próprio (\`<div data-theme="dark">\` numa página clara, ou o inverso) troca o tema só ali dentro. Modal, Drawer, MenuDrawer e Toast vão por portal para o \`<body>\`, fora da ilha; mesmo assim seguem a ilha: cada um lê o \`data-theme\` do ancestral mais próximo do lugar onde está na árvore (\`usePortalTheme\`, em \`src/lib/overlay.ts\`) e o repete na raiz do portal. Aberto numa ilha escura, o diálogo sai escuro (painel preto, texto branco, véu \`overlay\` do escuro); numa ilha clara, sai claro.
+**Ilha de tema.** Um bloco com \`data-theme\` próprio (\`<div data-theme="dark">\` numa página clara, ou o inverso) troca o tema só ali dentro. Modal, Drawer, MenuDrawer e Toast vão por portal para o \`<body>\`, fora da ilha. Modal, Drawer e MenuDrawer seguem a ilha: cada um lê o \`data-theme\` do ancestral mais próximo do lugar onde está na árvore (\`usePortalTheme\`, em \`src/lib/overlay.ts\`) e o repete na raiz do portal. Aberto numa ilha escura, o diálogo sai escuro (painel preto, texto branco, véu \`overlay\` do escuro); numa ilha clara, sai claro. O Toast é a exceção: flutua sobre a página, sem backdrop, e por isso segue o tema da página (\`data-theme\` do \`<html>\`, depois do \`<body>\`, depois do ancestral temático mais externo); só usa o da ilha quando a página não tem tema.
 
-**\`container\`.** Os quatro aceitam \`container\` para mudar onde o portal é montado. O tema continua sendo o da ilha onde o componente está, não o do contêiner.
+**\`container\`.** Os quatro aceitam \`container\` para mudar onde o portal é montado. Isso não muda o tema: Modal, Drawer e MenuDrawer seguem a ilha onde o componente está, e o Toast segue a página, não o contêiner.
 
 **Como testar.** Abra cada sobreposição nas duas ilhas e troque o tema na barra: a ilha do mesmo tema da página e a do tema oposto se comportam igual. Foco preso (Tab e Shift+Tab), Escape, devolução do foco ao botão e trava de scroll valem nos dois temas.
         `,
@@ -93,7 +93,7 @@ function Ilha({
             Ilha {nome}
           </h2>
           <p className="pt-1 text-body font-normal text-content-mid">
-            <code>{`data-theme="${theme}"`}</code> neste bloco. O que abrir daqui sai no tema {nome}.
+            <code>{`data-theme="${theme}"`}</code> neste bloco. Modal, Drawer e MenuDrawer abertos daqui saem no tema {nome}; o Toast sai no tema da página.
           </p>
         </header>
         {children}

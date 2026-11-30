@@ -79,7 +79,7 @@ O tema vai no `<html>`: `<html data-theme="light">` ou `<html data-theme="dark">
 
 - **Sem piscar o claro.** Grave o `data-theme` já no HTML inicial: no servidor (SSR) ou num script inline no `<head>`, antes do CSS e do JS do app. Aplicado só depois da hidratação, a página abre clara e troca.
 - **Ilha de tema.** Um `data-theme` em outro elemento troca o tema só ali dentro. Tokens e `color-scheme` (barra de rolagem, lista nativa do `<select>`) seguem o `[data-theme]` mais próximo.
-- **Portais.** `Modal`, `Drawer`, `MenuDrawer` e `ToastProvider` vão por portal para o `<body>`, mas repetem o tema do lugar onde estão na árvore (`usePortalTheme`): abertos numa ilha escura, saem escuros. `container` muda onde o portal é montado, não o tema.
+- **Portais.** `Modal`, `Drawer`, `MenuDrawer` e `ToastProvider` vão por portal para o `<body>`. Modal, Drawer e MenuDrawer repetem o tema do lugar onde estão na árvore (`usePortalTheme`): abertos numa ilha escura, saem escuros. O `ToastProvider` usa o tema da página (`data-theme` do `<html>`, depois do `<body>`, depois do ancestral temático mais externo), porque flutua sobre a página sem backdrop; só sem tema de página cai no da ilha. `container` muda onde o portal é montado, não o tema.
 - **Escuro = espelho do claro.** Não escreva cor por tema no app: os tokens semânticos (`bg-base`, `text-content`, `border-line-field`…) já trocam. A variante `dark:` do Tailwind segue o sistema operacional, não o `data-theme`; não use.
 
 ```html

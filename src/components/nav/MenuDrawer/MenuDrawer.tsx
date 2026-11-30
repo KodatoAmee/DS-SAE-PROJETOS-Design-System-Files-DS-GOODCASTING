@@ -151,7 +151,8 @@ export function MenuDrawer({
   const returnFocusRef = useRef<HTMLElement | null>(null);
   const titleId = useId();
   // O portal sai da árvore: a âncora fica no lugar do MenuDrawer e o wrapper repete o tema da ilha.
-  const { anchorRef, theme } = usePortalTheme(mounted);
+  // `ready`: o portal só entra depois da montagem, para o HTML do servidor casar com o 1º render.
+  const { anchorRef, theme, ready } = usePortalTheme(mounted);
 
   // Monta, anima a entrada (2 frames) e desmonta após a saída.
   useEffect(() => {
@@ -180,8 +181,8 @@ export function MenuDrawer({
 
   // Foco inicial no botão Fechar.
   useEffect(() => {
-    if (mounted && isOpen) closeRef.current?.focus();
-  }, [mounted, isOpen]);
+    if (mounted && ready && isOpen) closeRef.current?.focus();
+  }, [mounted, ready, isOpen]);
 
   // Entra na pilha compartilhada e bloqueia o scroll do body enquanto aberto.
   const tokenRef = useRef<OverlayToken | null>(null);
@@ -236,7 +237,7 @@ export function MenuDrawer({
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [isOpen, setOpen]);
 
-  if (!mounted || typeof document === "undefined") return null;
+  if (!mounted) return null;
 
   const renderLinks = (section: MenuDrawerSection) => (
     <ul className="flex flex-col gap-1">
@@ -263,7 +264,7 @@ export function MenuDrawer({
     </ul>
   );
 
-  const portal = createPortal(
+  const portal = ready && createPortal(
     // `contents`: o wrapper não gera caixa; só leva o tema (variáveis e `color-scheme`) aos dois filhos.
     <div data-theme={theme} className="contents">
       <div

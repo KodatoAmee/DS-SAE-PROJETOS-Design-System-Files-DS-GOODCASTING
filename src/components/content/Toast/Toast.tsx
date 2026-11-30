@@ -167,8 +167,10 @@ export interface ToastProviderProps {
   /** Rótulo da região de notificações. */
   label?: string;
   /**
-   * Destino do portal. Padrão `document.body`. O tema das mensagens continua sendo o do
-   * `[data-theme]` mais próximo do lugar onde o provider está na árvore (ilha de tema).
+   * Destino do portal. Padrão `document.body`. O tema das mensagens é o da PÁGINA (`data-theme`
+   * do `<html>`, do `<body>` ou do ancestral temático mais externo), porque o toast fica fixo no
+   * viewport sobre o fundo da página, sem backdrop. Sem tema de página, usa o `[data-theme]` mais
+   * próximo do provider (ilha de tema).
    */
   container?: Element | null;
 }
@@ -263,8 +265,9 @@ export function ToastProvider({
     if (mounted) setReady(true);
   }, [mounted]);
 
-  // O portal sai da árvore: a âncora fica no lugar do provider e a região repete o tema da ilha.
-  const { anchorRef, theme } = usePortalTheme(mounted);
+  // Toast é fixo no viewport, sobre o fundo da PÁGINA e sem backdrop: a região usa o tema da página
+  // (`source: "page"`), não o da ilha onde o provider está. Sem tema de página, cai no da ilha.
+  const { anchorRef, theme } = usePortalTheme(mounted, "page");
 
   const regionRef = useRef<HTMLElement>(null);
   /** Elemento focado antes de o foco entrar na região (para onde ele volta). */
