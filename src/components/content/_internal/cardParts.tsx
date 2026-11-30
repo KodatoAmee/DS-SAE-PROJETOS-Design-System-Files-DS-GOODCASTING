@@ -69,10 +69,13 @@ export function SaveToggle({
       )}
     >
       {saved ? (
-        /* Salvo: miolo Azul Tiffany (`brand`) e contorno Tiffany Link (`tiffany-link`), mesma forma do Circum Heart. */
+        /* Salvo: miolo Azul Tiffany (`brand`) e contorno `brand-text`, mesma forma do Circum Heart.
+           Claro: contorno #057571 em volta do Tiffany (o Tiffany sozinho some no branco, 1,66:1).
+           Escuro: `brand-text` é o próprio Tiffany, então contorno = miolo e o coração fica Tiffany sólido
+           de propósito (12,67:1 contra `base/90`; o contorno seria redundante). */
         <svg aria-hidden focusable="false" viewBox="0 0 24 24" width={20} height={20} className="shrink-0">
           <path className="fill-brand" d={heartInner} />
-          <path className="fill-tiffany-link" d={heartOutline} />
+          <path className="fill-brand-text" d={heartOutline} />
         </svg>
       ) : (
         <Icon name="heart" size={20} />

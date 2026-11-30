@@ -145,7 +145,10 @@ export function Pagination({
             const isCurrent = n === current;
             return (
               <li key={n}>
-                {/* Alvo 24x24; pílula 18x6px (largura = 3x a altura), centralizada: 6px entre pílulas vizinhas. */}
+                {/* Alvo 24x24; pílula 18x6px (largura = 3x a altura), centralizada: 6px entre pílulas vizinhas.
+                    Contorno e ativa em `brand-text` (o tom de marca mais forte contra a base); hover em `brand-hover`
+                    (o tom intermediário). Claro: #057571 e #81D8D0. Escuro: #81D8D0 e #1f4f4b. Assim a ativa é a mais
+                    forte nos dois temas e hover ≠ ativa. */}
                 <PageControl
                   {...shared}
                   page={n}
@@ -156,8 +159,8 @@ export function Pagination({
                   <span
                     aria-hidden
                     className={cn(
-                      "h-1.5 w-[18px] rounded-full border border-tiffany-link transition-colors duration-200 ease-gc",
-                      isCurrent ? "bg-tiffany-link" : "bg-transparent group-hover:bg-brand",
+                      "h-1.5 w-[18px] rounded-full border border-brand-text transition-colors duration-200 ease-gc",
+                      isCurrent ? "bg-brand-text" : "bg-transparent group-hover:bg-brand-hover",
                     )}
                   />
                 </PageControl>

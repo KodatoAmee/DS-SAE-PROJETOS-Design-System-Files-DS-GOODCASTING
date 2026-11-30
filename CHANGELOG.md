@@ -20,9 +20,13 @@ Inclui quebras de compatibilidade (marcadas abaixo). Pela GOVERNANCA (Versioname
 - Tokens: preto da marca `#000000` (`black`) em `content`, `line`, `inverse` e `on-brand` no tema claro e em `on-inverse` e `on-brand` no escuro, antes `ink` `#121212`. `ink` continua `#121212`, agora só como superfície elevada do tema escuro.
 - Token `navy` (`night`): azul-noite de `#0d2b3a` para `#022330`, fundo alternativo das versões em branco do logotipo (p. 18).
 - Degradê institucional (`bg-brand-gradient`): base de `#a3a3a3` para `#9b9b9b`.
-- Assets: texto do logotipo principal de `#121212` para `#000000` (`src/assets/brand` e `.storybook/public/brand`).
-- Os SVGs de `Logo` e `Monogram` passam a ser declarados "de referência" até a marca enviar os vetores oficiais. O monograma é provisório.
-- Fundações › Marca: versões com os tons corretos (`negativa` sobre preto), ilhas de tema (`data-theme` com `text-content`) nas molduras para não virar preto sobre preto no tema escuro, X da área de proteção igual à altura do "G" (0,25 × a largura do logotipo, antes 0,14; no monograma, 0,53 × a largura), módulo de construção (p. 13) separado da área de proteção, fundos em azul-noite e azul-petróleo, área de proteção do monograma.
+- Assets: texto do logotipo principal de `#121212` para `#000000` em `src/assets/brand`. Os dois arquivos de `.storybook/public/brand`, cópias que nada referenciava, foram apagados.
+- ~~Os SVGs de `Logo` e `Monogram` são "de referência" até a marca enviar os vetores oficiais; o monograma é provisório.~~ Substituído: `Logo` e `Monogram` usam os vetores oficiais da marca (ver Adicionado e Corrigido).
+- Token `circuit` (`--gc-circuit`): de `#00FEFE` para `#00FFFF`, o valor do vetor oficial.
+- `Logo`: viewBox recortado na arte, sem margens embutidas. `LOGO_MIN_WIDTH` (120px) passa a medir a arte; a área de proteção X segue regra de layout.
+- `Logo` e `Monogram` usam os SVGs vetoriais oficiais da marca (contornados). Tons do `Logo`: `principal` = letras pretas com circuito ciano (fundo claro); `negativa` = letras brancas com circuito ciano (fundo escuro); `branco` e `preto` = uma cor só, circuito incluído.
+- `Monogram`: o padrão `variant="simbolo"` é só a pílula GD (asset recortado na pílula, ≈618×358). X da área de proteção do monograma: 58% da largura (antes 53%, com folga lateral no SVG).
+- Fundações › Marca: versões com os tons corretos (`negativa` sobre preto), ilhas de tema (`data-theme` com `text-content`) nas molduras para não virar preto sobre preto no tema escuro, X da área de proteção igual à altura do "G" (0,25 × a largura do logotipo, antes 0,14; no monograma, 0,58 × a largura), módulo de construção (p. 13) separado da área de proteção, fundos em azul-noite e azul-petróleo, área de proteção do monograma.
 - Textos de componentes, stories, docs e tokens revisados para PT-BR (logotipo, grade, arquivos, tela, Entrar; cidades brasileiras nos exemplos). A story Fundações › Grelha virou Fundações › Grade.
 - Exemplos de loja restantes (menus Mulher/Homem/Crianças, envio, devoluções, artigo) trocados por casting.
 - Ícones `menu`, `search`, `bag`, `user`, `help`, `bookmark`, `filter`, `info`, `pin`, `calendar`, `clock`, `users`, `heart` e `star` agora vêm do Circum Icons (`react-icons/ci`); `react-icons` entra como dependência e fica externo no build.
@@ -49,21 +53,44 @@ Inclui quebras de compatibilidade (marcadas abaixo). Pela GOVERNANCA (Versioname
 - Fundações › Marca reescrita a partir do brandbook (p. 10–21): logotipo, monograma, conceito, construção e área de proteção (X), dimensão mínima (impressão e digital), versões, versões em branco, usos incorretos e uso correto.
 - Tipografia do DS: **Bodoni Moda** (`font-display`, títulos) + **Public Sans** (`font-sans`, resto), no lugar de Playfair Display + Inter. Fundações ganha as comparações Tipografia - 1 a - 5.
 - `ButtonGroup` `attached`: vão de 4px entre os botões (antes bordas sobrepostas); story Quantidade sem borda no número.
+- **Quebra de compatibilidade:** no `tokens.json`, `shadow.card`, `shadow.overlay` e `gradient.brand` passam a ter um valor por tema (`light` e `dark`), em vez de um `$value` único. Saem as primitivas `ink`, `ink-soft`, `gray-dark-200`, `gray-dark-300` e `gray-dark-mid` (sem uso depois do espelho) e, do `theme.css`, `--gc-teal-text-dark` e `--gc-gray-050`, que não existiam no `tokens.json`.
+- Tema escuro como espelho do claro (D-07): cada neutro escuro fica à mesma distância de contraste do preto que o do claro fica do branco, com o mesmo matiz, e os contrastes com a base se repetem nos dois temas. Mudam no escuro: `surface` `#000000` (antes `#121212`), `muted` `#0e0e0e` (antes `#262626`), `sheet` `#0f1313` (antes `#1b1b1b`), `canvas` `#151a1a` (antes `#000000`), `content-mid` e `content-low` `#808888` (antes `#b7b7b7`), `content-disabled` e `line-field` `#6b6b6b` (antes `#8b8b8b`), `line-subtle` `#2c2c2c` (antes `#3a3a3a`), `inverse-hover` `#c9c9c9` (antes `#d9f3f0`; o hover do primário passa de 1,16 para 1,66:1, DM-6), `brand-soft` `#051a18` (antes `#1f4f4b`), `success-text` `#6fd08a` e `warning-text` `#cdbb2a` (antes iguais ao preenchimento). O tema claro não muda.
+- `overlay` do escuro: branco a 42% (`rgb(255 255 255 / 0.42)`), antes preto a 70%. Painel × fundo passa de 1,12:1 (1,00:1 no `MenuDrawer`) a 3,94:1, como no claro (3,95:1); o limite dos 80% do `MenuDrawer` aparece sem linha (D-08, DM-1).
+- `shadow-card` e `shadow-overlay` trocam por tema (`--gc-shadow-card` e `--gc-shadow-overlay`): no claro, as sombras de antes; no escuro, contorno de 1px `#6b6b6b` (3,94:1 com a base), porque sombra some no preto (DM-5).
+- Degradê `bg-brand-gradient` por tema (`--gc-gradient-from` e `--gc-gradient-to`): claro `#ffffff` → `#9b9b9b`, como antes; escuro `#000000` → `#545454`, espelho do claro. Texto `content` de 21 a 7,57:1 nos dois temas (D-10, DM-3).
+- Paridade entre `tokens.json` e `theme.css` no escuro (DM-10): `brand-text` e `tiffany-link` apontam para `tiffany` também no `theme.css` (antes `teal-text-dark`, mesmo valor); `info-text`, `success-text` e `warning-text` usam primitivas próprias (antes um hex solto e as primitivas de preenchimento). `circuit` e `petrol` não são mais redeclarados com hex nos temas (NC-032).
+- `tiffany-link` depreciado (`$deprecated` no `tokens.json`): use `brand-text`, que tem o mesmo valor nos dois temas. Sai na próxima quebra (NC-034a).
+- `Pagination` `dots`: contorno e ativa em `brand-text`, hover em `brand-hover` (D-09). No escuro a ativa é Tiffany e o hover `#1f4f4b` (ativa × hover 5,56:1; antes 1:1).
+- Coração salvo (`CastingCard`, `TalentCard`): contorno `brand-text` (NC-034c, DM-7). No claro nada muda; no escuro o coração fica Tiffany sólido.
+- `Banner` `bottom`: borda superior `line-field` (antes `line-subtle`; DM-9): 3,41:1 no claro e 3,94:1 no escuro. É a única mudança visual do tema claro nesta fase.
+- Storybook: as stories de Padrões passam ao título "Padrões/Telas", para Padrões ficar por último na barra lateral, depois de Conteúdo (com um nível só, o Storybook a desenhava no topo). Os ids mudaram de `padrões--*` para `padrões-telas--*` (ex.: `padrões-telas--timeline-de-castings`); links antigos para essas stories quebram.
 
 ### Adicionado
+- `Monogram` `variant="completa"`: pílula GD + “Casting” + ®, só para tamanhos grandes (“Casting” fica ilegível a 56px, o tamanho do Header). Fundações › Marca mostra símbolo e completa lado a lado.
 - Tom `negativa` no `Logo` e arquivo `good-casting-logo-branco.svg` (versão toda branca).
 - `LOGO_MIN_WIDTH` e o tipo `LogoTone`, exportados de `Logo`.
 - Token `petrol` (azul-petróleo `#043c50`, classe `bg-petrol`): fundo das versões em branco (p. 20–21); branco sobre ele: 11,9:1.
 - Token `gradient.brand` em `tokens.json` (`#ffffff` a `#9b9b9b`, 180deg), espelhado por `bg-brand-gradient`.
 - Variáveis `--gc-show-on-light` e `--gc-show-on-dark` no tema, que alternam as versões de `Logo` e `Monogram` em `auto`.
-- Stories `Marca/Logo` (principal, negativa, branco, preto, auto) e `Marca/Monograma` (preto, branco, auto).
+- Stories `Marca/Logo` (principal, negativa, branco, preto, auto) e `Marca/Monograma` (`CompletaPreto`, `CompletaBranco` e `CompletaAuto`).
 - Fundações › Marca: bloco Grafismos (malha hexagonal pendente, degradê) e régua do módulo de construção.
 - Pacote: script `prepare` (`npm run build`) e campo `license: "UNLICENSED"`; segue `private: true` (NC-009). Antes o pacote saía sem `dist/lib` (`dist` está no `.gitignore`), e `main`, `types` e `./styles.css` apontavam para arquivos inexistentes. O `prepare` roda no `npm pack`, no `npm publish` e na instalação via git (com as dependências de desenvolvimento) e gera `dist/lib`. No repositório, `npm install` também passa a rodar o build.
 - `MetaItem` (parte interna dos cartões): prop `wrap`, que quebra a linha em vez de cortar com reticências.
 - `MenuDrawerLink.current`: marca a página atual com `aria-current="page"`, fundo Tiffany 20% e peso 500.
 - `MenuDrawer`: prop `panelClassName`, mesclada com `cn` às classes do painel de navegação (Fechar, seções e links; máx. 80% da tela). Ex.: `bg-muted` troca o fundo. Não vale para o `footer`, que fica fora do painel.
+- Novo componente `Stepper` (Navegação): indicador de etapas de um fluxo em vários passos, só em texto numerado ("1. Candidatura") com traço de 1×40px (`bg-line-subtle`) entre as etapas; referência: barra superior da candidatura do Contra. Concluída com ✓ e `text-content-mid`, atual em `text-content` peso 500 com `aria-current="step"`, pendente em `text-content-low`; cada etapa é anunciada como "Etapa 1 de 3: Candidatura, concluída". `onStepSelect` torna clicáveis só as etapas concluídas (voltar); ao voltar, o foco passa para a etapa que virou atual. Abaixo de `md` mostra só a atual ("Etapa 2 de 4 · Vídeo de apresentação"), em uma linha a 320px; as demais seguem para o leitor de tela.
+- Token `brand-hover` (`bg-brand-hover`, `border-brand-hover` etc.): tom de marca intermediário entre a base e o `brand-text`. Claro `#81d8d0` (`tiffany`), escuro `#1f4f4b` (`tiffany-deep`). Usado no hover da `Pagination` (D-09).
+- Primitivas do tema escuro: `gray-100-dark` `#0e0e0e`, `gray-150-dark` `#0f1313`, `gray-200-dark` `#151a1a`, `gray-300-dark` `#2c2c2c`, `gray-400-dark` `#545454`, `gray-500-dark` `#6b6b6b`, `gray-600-dark` `#808888`, `gray-800-dark` `#c9c9c9`, `tiffany-soft-dark` `#051a18`, `blue-text-dark` `#7ebffd`, `green-text-dark` `#6fd08a` e `yellow-text-dark` `#cdbb2a`; e `gray-400` `#9b9b9b`, o fim do degradê claro, que era hex literal.
+- `MenuDrawer`: prop `container` (destino do portal), como `Modal`, `Drawer` e `ToastProvider` (DM-2).
+- `usePortalTheme(active)` em `src/lib/overlay.ts` (interno, não exportado pelo pacote): lê o `data-theme` do ancestral mais próximo do lugar do componente e o repete na raiz do portal.
+- Storybook: story Fundações › Tema (Ilha de tema e Pilha aninhada em ilha), com Modal, Drawer, MenuDrawer e Toast dentro de ilhas dos dois temas, e story Em ilha de tema no `MenuDrawer`.
+- Storybook: `.storybook/docs-theme.ts`, temas claro e escuro das páginas de docs, montados a partir do `tokens.json`.
+
+### Removido
+- Stories Fundações › Tipografia - 1 a - 4 (pares candidatos Cormorant Garamond + Jost, Fraunces + Alegreya Sans, Instrument Serif + Instrument Sans e Bodoni Moda + Josefin Sans) e as fontes que só elas carregavam no `.storybook/preview-head.html`. Ficam Tipografia (Bodoni Moda + Public Sans) e Tipografia - 5.
 
 ### Corrigido
+- Arquivo oficial do logotipo principal, na cópia do DS: ® recolorido para a cor das letras (era branco, invisível no fundo claro) e preto rico `#231F20` normalizado para o preto da marca `#000000`. Os arquivos originais da marca ficam intocados.
 - `IconButton`: com `badge` acima de 99, o nome acessível agora usa o mesmo texto exibido ("Salvos, 99+"), não o número bruto (WCAG 2.5.3).
 - Contrastes declarados em tokens e docs: branco sobre Tiffany 1,7:1 (antes 1,6:1); preto sobre Tiffany 12,7:1 (antes 13:1); `teal-text` 5,5:1 (antes 5,6:1); `gray-500` 3,4:1 (antes 3,5:1); `gray-600` 5,8:1 (antes 5,9:1). Preto sobre a base do degradê: 7,6:1.
 - Resíduos de pt-PT convertidos para PT-BR ("Secções", "Candidatar-me", "Seguinte", "Conte-nos sobre si", "O meu perfil", "rodar", "parcimónia"; Setúbal e Cascais trocadas por Salvador e Recife nos exemplos).
@@ -80,18 +107,25 @@ Inclui quebras de compatibilidade (marcadas abaixo). Pela GOVERNANCA (Versioname
 - `CastingCard`: o prazo era cortado com reticências a 320px ("Encerra hoje às 1…"). Agora quebra a linha (`MetaItem` com `wrap`), a linha prazo/cachê também quebra (`flex-wrap`) e o cachê fica à direita (NC-007, WCAG 1.4.10).
 - `CastingCardSkeleton`: raio de `rounded-lg` (16px) para `rounded-md` (10px), o mesmo do `CastingCard` (NC-042). A capa segue sem raio próprio e é recortada pelo `overflow-hidden` do esqueleto.
 - `package-lock.json` sincronizado com o `package.json`: o registro da raiz passa a ter `license: "UNLICENSED"` e os peers `react` e `react-dom` `^19.0.0` (antes `>=18`). Nenhuma versão de dependência mudou.
+- Modal, Drawer, MenuDrawer e Toast numa ilha de tema (`data-theme` num ancestral, não no `<html>`) saíam com o tema do `<html>`, porque o portal fica fora da ilha. Agora repetem o tema do lugar onde estão na árvore (`usePortalTheme`); com mais de uma raiz, o `MenuDrawer` usa um invólucro `display: contents`. `container` muda onde o portal é montado, não o tema (DM-2).
+- Storybook: com o tema escuro na barra, as páginas de docs ficavam brancas e o `<html>` guardava o tema da última story aberta. Agora o contêiner de docs lê o tema global e troca na hora o tema do Storybook (fundo, texto, blocos de código, tabela de props e controles) e o `data-theme` do `<html>`, com o `color-scheme` junto (DM-4, DM-8). As listras das tabelas MDX usam `muted` nos dois temas.
+- Storybook: as stories embutidas nas docs não ocupam mais a altura da tela; `min-h-screen` só vale na story isolada (ML-009).
 
 ### Documentação
 - Introdução: Propósito e Posicionamento; 6 traços de personalidade na ordem do brandbook (Inovadora, Humana, Confiável, Elegante, Visionária, Inclusiva; entrou Visionária); Valores, com a consequência de cada um no DS; Voz e texto.
 - `CONTRATO.md`: regras de `Logo` e `Monogram` (mínimo de 120px, versões, `tone="auto"`, área de proteção), azul-noite (`night`) e azul-petróleo (`petrol`) só como fundo alternativo das versões em branco, `petrol` na lista de classes, arquivos de referência e remissão a Introdução › Voz e texto.
-- `README.md`: preto `#000000`, azul-noite `#022330` e azul-petróleo `#043C50`, contraste no Tiffany, mínimo do logotipo, `Monogram` e arquivos de referência na pasta `brand`.
+- `README.md`: preto `#000000`, azul-noite `#022330` e azul-petróleo `#043C50`, contraste no Tiffany, mínimo do logotipo, `Monogram` e os vetores oficiais da marca em `src/assets/brand`.
 - `README.md` (Consumir) e Introdução (Uso): instalação via git (`npm install github:KodatoAmee/DS-SAE-PROJETOS-Design-System-Files-DS-GOODCASTING#<tag-ou-branch>`; `#main` até existir tag), requisitos (React 19; Tailwind v4 só com `theme.css`), import do CSS e tema no `<html>` com `data-theme` (NC-010).
 - Stories do `Link`: descrição e anatomia do hover novo; peso 400 (a descrição dizia 300).
 - Stories do `Link`: a Acessibilidade dizia anel de foco de 1px; agora diz o anel do sistema (`focusRing`), de 2px `brand-text` deslocado 2px, como no `CONTRATO.md`.
 - Stories do `MenuDrawer`: controle `panelClassName` e descrição da Área de testes (`panelClassName` no painel, `className` no diálogo).
 - Stories do `ChipSelector`: descrição do selecionado; Estados com escolha única vazia e selecionada, várias, opção desabilitada e erro; nova story Área de testes.
+- Fundações › Cor: tabela dos tokens nos dois temas lado a lado, com valor (lido do CSS), primitiva (do `tokens.json`) e contraste com a base; o princípio do espelho; amostras de sobreposição (`overlay` + `surface`) e de elevação (`shadow-card`) nos dois temas. Fundações › Marca › Grafismos mostra o degradê claro e o escuro.
+- Introdução e `README.md` (Tema): o escuro como espelho do claro, tema no `<html>`, `data-theme` gravado no HTML inicial para não piscar o claro, ilhas de tema e portais seguindo a ilha. Sem `prefers-color-scheme` automático; não usar a variante `dark:` do Tailwind. No `README.md`, também texto de marca e feedback com os valores dos dois temas.
+- `CONTRATO.md`: `brand-hover` na lista de classes; `tiffany-link` depreciado; regra dos tons de marca; sombras viram contorno no escuro; `container` e `usePortalTheme` em todo overlay; seção Tema escuro (sem cor por tema no componente, o que não inverte, cores sobre foto, degradê e pares proibidos).
+- Stories e JSDoc: `container` e tema da ilha em `Modal`, `Drawer`, `ToastProvider` e `MenuDrawer`; cores por tema da `Pagination` `dots`; borda do `Banner` `bottom`; coração de `CastingCard` e `TalentCard` (Tiffany sólido no escuro e anel de foco em dois tons, DM-7).
 
-**Pendências (aguardando a marca):** vetores oficiais (logotipo, monograma, malha hexagonal, versões horizontal, com símbolo e vertical), cor do circuito sobre fundo claro, nomes das fontes, mínimo do monograma, regra de fotografia, X da área de proteção (o texto da p. 14 diz altura do "G", ≈ 0,25 × a largura; o desenho da mesma página sugere ≈ 0,16).
+**Pendências (aguardando a marca):** vetores oficiais da malha hexagonal e das versões "Monograma | Logotipo" (horizontal), "Monograma sobre o logotipo" (com símbolo) e logotipo vertical, nomes das fontes, mínimo do monograma, regra de fotografia, X da área de proteção (o texto da p. 14 diz altura do "G", ≈ 0,25 × a largura; o desenho da mesma página sugere ≈ 0,16).
 
 ## [0.1.0] — 2026-11-25
 

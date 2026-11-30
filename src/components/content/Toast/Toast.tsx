@@ -16,7 +16,7 @@ import {
 import { createPortal } from "react-dom";
 import { cn } from "../../../lib/cn";
 import { Icon } from "../../icon";
-import { getFocusable } from "../_internal/useOverlay";
+import { getFocusable, usePortalTheme } from "../_internal/useOverlay";
 
 export type ToastTone = "default" | "error";
 
@@ -166,7 +166,10 @@ export interface ToastProviderProps {
   max?: number;
   /** Rótulo da região de notificações. */
   label?: string;
-  /** Destino do portal. Padrão `document.body`. */
+  /**
+   * Destino do portal. Padrão `document.body`. O tema das mensagens continua sendo o do
+   * `[data-theme]` mais próximo do lugar onde o provider está na árvore (ilha de tema).
+   */
   container?: Element | null;
 }
 
@@ -260,6 +263,9 @@ export function ToastProvider({
     if (mounted) setReady(true);
   }, [mounted]);
 
+  // O portal sai da árvore: a âncora fica no lugar do provider e a região repete o tema da ilha.
+  const { anchorRef, theme } = usePortalTheme(mounted);
+
   const regionRef = useRef<HTMLElement>(null);
   /** Elemento focado antes de o foco entrar na região (para onde ele volta). */
   const returnFocusRef = useRef<HTMLElement | null>(null);
@@ -319,10 +325,12 @@ export function ToastProvider({
   return (
     <ToastContext.Provider value={api}>
       {children}
+      {mounted && <span hidden ref={anchorRef} />}
       {mounted &&
         createPortal(
           <section
             ref={regionRef}
+            data-theme={theme}
             aria-label={label}
             className={cn(toastViewportVariants({ position }))}
             onFocus={handleRegionFocus}

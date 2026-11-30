@@ -29,7 +29,7 @@ import {
 } from "../index";
 
 const meta = {
-  title: "Padrões",
+  title: "Padrões/Telas",
   parameters: {
     layout: "fullscreen",
     docs: {

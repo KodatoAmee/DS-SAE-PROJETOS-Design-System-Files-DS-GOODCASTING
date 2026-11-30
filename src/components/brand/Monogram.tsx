@@ -2,14 +2,19 @@ import type { ComponentPropsWithRef, ComponentPropsWithoutRef } from "react";
 import { cn } from "../../lib/cn";
 import monogramWhite from "../../assets/brand/gd-casting.svg";
 import monogramBlack from "../../assets/brand/gd-casting-preto.svg";
+import monogramFullWhite from "../../assets/brand/gd-casting-completa.svg";
+import monogramFullBlack from "../../assets/brand/gd-casting-completa-preto.svg";
 
 const sources = {
-  preto: monogramBlack,
-  branco: monogramWhite,
+  simbolo: { preto: monogramBlack, branco: monogramWhite },
+  completa: { preto: monogramFullBlack, branco: monogramFullWhite },
 } as const;
 
-/** Versões do monograma, mais `auto`, que segue o tema. */
-export type MonogramTone = "auto" | keyof typeof sources;
+/** Cores do monograma, mais `auto`, que segue o tema. */
+export type MonogramTone = "auto" | keyof (typeof sources)["simbolo"];
+
+/** Formas do monograma: só o símbolo ou a marca completa (símbolo, "Casting" e ®). */
+export type MonogramVariant = keyof typeof sources;
 
 /** Atributos repassados às `<img>`. */
 export type MonogramImageProps = Pick<
@@ -32,6 +37,11 @@ export interface MonogramProps extends MonogramWrapperProps, MonogramImageProps 
    * `preto`: sobre fundo claro. `branco`: sobre fundo escuro ou de cor.
    */
   tone?: MonogramTone;
+  /**
+   * `simbolo`: só o ícone GD, para espaços pequenos. `completa`: símbolo com "Casting" e ®;
+   * use em tamanhos grandes, porque "Casting" fica ilegível pequeno.
+   */
+  variant?: MonogramVariant;
   /** Largura em px. Padrão 120. Sem piso: o brandbook não define mínimo para o monograma (valor pendente). */
   width?: number;
   /** Texto alternativo. Vazio quando o monograma é decorativo ao lado do nome. */
@@ -39,9 +49,10 @@ export interface MonogramProps extends MonogramWrapperProps, MonogramImageProps 
 }
 
 /**
- * Monograma GD Casting®. Redesenho provisório; o texto Casting usa fonte do sistema quando
- * renderizado como imagem. Substituir pelo vetor oficial. Símbolo para espaços pequenos:
- * avatar, favicon, ícone do app, telas de acesso. Não alterar cor, proporção nem aplicar efeitos.
+ * Monograma GD Casting® (vetores oficiais da marca). O símbolo serve a espaços pequenos: avatar,
+ * favicon, ícone do app, telas de acesso. A versão `completa` inclui "Casting" e ®, ilegíveis em
+ * tamanho pequeno: use só em tamanhos grandes. A largura mínima ainda está pendente da marca.
+ * Não alterar cor, proporção nem aplicar efeitos.
  *
  * Renderiza um `<span>` raiz (`block`, largura do conteúdo) com as imagens dentro. Em `auto` há duas
  * `<img>` e o tema decide qual aparece (`--gc-show-on-light` e `--gc-show-on-dark`); a oculta sai da
@@ -49,6 +60,7 @@ export interface MonogramProps extends MonogramWrapperProps, MonogramImageProps 
  */
 export function Monogram({
   tone = "auto",
+  variant = "simbolo",
   width = 120,
   alt = "GD Casting",
   className,
@@ -59,6 +71,7 @@ export function Monogram({
   fetchPriority,
   ...rest
 }: MonogramProps) {
+  const src = sources[variant];
   const img = {
     alt,
     width,
@@ -75,11 +88,11 @@ export function Monogram({
     <span className={cn("block w-fit select-none", className)} {...rest}>
       {tone === "auto" ? (
         <>
-          <img src={sources.preto} {...img} style={{ display: "var(--gc-show-on-light, block)" }} />
-          <img src={sources.branco} {...img} style={{ display: "var(--gc-show-on-dark, none)" }} />
+          <img src={src.preto} {...img} style={{ display: "var(--gc-show-on-light, block)" }} />
+          <img src={src.branco} {...img} style={{ display: "var(--gc-show-on-dark, none)" }} />
         </>
       ) : (
-        <img src={sources[tone]} {...img} />
+        <img src={src[tone]} {...img} />
       )}
     </span>
   );

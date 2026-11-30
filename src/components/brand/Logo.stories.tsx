@@ -40,7 +40,7 @@ const meta = {
 
 **Acessibilidade.** \`alt="Good Casting"\` por padrão; use \`alt=""\` quando o nome já estiver escrito ao lado. Em \`auto\`, a versão oculta sai da árvore de acessibilidade.
 
-**Arquivos.** De referência: serão substituídos pelos vetores oficiais quando a marca os fornecer.
+**Arquivos.** Vetores oficiais da marca, recortados na caixa exata do desenho: as quatro versões têm a mesma proporção.
         `,
       },
     },

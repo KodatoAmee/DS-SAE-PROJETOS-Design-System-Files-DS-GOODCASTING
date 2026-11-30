@@ -17,6 +17,11 @@
  * foco preso e o Escape valem para ambos, e clicar neles não fecha; só o overlay fecha.
  * `className` e `...rest` vão para o diálogo, a camada de tela cheia e transparente que contém
  * os dois; para estilizar o painel de navegação (fundo, largura, respiro), use `panelClassName`.
+ *
+ * Tema: o portal vai para `document.body` (ou `container`) e repete o `data-theme` do ancestral
+ * mais próximo do lugar onde o MenuDrawer está na árvore (`usePortalTheme`): aberto dentro de uma
+ * ilha escura, sai escuro, e vice-versa. O limite dos 80% aparece pela troca de tom entre o painel
+ * (`bg-base`) e o overlay (`bg-overlay`), sem linha, nos dois temas.
  */
 import {
   useEffect,
@@ -36,6 +41,7 @@ import {
   popOverlay,
   pushOverlay,
   unlockScroll,
+  usePortalTheme,
   type OverlayToken,
 } from "../../../lib/overlay";
 import { Tabs } from "../Tabs";
@@ -110,6 +116,11 @@ export interface MenuDrawerProps
    * Não vale para o `footer`, que fica fora do painel.
    */
   panelClassName?: string;
+  /**
+   * Destino do portal. Padrão `document.body`. O tema continua sendo o do `[data-theme]` mais
+   * próximo do lugar onde o MenuDrawer está na árvore (ilha de tema).
+   */
+  container?: Element | null;
 }
 
 export function MenuDrawer({
@@ -125,6 +136,7 @@ export function MenuDrawer({
   closeOnNavigate = true,
   className,
   panelClassName,
+  container,
   ...rest
 }: MenuDrawerProps) {
   const [isOpen, setOpen] = useControllableState({
@@ -138,6 +150,8 @@ export function MenuDrawer({
   const closeRef = useRef<HTMLButtonElement>(null);
   const returnFocusRef = useRef<HTMLElement | null>(null);
   const titleId = useId();
+  // O portal sai da árvore: a âncora fica no lugar do MenuDrawer e o wrapper repete o tema da ilha.
+  const { anchorRef, theme } = usePortalTheme(mounted);
 
   // Monta, anima a entrada (2 frames) e desmonta após a saída.
   useEffect(() => {
@@ -249,8 +263,9 @@ export function MenuDrawer({
     </ul>
   );
 
-  return createPortal(
-    <>
+  const portal = createPortal(
+    // `contents`: o wrapper não gera caixa; só leva o tema (variáveis e `color-scheme`) aos dois filhos.
+    <div data-theme={theme} className="contents">
       <div
         aria-hidden
         onClick={() => setOpen(false)}
@@ -338,7 +353,14 @@ export function MenuDrawer({
           </div>
         )}
       </div>
-    </>,
-    document.body,
+    </div>,
+    container ?? document.body,
+  );
+
+  return (
+    <>
+      <span hidden ref={anchorRef} />
+      {portal}
+    </>
   );
 }

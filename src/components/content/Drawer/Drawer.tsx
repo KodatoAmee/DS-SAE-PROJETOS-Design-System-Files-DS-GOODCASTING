@@ -12,7 +12,7 @@ import { createPortal } from "react-dom";
 import { cn } from "../../../lib/cn";
 import { CloseButton } from "../_internal/CloseButton";
 import { useControllableState } from "../_internal/useControllableState";
-import { useOverlay } from "../_internal/useOverlay";
+import { useOverlay, usePortalTheme } from "../_internal/useOverlay";
 
 /** Duração da transição dos painéis (CONTRATO: `duration-500`). */
 const TRANSITION_MS = 500;
@@ -63,7 +63,10 @@ export interface DrawerProps extends Omit<ComponentPropsWithoutRef<"div">, "titl
   closeLabel?: string;
   /** Elemento que recebe o foco ao abrir. Padrão: o painel. */
   initialFocusRef?: RefObject<HTMLElement | null>;
-  /** Destino do portal. Padrão `document.body`. */
+  /**
+   * Destino do portal. Padrão `document.body`. O tema do painel continua sendo o do
+   * `[data-theme]` mais próximo do lugar onde o Drawer está na árvore (ilha de tema).
+   */
   container?: Element | null;
 }
 
@@ -116,11 +119,13 @@ export function Drawer({
   };
 
   useOverlay({ active: open && present, panelRef, onDismiss: close, initialFocusRef });
+  // O portal sai da árvore: a âncora fica no lugar do Drawer e a raiz do portal repete o tema da ilha.
+  const { anchorRef, theme } = usePortalTheme(present);
 
   if (!present || typeof document === "undefined") return null;
 
-  return createPortal(
-    <div className="fixed inset-0 z-overlay" data-state={open ? "open" : "closed"}>
+  const portal = createPortal(
+    <div data-theme={theme} className="fixed inset-0 z-overlay" data-state={open ? "open" : "closed"}>
       <div
         aria-hidden
         className={cn(
@@ -163,5 +168,12 @@ export function Drawer({
       </div>
     </div>,
     container ?? document.body,
+  );
+
+  return (
+    <>
+      <span hidden ref={anchorRef} />
+      {portal}
+    </>
   );
 }

@@ -55,8 +55,7 @@ export interface LogoProps extends LogoWrapperProps, LogoImageProps {
 }
 
 /**
- * Logotipo Good Casting. Os arquivos atuais são de referência e serão substituídos pelos
- * vetores oficiais quando a marca os fornecer. Não alterar cor, proporção nem aplicar efeitos (brandbook, p. 19).
+ * Logotipo Good Casting (vetores oficiais da marca). Não alterar cor, proporção nem aplicar efeitos (brandbook, p. 19).
  *
  * Renderiza um `<span>` raiz (`block`, largura do conteúdo) com as imagens dentro. Em `auto` há duas
  * `<img>` e o tema decide qual aparece (`--gc-show-on-light` e `--gc-show-on-dark`); a oculta sai da

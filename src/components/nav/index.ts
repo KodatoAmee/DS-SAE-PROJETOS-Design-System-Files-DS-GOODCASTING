@@ -5,3 +5,4 @@ export * from "./Breadcrumbs";
 export * from "./Pagination";
 export * from "./Footer";
 export * from "./SkipLink";
+export * from "./Stepper";

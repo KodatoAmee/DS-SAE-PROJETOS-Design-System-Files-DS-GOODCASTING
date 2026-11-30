@@ -10,9 +10,9 @@ export const bannerVariants = cva(
       position: {
         /** No fluxo da página: aviso de prazo, informação de campanha. */
         inline: "w-full bg-muted px-4 py-3",
-        /** Fixa no rodapé da janela: aviso de cookies. */
+        /** Fixa no rodapé da janela: aviso de cookies. Borda superior `line-field` (≥ 3:1 com a página nos dois temas). */
         bottom:
-          "fixed inset-x-0 bottom-0 z-overlay border-t border-line-subtle bg-surface px-4 py-6 animate-gc-slide-up lg:px-10",
+          "fixed inset-x-0 bottom-0 z-overlay border-t border-line-field bg-surface px-4 py-6 animate-gc-slide-up lg:px-10",
       },
     },
     defaultVariants: { position: "inline" },

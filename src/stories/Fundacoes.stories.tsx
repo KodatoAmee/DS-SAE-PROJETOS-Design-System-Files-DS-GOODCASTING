@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import type { ComponentProps, CSSProperties, ReactNode } from "react";
+import { type ComponentProps, type CSSProperties, type ReactNode, useLayoutEffect, useRef, useState } from "react";
+import tokens from "../../tokens/tokens.json";
 import { LOGO_MIN_WIDTH, Logo, Monogram } from "../components/brand";
 import { cn } from "../lib/cn";
 import { Icon, circumIconNames, iconNames } from "../components/icon";
@@ -12,7 +13,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Fundações do DS-GoodCasting. Marca do brandbook Good Casting (Azul Tiffany #81D8D0, preto, branco); tipo do DS: Bodoni Moda + Public Sans; apoio e feedback do GC-DS2 / app. Fonte canônica: `tokens/tokens.json`; runtime: `src/styles/theme.css`.",
+          "Fundações do DS-GoodCasting. Marca do brandbook Good Casting (Azul Tiffany #81D8D0, preto, branco); tipo do DS: Bodoni Moda + Public Sans; apoio e feedback do GC-DS2 / app. Dois temas: o escuro é o espelho do claro (Cor). Fonte canônica: `tokens/tokens.json`; runtime: `src/styles/theme.css`.",
       },
     },
   },
@@ -31,54 +32,295 @@ function Section({ title, note, children }: { title: string; note?: string; chil
   );
 }
 
-const semanticColors: { token: string; cls: string; use: string }[] = [
-  { token: "base", cls: "bg-base", use: "Fundo da página" },
-  { token: "surface", cls: "bg-surface", use: "Modal, gaveta, painel" },
-  { token: "muted", cls: "bg-muted", use: "Mídia vazia, esqueleto, hover" },
-  { token: "content", cls: "bg-content", use: "Texto e ícones" },
-  { token: "content-mid", cls: "bg-content-mid", use: "Texto secundário" },
-  { token: "content-low", cls: "bg-content-low", use: "Rótulo de campo" },
-  { token: "content-disabled", cls: "bg-content-disabled", use: "Desabilitado" },
-  { token: "line", cls: "bg-line", use: "Contorno de botão" },
-  { token: "line-subtle", cls: "bg-line-subtle", use: "Divisores" },
-  { token: "line-field", cls: "bg-line-field", use: "Linha de campo" },
-  { token: "inverse", cls: "bg-inverse", use: "Botão primário (preto)" },
-  { token: "brand", cls: "bg-brand", use: "Azul Tiffany #81D8D0: destaque, seleção, progresso" },
-  { token: "brand-soft", cls: "bg-brand-soft", use: "Fundo de item selecionado" },
-  { token: "brand-text", cls: "bg-brand-text", use: "Texto de marca (AA)" },
-  { token: "tiffany-link", cls: "bg-tiffany-link", use: "Tiffany Link: cor do componente Link (AA)" },
-  { token: "circuit", cls: "bg-circuit", use: "Circuito do logotipo. Só decorativo" },
-  { token: "night", cls: "bg-night", use: "Fundo alternativo das versões em branco do logotipo (p. 18)" },
+/* ---------- Cor: os dois temas ---------- */
+
+type Mode = "light" | "dark";
+const MODES: Mode[] = ["light", "dark"];
+const MODE_NAME: Record<Mode, string> = { light: "Claro", dark: "Escuro" };
+
+type Rgba = [number, number, number, number];
+
+/** Lê `rgb()`/`rgba()` do `getComputedStyle`. */
+function parseColor(css: string): Rgba | null {
+  const m = /rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:\s*[,/]\s*([\d.]+)(%?))?\s*\)/.exec(css);
+  if (!m) return null;
+  const alpha = m[4] === undefined ? 1 : Number(m[4]) / (m[5] ? 100 : 1);
+  return [Number(m[1]), Number(m[2]), Number(m[3]), alpha];
+}
+
+const toHex = ([r, g, b]: Rgba) => `#${[r, g, b].map((v) => Math.round(v).toString(16).padStart(2, "0")).join("")}`;
+const decimal = (n: number) => n.toFixed(2).replace(".", ",");
+
+function luminance([r, g, b]: Rgba) {
+  const lin = (v: number) => {
+    const c = v / 255;
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  };
+  return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+}
+
+/** Contraste WCAG 2.x. Cor com alfa é composta sobre o fundo antes, como o navegador faz. */
+function contrastOver(fg: Rgba, bg: Rgba) {
+  // Arredonda como o navegador, que compõe em 8 bits por canal.
+  const mix = (i: 0 | 1 | 2) => Math.round(fg[i] * fg[3] + bg[i] * (1 - fg[3]));
+  const [hi, lo] = [luminance([mix(0), mix(1), mix(2), 1]), luminance(bg)].sort((a, b) => b - a);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+const colorTokens = tokens.color as unknown as Record<Mode, Record<string, { $value?: unknown } | undefined>>;
+
+/** Primitiva por trás do token, lida de tokens/tokens.json (`{color.primitive.x}`). */
+function primitiveOf(mode: Mode, token: string) {
+  const value = colorTokens[mode][token]?.$value;
+  return typeof value === "string" ? /^\{color\.primitive\.([\w-]+)\}$/.exec(value)?.[1] : undefined;
+}
+
+type ColorRow = { token: string; cls: string; use: string };
+
+// Classes literais: o Tailwind só gera o que encontra escrito por inteiro.
+const colorGroups: { group: string; rows: ColorRow[] }[] = [
   {
-    token: "petrol",
-    cls: "bg-petrol",
-    use: "Azul-petróleo #043C50: fundo das versões em branco (p. 20–21); branco sobre ele 11,9:1. Medido no brandbook, não declarado",
+    group: "Superfícies",
+    rows: [
+      { token: "base", cls: "bg-base", use: "Fundo da página" },
+      { token: "surface", cls: "bg-surface", use: "Modal, gaveta, painel. Igual à base nos dois temas: o painel se separa pelo overlay" },
+      { token: "muted", cls: "bg-muted", use: "Mídia vazia, esqueleto, hover" },
+      { token: "sheet", cls: "bg-sheet", use: "Folha do app" },
+      { token: "canvas", cls: "bg-canvas", use: "Fundo de tela do app" },
+    ],
   },
-  { token: "sheet", cls: "bg-sheet", use: "Folha do app" },
-  { token: "success", cls: "bg-success", use: "Sucesso" },
-  { token: "warning", cls: "bg-warning", use: "Atenção" },
-  { token: "info", cls: "bg-info", use: "Informação" },
-  { token: "on-inverse", cls: "bg-on-inverse", use: "Texto sobre inverse" },
-  { token: "danger", cls: "bg-danger", use: "Borda e ícone de erro" },
-  { token: "danger-text", cls: "bg-danger-text", use: "Texto de erro" },
-  { token: "overlay", cls: "bg-overlay", use: "Fundo de modal" },
+  {
+    group: "Conteúdo",
+    rows: [
+      { token: "content", cls: "bg-content", use: "Texto e ícones" },
+      { token: "content-mid", cls: "bg-content-mid", use: "Texto secundário" },
+      { token: "content-low", cls: "bg-content-low", use: "Rótulo de campo" },
+      { token: "content-disabled", cls: "bg-content-disabled", use: "Desabilitado (isento de contraste)" },
+    ],
+  },
+  {
+    group: "Linhas",
+    rows: [
+      { token: "line", cls: "bg-line", use: "Contorno de botão" },
+      { token: "line-subtle", cls: "bg-line-subtle", use: "Divisores. Decorativa" },
+      { token: "line-field", cls: "bg-line-field", use: "Linha de campo, borda do Banner bottom. 3:1 em todos os fundos" },
+    ],
+  },
+  {
+    group: "Inverso",
+    rows: [
+      { token: "inverse", cls: "bg-inverse", use: "Botão primário, Toast, Tag sólida" },
+      { token: "on-inverse", cls: "bg-on-inverse", use: "Texto sobre inverse" },
+      { token: "inverse-hover", cls: "bg-inverse-hover", use: "Hover do primário" },
+    ],
+  },
+  {
+    group: "Marca",
+    rows: [
+      { token: "brand", cls: "bg-brand", use: "Azul Tiffany #81D8D0: destaque, seleção, progresso. Igual nos dois temas" },
+      { token: "on-brand", cls: "bg-on-brand", use: "Texto sobre Tiffany: sempre preto" },
+      { token: "brand-soft", cls: "bg-brand-soft", use: "Fundo de item selecionado" },
+      { token: "brand-text", cls: "bg-brand-text", use: "Texto, link e anel de foco: o tom de marca de maior contraste com a base" },
+      { token: "brand-hover", cls: "bg-brand-hover", use: "Tom intermediário entre a base e brand-text: hover da Pagination" },
+      { token: "tiffany-link", cls: "bg-tiffany-link", use: "Depreciado: use brand-text (mesmo valor)" },
+    ],
+  },
+  {
+    group: "Fixos da marca",
+    rows: [
+      { token: "circuit", cls: "bg-circuit", use: "Circuito do logotipo. Só decorativo" },
+      { token: "night", cls: "bg-night", use: "Fundo alternativo das versões em branco do logotipo (p. 18)" },
+      { token: "petrol", cls: "bg-petrol", use: "Azul-petróleo: fundo das versões em branco (p. 20–21). Medido no brandbook, não declarado" },
+    ],
+  },
+  {
+    group: "Feedback",
+    rows: [
+      { token: "info", cls: "bg-info", use: "Informação" },
+      { token: "info-text", cls: "bg-info-text", use: "Texto de informação" },
+      { token: "success", cls: "bg-success", use: "Sucesso" },
+      { token: "success-text", cls: "bg-success-text", use: "Texto de sucesso" },
+      { token: "warning", cls: "bg-warning", use: "Atenção" },
+      { token: "warning-text", cls: "bg-warning-text", use: "Texto de atenção" },
+      { token: "danger", cls: "bg-danger", use: "Borda e ícone de erro" },
+      { token: "danger-text", cls: "bg-danger-text", use: "Texto de erro" },
+    ],
+  },
+  {
+    group: "Sobreposição",
+    rows: [{ token: "overlay", cls: "bg-overlay", use: "Véu atrás de Modal, Drawer e MenuDrawer" }],
+  },
 ];
+
+/**
+ * Célula de um tema: ilha `data-theme` com o fundo `base` daquele tema. Valor e contraste saem do
+ * `getComputedStyle` (o que o theme.css entrega de fato); a primitiva sai do tokens.json.
+ */
+function ThemeColorCell({ mode, row }: { mode: Mode; row: ColorRow }) {
+  const cell = useRef<HTMLTableCellElement>(null);
+  const chip = useRef<HTMLSpanElement>(null);
+  const [info, setInfo] = useState<{ value: string; ratio?: string }>();
+  useLayoutEffect(() => {
+    if (!cell.current || !chip.current) return;
+    const bg = parseColor(getComputedStyle(cell.current).backgroundColor);
+    const fg = parseColor(getComputedStyle(chip.current).backgroundColor);
+    if (!bg || !fg || fg[3] === 0) {
+      setInfo({ value: "não definido" });
+      return;
+    }
+    const value = fg[3] < 1 ? `${toHex(fg)} a ${String(fg[3]).replace(".", ",")}` : toHex(fg);
+    setInfo({ value, ratio: `${decimal(contrastOver(fg, bg))}:1` });
+  }, [row.token]);
+  const primitive = primitiveOf(mode, row.token);
+  return (
+    <td ref={cell} data-theme={mode} className="bg-base px-3 py-2 align-top text-content">
+      <div className="flex items-center gap-3">
+        <span ref={chip} className={cn("size-8 shrink-0 rounded-sm border border-line-subtle", row.cls)} />
+        <span className="text-label-s">
+          <span className="block font-medium">{info?.value ?? "…"}</span>
+          {primitive && <span className="block text-content-mid">{primitive}</span>}
+          {info?.ratio && <span className="block text-content-mid">{info.ratio}</span>}
+        </span>
+      </div>
+    </td>
+  );
+}
+
+function OverlaySample({ mode }: { mode: Mode }) {
+  return (
+    <figure>
+      <div
+        data-theme={mode}
+        aria-hidden
+        className="relative h-44 overflow-hidden rounded-lg border border-line-subtle bg-base text-content"
+      >
+        <div className="space-y-2 p-4">
+          <p className="text-label font-medium">Castings abertos</p>
+          <div className="h-2 w-3/4 rounded-xs bg-content-mid" />
+          <div className="h-2 w-1/2 rounded-xs bg-content-mid" />
+          <div className="mt-4 h-12 w-2/5 rounded-md border border-line-subtle bg-muted" />
+        </div>
+        <div className="absolute inset-0 bg-overlay" />
+        <div className="absolute inset-y-0 right-0 w-1/2 bg-surface p-4">
+          <p className="text-label font-medium">Painel</p>
+          <p className="mt-1 text-label-s text-content-mid">surface sobre overlay</p>
+        </div>
+      </div>
+      <figcaption className="mt-2 text-label-s text-content-mid">{MODE_NAME[mode]}</figcaption>
+    </figure>
+  );
+}
+
+function ElevationSample({ mode }: { mode: Mode }) {
+  return (
+    <figure>
+      <div data-theme={mode} className="rounded-lg border border-line-subtle bg-base p-6 text-content">
+        <div className="rounded-md border border-line-subtle bg-surface p-4 shadow-card">
+          <p className="text-label font-medium">Cartão em hover</p>
+          <p className="mt-1 text-label-s text-content-mid">shadow-card</p>
+        </div>
+      </div>
+      <figcaption className="mt-2 text-label-s text-content-mid">{MODE_NAME[mode]}</figcaption>
+    </figure>
+  );
+}
 
 export const Cor: Story = {
   render: () => (
     <Section
       title="Cor"
-      note="Preto, branco e Azul Tiffany (#81D8D0), como no brandbook. Tiffany não leva texto branco: use texto preto sobre ele (preto sobre Tiffany: 12,7:1) e `brand-text` (#057571) para links. Troque o tema na barra para ver as semânticas mudarem."
+      note="Preto, branco e Azul Tiffany (#81D8D0), como no brandbook. Tiffany não leva texto branco: texto sobre ele é sempre preto (12,7:1). A tabela mostra os dois temas lado a lado; a barra troca só o tema da página."
     >
-      <div className="grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-5">
-        {semanticColors.map((c) => (
-          <div key={c.token}>
-            <div className={`h-20 rounded-lg border border-line-subtle ${c.cls}`} />
-            <p className="mt-2 text-label-s">{c.token}</p>
-            <p className="text-label-s text-content-mid">{c.use}</p>
-          </div>
+      <h3 className="mb-2 text-title font-semibold">O escuro é o espelho do claro</h3>
+      <ul className="mb-8 max-w-[720px] list-disc space-y-1 pl-5 text-body text-content-mid">
+        <li>
+          Onde o claro usa branco, o escuro usa preto, e vice-versa. Cada cinza do claro vira o cinza escuro que fica à mesma
+          distância de contraste do preto que o original fica do branco, com o mesmo matiz. Por isso o contraste com a base se
+          repete nos dois temas (<code>content-mid</code>: 5,80:1 nos dois).
+        </li>
+        <li>
+          Tiffany continua Tiffany: <code>brand</code> e <code>on-brand</code> não mudam. Em cada tema, <code>brand-text</code>{" "}
+          é o tom de marca de maior contraste com a base (#057571 no claro, Tiffany no escuro) e <code>brand-hover</code>, o
+          intermediário (Tiffany no claro, #1F4F4B no escuro).
+        </li>
+        <li>
+          Feedback: o preenchimento é o mesmo nos dois temas, porque o matiz carrega o significado. Só os textos mudam: um passo
+          mais escuros que o preenchimento no claro, um passo mais claros no escuro.
+        </li>
+        <li>
+          <code>overlay</code>: preto a 0,5 no claro, branco a 0,42 no escuro. O alfa diferente dá o mesmo contraste entre painel
+          e fundo (3,95 e 3,94:1).
+        </li>
+        <li>Elevação: sombra no claro, contorno de 1px no escuro, porque sombra some no preto.</li>
+        <li>
+          Não invertem: <code>circuit</code>, <code>night</code>, <code>petrol</code>, o que fica sobre foto e o logotipo (no
+          escuro troca a versão, não a cor).
+        </li>
+      </ul>
+
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[640px] border-collapse text-left">
+          <thead>
+            <tr className="border-b border-line-subtle text-label-s text-content-mid">
+              <th className="py-2 pr-3 font-medium">Token</th>
+              <th className="py-2 pr-3 font-medium">Uso</th>
+              {MODES.map((m) => (
+                <th key={m} className="px-3 py-2 font-medium">
+                  {MODE_NAME[m]}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          {colorGroups.map((g) => (
+            <tbody key={g.group}>
+              <tr>
+                <th colSpan={4} className="pt-6 pb-2 text-label font-semibold">
+                  {g.group}
+                </th>
+              </tr>
+              {g.rows.map((row) => (
+                <tr key={row.token} className="border-t border-line-subtle">
+                  <td className="py-2 pr-3 align-top text-label-s font-medium">
+                    <code>{row.token}</code>
+                  </td>
+                  <td className="py-2 pr-3 align-top text-label-s text-content-mid">{row.use}</td>
+                  {MODES.map((m) => (
+                    <ThemeColorCell key={m} mode={m} row={row} />
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          ))}
+        </table>
+      </div>
+      <p className="mt-3 max-w-[720px] text-label-s text-content-mid">
+        Em cada tema: valor do <code>theme.css</code>, primitiva do <code>tokens.json</code> e contraste com a base do mesmo
+        tema (cor com alfa composta sobre a base). Nos neutros, o contraste se repete de um tema para o outro: é o espelho.
+      </p>
+
+      <h3 className="mt-12 mb-2 text-title font-semibold">Sobreposição</h3>
+      <p className="mb-4 max-w-[720px] text-body text-content-mid">
+        Véu <code>overlay</code> sobre a página e painel <code>surface</code> por cima. No claro, painel branco sobre véu cinza;
+        no escuro, painel preto sobre véu cinza. O limite do painel aparece pela troca de tom, sem linha.
+      </p>
+      <div className="grid gap-6 md:grid-cols-2">
+        {MODES.map((m) => (
+          <OverlaySample key={m} mode={m} />
         ))}
       </div>
+
+      <h3 className="mt-12 mb-2 text-title font-semibold">Elevação</h3>
+      <p className="mb-4 max-w-[720px] text-body text-content-mid">
+        <code>shadow-card</code> e <code>shadow-overlay</code> são por tema: sombra no claro, contorno de 1px na cor de{" "}
+        <code>line-field</code> no escuro (3,94:1 com a base).
+      </p>
+      <div className="grid gap-6 md:grid-cols-2">
+        {MODES.map((m) => (
+          <ElevationSample key={m} mode={m} />
+        ))}
+      </div>
+
+      <p className="mt-8 text-body text-content-mid">Degradê da marca nos dois temas: Fundações › Marca › Grafismos.</p>
     </Section>
   ),
 };
@@ -142,36 +384,12 @@ function TypeSpecimen({ pair, title, note }: { pair: FontPair; title: string; no
   );
 }
 
-const pairs: Record<"atual" | "1" | "2" | "3" | "4" | "5", FontPair> = {
+const pairs: Record<"atual" | "5", FontPair> = {
   atual: {
     serif: "Bodoni Moda",
     sans: "Public Sans",
     serifStack: '"Bodoni Moda", Georgia, "Times New Roman", serif',
     sansStack: '"Public Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif',
-  },
-  "1": {
-    serif: "Cormorant Garamond",
-    sans: "Jost",
-    serifStack: '"Cormorant Garamond", Georgia, serif',
-    sansStack: '"Jost", system-ui, sans-serif',
-  },
-  "2": {
-    serif: "Fraunces",
-    sans: "Alegreya Sans",
-    serifStack: '"Fraunces", Georgia, serif',
-    sansStack: '"Alegreya Sans", system-ui, sans-serif',
-  },
-  "3": {
-    serif: "Instrument Serif",
-    sans: "Instrument Sans",
-    serifStack: '"Instrument Serif", Georgia, serif',
-    sansStack: '"Instrument Sans", system-ui, sans-serif',
-  },
-  "4": {
-    serif: "Bodoni Moda",
-    sans: "Josefin Sans",
-    serifStack: '"Bodoni Moda", Georgia, serif',
-    sansStack: '"Josefin Sans", system-ui, sans-serif',
   },
   "5": {
     serif: "Bodoni Moda",
@@ -187,50 +405,6 @@ export const Tipografia: Story = {
       pair={pairs.atual}
       title="Tipografia"
       note="Duas famílias: Bodoni Moda (serifada de alto contraste, ar de moda e fine art) em títulos; Public Sans (sem serifa neutra e legível) em todo o resto. 14px é a base; 400 texto, 500 ações, 600 títulos. O logotipo segue com as fontes do brandbook."
-    />
-  ),
-};
-
-export const Tipografia1: Story = {
-  name: "Tipografia - 1",
-  render: () => (
-    <TypeSpecimen
-      pair={pairs["1"]}
-      title="Tipografia - 1"
-      note="Candidato: Cormorant Garamond + Jost. Galeria clássica: serifa fina e caligráfica nos títulos, sem serifa geométrica (linhagem Futura) no texto."
-    />
-  ),
-};
-
-export const Tipografia2: Story = {
-  name: "Tipografia - 2",
-  render: () => (
-    <TypeSpecimen
-      pair={pairs["2"]}
-      title="Tipografia - 2"
-      note="Candidato: Fraunces + Alegreya Sans. Editorial e acolhedor: serifa suave e expressiva, sem serifa humanista com traço de pena. Alegreya Sans não tem peso 600 (usa 700)."
-    />
-  ),
-};
-
-export const Tipografia3: Story = {
-  name: "Tipografia - 3",
-  render: () => (
-    <TypeSpecimen
-      pair={pairs["3"]}
-      title="Tipografia - 3"
-      note="Candidato: Instrument Serif + Instrument Sans. Arte contemporânea: serifa estreita e elegante com sem serifa da mesma família. Instrument Serif só tem peso 400."
-    />
-  ),
-};
-
-export const Tipografia4: Story = {
-  name: "Tipografia - 4",
-  render: () => (
-    <TypeSpecimen
-      pair={pairs["4"]}
-      title="Tipografia - 4"
-      note="Candidato: Bodoni Moda + Josefin Sans. Moda e glamour: serifa de alto contraste e sem serifa geométrica vintage."
     />
   ),
 };
@@ -396,10 +570,10 @@ const xUnit = (logoWidth: number) => Math.round(logoWidth * 0.25);
 
 /**
  * Unidade X do monograma: altura do "G" do monograma (p. 20), na prática a altura da pílula GD.
- * Medido na p. 20: 58,6% da largura do GD. No SVG do `Monogram` (pílula de 358 de altura num viewBox de 680 de
- * largura, com folga lateral) isso dá ≈ 53% da largura do componente.
+ * Medido na p. 20: 58,6% da largura do GD. O SVG do símbolo (`Monogram` `variant="simbolo"`) é recortado na pílula
+ * (≈ 618×358, sem folga), então isso dá ≈ 58% da largura do componente.
  */
-const monogramXUnit = (monogramWidth: number) => Math.round(monogramWidth * 0.53);
+const monogramXUnit = (monogramWidth: number) => Math.round(monogramWidth * 0.58);
 
 type LogoTone = NonNullable<ComponentProps<typeof Logo>["tone"]>;
 type MonogramTone = NonNullable<ComponentProps<typeof Monogram>["tone"]>;
@@ -567,11 +741,39 @@ const minSizes = [
   { k: "Digital", min: `${LOGO_MIN_WIDTH} px`, rec: "200 px", w: [LOGO_MIN_WIDTH, 200] },
 ];
 
+/** Degradê numa ilha de tema; as paradas saem do CSS calculado (--gc-gradient-from e --gc-gradient-to do tema). */
+function GradientSample({ mode }: { mode: Mode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [stops, setStops] = useState<string[]>([]);
+  useLayoutEffect(() => {
+    if (!ref.current) return;
+    const found = getComputedStyle(ref.current).backgroundImage.match(/rgba?\([^)]*\)/g) ?? [];
+    setStops(
+      found.map((c) => {
+        const parsed = parseColor(c);
+        return parsed ? toHex(parsed).toUpperCase() : c;
+      }),
+    );
+  }, []);
+  return (
+    <div
+      ref={ref}
+      data-theme={mode}
+      className="flex h-36 flex-col justify-between rounded-lg border border-line-subtle bg-brand-gradient p-4 text-label font-medium text-content"
+    >
+      <span>
+        {MODE_NAME[mode]} · {stops[0] ?? "…"}
+      </span>
+      <span>{stops[stops.length - 1] ?? "…"}</span>
+    </div>
+  );
+}
+
 export const Marca: Story = {
   render: () => (
     <Section
       title="Marca"
-      note="Fonte: brandbook Good Casting (p. 10–21). Usar só os arquivos de referência (substituir pelos vetores oficiais quando a marca fornecer), via componente `Logo`. O logotipo segue as fontes do brandbook; a tipografia de interface do DS é Bodoni Moda + Public Sans."
+      note="Fonte: brandbook Good Casting (p. 10–21). Usar só os vetores oficiais da marca, via componentes `Logo` e `Monogram`. O logotipo segue as fontes do brandbook; a tipografia de interface do DS é Bodoni Moda + Public Sans."
     >
       <BrandBlock title="O logotipo" lead="O principal elemento de identificação da marca.">
         <div className="grid items-center gap-10 md:grid-cols-2">
@@ -600,8 +802,19 @@ export const Marca: Story = {
             <div className="flex h-36 items-center justify-center rounded-lg bg-black">
               <Monogram tone="branco" width={110} />
             </div>
+            <div className="flex h-44 items-center justify-center rounded-lg border border-line-subtle bg-base text-content" data-theme="light">
+              <Monogram variant="completa" tone="preto" width={150} />
+            </div>
+            <div className="flex h-44 items-center justify-center rounded-lg bg-black">
+              <Monogram variant="completa" tone="branco" width={150} />
+            </div>
           </div>
         </div>
+        <BrandNote>
+          Símbolo (<code>variant="simbolo"</code>, padrão): só a pílula GD, para tamanhos pequenos. Completa (
+          <code>variant="completa"</code>): pílula, “Casting” e ®, só em tamanhos grandes; no Header (56 px) “Casting” fica
+          ilegível. Mínimo do monograma: pendente da marca.
+        </BrandNote>
       </BrandBlock>
 
       <BrandBlock title="Conceito do logotipo" lead="Design com propósito: tradição, inovação e tecnologia.">
@@ -622,22 +835,20 @@ export const Marca: Story = {
             <BrandLabel>Malha hexagonal</BrandLabel>
             <Pending label="Malha hexagonal (aguardando vetor oficial)" />
             <BrandNote>
-              No canto superior esquerdo, ocupando até 15% da largura e 24% da altura da área, na cor <code>circuit</code>. Só
-              decorativa.
+              No canto superior esquerdo, ocupando até 15% da largura e 24% da altura da área, na cor <code>circuit</code>{" "}
+              (#00FFFF). Só decorativa.
             </BrandNote>
           </div>
           <div>
             <BrandLabel>Degradê</BrandLabel>
-            <div
-              className="flex h-36 flex-col justify-between rounded-lg border border-line-subtle bg-brand-gradient p-4 text-label font-medium text-content"
-              data-theme="light"
-            >
-              <span>#FFFFFF</span>
-              <span>#9B9B9B</span>
+            <div className="grid grid-cols-2 gap-3">
+              {MODES.map((m) => (
+                <GradientSample key={m} mode={m} />
+              ))}
             </div>
             <BrandNote>
-              Só decorativo, em telas institucionais. Texto sobre ele: apenas <code>content</code> (preto #000000, 7,6:1 na
-              base).
+              Só decorativo, em telas institucionais. No escuro é o espelho do claro (preto para cinza). Texto sobre ele: apenas{" "}
+              <code>content</code> (preto no claro, branco no escuro), de 21 a 7,57:1 nos dois temas.
             </BrandNote>
           </div>
         </div>
@@ -687,8 +898,8 @@ export const Marca: Story = {
           <ProtectionArea width={200} />
         </div>
         <BrandNote>
-          No DS, X sai da largura: 25% da largura do logotipo (50px para 200px; o “G” medido tem 24,9%) e 53% da largura do
-          monograma (a altura da pílula GD).
+          No DS, X sai da largura: 25% da largura do logotipo (50px para 200px; o “G” medido tem 24,9%) e 58% da largura do
+          monograma (a altura da pílula GD, símbolo recortado na pílula).
         </BrandNote>
       </BrandBlock>
 
@@ -783,6 +994,12 @@ export const Marca: Story = {
             </div>
             <div className="flex h-44 items-center justify-center rounded-lg bg-night">
               <Monogram tone="branco" width={150} />
+            </div>
+            <div className="flex h-44 items-center justify-center rounded-lg bg-black">
+              <Monogram variant="completa" tone="branco" width={150} />
+            </div>
+            <div className="flex h-44 items-center justify-center rounded-lg bg-night">
+              <Monogram variant="completa" tone="branco" width={150} />
             </div>
           </div>
         </div>

@@ -1,6 +1,8 @@
 /*
  * DS-GoodCasting: tema. Espelha tokens/tokens.json.
  * Camadas: primitivas (:root) -> semânticas por tema ([data-theme]) -> @theme (Tailwind v4).
+ * Escuro = espelho do claro: cada neutro escuro (sufixo -dark) fica à mesma distância de contraste do preto que o
+ * original fica do branco, com o mesmo matiz. Tiffany e preenchimentos de feedback não invertem.
  * Marca: brandbook Good Casting (Azul Tiffany #81D8D0, preto, branco). Tipo do DS: Bodoni Moda + Public Sans.
  * Tons de apoio e feedback: GC-DS2 / goodcasting-app.
  */
@@ -10,40 +12,47 @@
   /* Marca (brandbook 2026): Azul Tiffany, preto, branco. */
   --gc-tiffany: #81d8d0;
   --gc-tiffany-soft: #d9f3f0;
+  --gc-tiffany-soft-dark: #051a18;
   --gc-tiffany-deep: #1f4f4b;
   --gc-teal-text: #057571;
-  --gc-teal-text-dark: #81d8d0;
-  --gc-circuit: #00fefe;
+  --gc-circuit: #00ffff;
   --gc-navy: #022330;
   --gc-petrol: #043c50;
 
   /* Neutros */
   --gc-black: #000000;
   --gc-white: #ffffff;
-  --gc-ink: #121212;
-  --gc-ink-soft: #1b1b1b;
-  --gc-gray-050: #fafafa;
   --gc-gray-100: #f5f5f5;
+  --gc-gray-100-dark: #0e0e0e;
   --gc-gray-150: #edf3f3;
+  --gc-gray-150-dark: #0f1313;
   --gc-gray-200: #e5ecec;
+  --gc-gray-200-dark: #151a1a;
   --gc-gray-300: #d3d3d3;
+  --gc-gray-300-dark: #2c2c2c;
+  --gc-gray-400: #9b9b9b;
+  --gc-gray-400-dark: #545454;
   --gc-gray-500: #8b8b8b;
+  /* Espelho exato seria #616161; clareado até 3:1 sobre o canvas escuro. */
+  --gc-gray-500-dark: #6b6b6b;
   --gc-gray-600: #5f6767;
+  --gc-gray-600-dark: #808888;
   --gc-gray-800: #333333;
-  --gc-gray-dark-200: #262626;
-  --gc-gray-dark-300: #3a3a3a;
-  --gc-gray-dark-mid: #b7b7b7;
+  --gc-gray-800-dark: #c9c9c9;
 
   /* Feedback */
   --gc-blue: #3a75e9;
   --gc-blue-text: #2f62d0;
+  --gc-blue-text-dark: #7ebffd;
   --gc-red: #dc3535;
   --gc-red-text: #c62828;
   --gc-red-text-dark: #ff6b63;
   --gc-green: #2ca54e;
   --gc-green-text: #1e7e3e;
+  --gc-green-text-dark: #6fd08a;
   --gc-yellow: #bcaa09;
   --gc-yellow-text: #8a6d00;
+  --gc-yellow-text-dark: #cdbb2a;
 }
 
 :root,
@@ -68,10 +77,11 @@
   --gc-on-brand: var(--gc-black);
   --gc-brand-soft: var(--gc-tiffany-soft);
   --gc-brand-text: var(--gc-teal-text);
+  --gc-brand-hover: var(--gc-tiffany);
+  /* Depreciado: use brand-text. Sai na próxima quebra. */
   --gc-tiffany-link: var(--gc-teal-text);
-  --gc-circuit: #00fefe;
+  /* circuit e petrol: semântica = primitiva de mesmo nome (:root), sem redeclarar. */
   --gc-night: var(--gc-navy);
-  --gc-petrol: #043c50;
   --gc-info: var(--gc-blue);
   --gc-info-text: var(--gc-blue-text);
   --gc-success: var(--gc-green);
@@ -81,6 +91,10 @@
   --gc-danger: var(--gc-red);
   --gc-danger-text: var(--gc-red-text);
   --gc-overlay: rgb(0 0 0 / 0.5);
+  --gc-shadow-card: 0 2px 8px rgb(0 0 0 / 0.1);
+  --gc-shadow-overlay: 0 8px 24px rgb(0 0 0 / 0.16);
+  --gc-gradient-from: var(--gc-white);
+  --gc-gradient-to: var(--gc-gray-400);
 
   /* Logotipo e monograma com tone=auto: herdado do [data-theme] mais próximo, funciona em ilhas de tema. */
   --gc-show-on-light: block;
@@ -90,37 +104,44 @@
 [data-theme="dark"] {
   color-scheme: dark;
   --gc-base: var(--gc-black);
-  --gc-surface: var(--gc-ink);
-  --gc-muted: var(--gc-gray-dark-200);
-  --gc-sheet: var(--gc-ink-soft);
-  --gc-canvas: var(--gc-black);
+  --gc-surface: var(--gc-black);
+  --gc-muted: var(--gc-gray-100-dark);
+  --gc-sheet: var(--gc-gray-150-dark);
+  --gc-canvas: var(--gc-gray-200-dark);
   --gc-content: var(--gc-white);
-  --gc-content-mid: var(--gc-gray-dark-mid);
-  --gc-content-low: var(--gc-gray-dark-mid);
-  --gc-content-disabled: var(--gc-gray-500);
+  --gc-content-mid: var(--gc-gray-600-dark);
+  --gc-content-low: var(--gc-gray-600-dark);
+  --gc-content-disabled: var(--gc-gray-500-dark);
   --gc-line: var(--gc-white);
-  --gc-line-subtle: var(--gc-gray-dark-300);
-  --gc-line-field: var(--gc-gray-500);
+  --gc-line-subtle: var(--gc-gray-300-dark);
+  --gc-line-field: var(--gc-gray-500-dark);
   --gc-inverse: var(--gc-white);
   --gc-on-inverse: var(--gc-black);
-  --gc-inverse-hover: var(--gc-tiffany-soft);
+  --gc-inverse-hover: var(--gc-gray-800-dark);
   --gc-brand: var(--gc-tiffany);
   --gc-on-brand: var(--gc-black);
-  --gc-brand-soft: var(--gc-tiffany-deep);
-  --gc-brand-text: var(--gc-teal-text-dark);
-  --gc-tiffany-link: var(--gc-teal-text-dark);
-  --gc-circuit: #00fefe;
+  --gc-brand-soft: var(--gc-tiffany-soft-dark);
+  /* Tons de marca: brand-text é o de maior contraste com a base; brand-hover, o intermediário. */
+  --gc-brand-text: var(--gc-tiffany);
+  --gc-brand-hover: var(--gc-tiffany-deep);
+  /* Depreciado: use brand-text. */
+  --gc-tiffany-link: var(--gc-tiffany);
   --gc-night: var(--gc-navy);
-  --gc-petrol: #043c50;
   --gc-info: var(--gc-blue);
-  --gc-info-text: #7ebffd;
+  --gc-info-text: var(--gc-blue-text-dark);
   --gc-success: var(--gc-green);
-  --gc-success-text: var(--gc-green);
+  --gc-success-text: var(--gc-green-text-dark);
   --gc-warning: var(--gc-yellow);
-  --gc-warning-text: var(--gc-yellow);
+  --gc-warning-text: var(--gc-yellow-text-dark);
   --gc-danger: var(--gc-red);
   --gc-danger-text: var(--gc-red-text-dark);
-  --gc-overlay: rgb(0 0 0 / 0.7);
+  /* Véu branco: 0,42 reproduz o contraste painel x fundo do claro (3,94:1). */
+  --gc-overlay: rgb(255 255 255 / 0.42);
+  /* No escuro, elevação é contorno de 1px, não sombra. */
+  --gc-shadow-card: 0 0 0 1px var(--gc-gray-500-dark);
+  --gc-shadow-overlay: 0 0 0 1px var(--gc-gray-500-dark);
+  --gc-gradient-from: var(--gc-black);
+  --gc-gradient-to: var(--gc-gray-400-dark);
 
   /* Logotipo e monograma com tone=auto (ver tema claro). */
   --gc-show-on-light: none;
@@ -156,6 +177,7 @@
   --color-black: var(--gc-black);
   --color-white: var(--gc-white);
   --color-brand-text: var(--gc-brand-text);
+  --color-brand-hover: var(--gc-brand-hover);
   --color-tiffany-link: var(--gc-tiffany-link);
   --color-info: var(--gc-info);
   --color-info-text: var(--gc-info-text);
@@ -166,6 +188,11 @@
   --color-danger: var(--gc-danger);
   --color-danger-text: var(--gc-danger-text);
   --color-overlay: var(--gc-overlay);
+
+  /* Sombras também trocam por tema (contorno no escuro). Com var(), o Tailwind não reescreve a cor e mantém a pilha de ring. */
+  --shadow-*: initial;
+  --shadow-card: var(--gc-shadow-card);
+  --shadow-overlay: var(--gc-shadow-overlay);
 }
 
 @theme {
@@ -201,10 +228,6 @@
   --radius-lg: 16px;
   --radius-xl: 24px;
   --radius-full: 9999px;
-
-  --shadow-*: initial;
-  --shadow-card: 0 2px 8px rgb(0 0 0 / 0.1);
-  --shadow-overlay: 0 8px 24px rgb(0 0 0 / 0.16);
 
   --breakpoint-md: 768px;
   --breakpoint-lg: 1024px;
@@ -249,9 +272,9 @@
   }
 }
 
-/* Fundo do brandbook: branco -> cinza. Decorativo. Espelha gradient.brand do tokens.json. */
+/* Fundo do brandbook: branco -> cinza no claro, preto -> cinza no escuro. Decorativo; texto só content. Espelha gradient.brand do tokens.json. */
 @utility bg-brand-gradient {
-  background-image: linear-gradient(180deg, #ffffff 0%, #9b9b9b 100%);
+  background-image: linear-gradient(180deg, var(--gc-gradient-from) 0%, var(--gc-gradient-to) 100%);
 }
 
 @layer base {

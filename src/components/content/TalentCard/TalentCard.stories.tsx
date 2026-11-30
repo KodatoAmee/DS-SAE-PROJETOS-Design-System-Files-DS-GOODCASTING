@@ -34,7 +34,7 @@ const meta = {
 
 **Anatomia.** Foto (pílula Tiffany de compatibilidade opcional) · nome + selo de verificado · metadados · perfis (\`Tag\`) · coração opcional.
 
-**Acessibilidade.** \`<article>\` rotulado pelo nome. Link único estendido sobre o cartão. O coração fica fora do link, com \`aria-pressed\`. Foto com \`alt=""\`: o nome já a descreve. Selo de verificado com nome acessível "Perfil verificado".
+**Acessibilidade.** \`<article>\` rotulado pelo nome. Link único estendido sobre o cartão. O coração fica fora do link, com \`aria-pressed\` e nome "Favoritar <nome>" (favoritado: "Remover <nome> dos favoritos"). Favoritado, o coração tem miolo Azul Tiffany (\`brand\`) e contorno \`brand-text\` (\`#057571\` no claro, porque o Tiffany sozinho some no branco); no escuro \`brand-text\` é o próprio Tiffany, então o coração fica Tiffany sólido de propósito (12,67:1 contra o fundo \`base/90\`). O anel de foco do coração é de dois tons, halo \`base\` de 2px com contorno \`brand-text\` por fora, e por isso aparece sobre qualquer foto. Foto com \`alt=""\`: o nome já a descreve. Selo de verificado com nome acessível "Perfil verificado".
         `,
       },
     },

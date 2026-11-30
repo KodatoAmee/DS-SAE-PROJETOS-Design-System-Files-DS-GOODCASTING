@@ -4,28 +4,31 @@ Lido por todo agente antes de escrever componente. Fonte da verdade dos valores:
 
 ## Linguagem visual (brandbook Good Casting + app)
 
-- Preto, branco e **Azul Tiffany `#81D8D0`** (`brand`). Tiffany nunca leva texto branco: texto sobre ele é `text-on-brand` (preto). Link e texto de marca: `text-brand-text` (`#057571`, AA).
-- Ciano do circuito (`circuit`, `#00fefe`) só decorativo (traços, pontos). Azul-noite (`night`) e azul-petróleo (`petrol`) só como fundo alternativo das versões em branco do logotipo (brandbook: noite p. 18, petróleo p. 20–21).
+- Preto, branco e **Azul Tiffany `#81D8D0`** (`brand`). Tiffany nunca leva texto branco: texto sobre ele é `text-on-brand` (preto). Link, texto de marca e anel de foco: `brand-text` (`#057571` no claro, Tiffany no escuro; AA nos dois).
+- Ciano do circuito (`circuit`, `#00FFFF`) só decorativo (traços, pontos). Azul-noite (`night`) e azul-petróleo (`petrol`) só como fundo alternativo das versões em branco do logotipo (brandbook: noite p. 18, petróleo p. 20–21).
 - Botão primário = preto sólido (`bg-inverse`). Destaque de marca = `variant="brand"` (Tiffany + texto preto). Secundário = contorno 1px `border-line`.
 - Raios: `rounded-xs`(4) checkbox · `rounded-sm`(6) · `rounded-md`(10) cartões e mídia · `rounded-control`(12) botões e controles · `rounded-lg`(16) modais e folhas · `rounded-xl`(24) · `rounded-full` pílulas, radio, switch.
-- Sombra só `shadow-card` (cartão elevado) e `shadow-overlay` (sobreposição). Nunca sombra no logotipo.
+- Tons de marca: em cada tema, `brand-text` é o tom de maior contraste com a base (texto, link, foco) e `brand-hover` é o intermediário, entre a base e o `brand-text` (hover de indicador, como na Pagination). `brand` (Tiffany) é igual nos dois temas e nunca é texto. `tiffany-link` está depreciado: use `brand-text`.
+- Sombra só `shadow-card` (cartão elevado) e `shadow-overlay` (sobreposição); no escuro elas viram contorno de 1px. Nunca sombra literal nem sombra no logotipo.
 - Tipo: **Public Sans** (`font-sans`) em tudo; **Bodoni Moda** (`font-display`) só em títulos editoriais (`text-heading`, `text-display`). Pesos: 400 texto, 500 ações e selecionado, 600 títulos Public Sans. Caixa normal (sem maiúsculas forçadas).
 - Campo = só linha inferior 1px `border-line-field`, rótulo 13px `text-content-low`, altura 40.
 - Movimento: `duration-200` hover/opacidade, `duration-300`–`duration-500` painéis, `ease-gc` (ease-in-out).
-- Marca: só via componentes `Logo` e `Monogram` (arquivos de referência, de auto-trace e redesenho, até chegarem os vetores oficiais; o monograma é provisório). Não distorcer, recolorir, girar ou aplicar efeitos.
-  - Logotipo: mínimo 120 px (brandbook p. 15), recomendado 200 px. Abaixo disso (Header, avatar, favicon), use o `Monogram`. Mínimo do monograma: pendente da marca.
-  - Versão: `tone="auto"` por padrão (principal no tema claro, negativa no escuro). `negativa` (branco com circuito ciano) sobre preto; `branco` (tudo branco) só sobre preto, azul-noite ou azul-petróleo; `preto` quando a principal não garantir contraste sobre o fundo.
+- Marca: só via componentes `Logo` e `Monogram` (vetores oficiais da marca, contornados). Não distorcer, recolorir, girar ou aplicar efeitos.
+  - Logotipo: mínimo 120 px (brandbook p. 15), recomendado 200 px. Abaixo disso (Header, avatar, favicon), use o `Monogram`. A largura mede a arte (viewBox recortado, sem margens). Mínimo do monograma: pendente da marca.
+  - Versão: `tone="auto"` por padrão (principal no tema claro, negativa no escuro). `principal` = letras pretas com circuito ciano (fundo claro); `negativa` = letras brancas com circuito ciano (sobre preto); `branco` (tudo branco, circuito incluído) só sobre preto, azul-noite ou azul-petróleo; `preto` (tudo preto, circuito incluído) quando a principal não garantir contraste sobre o fundo.
+  - `Monogram`: `variant="simbolo"` (padrão) é só a pílula GD, para tamanhos pequenos (Header, avatar, favicon). `variant="completa"` acrescenta “Casting” e ®, só para tamanhos grandes (ilegível a 56 px). Mínimo do monograma: pendente da marca.
   - Área de proteção: X = altura do "G". Nada invade essa margem em volta do `Logo` ou do `Monogram` (texto, ícone, borda ou outra imagem).
 
 ## Classes Tailwind disponíveis (só estas — o resto da paleta foi zerado)
 
-- Cor: `base surface muted sheet canvas content content-mid content-low content-disabled line line-subtle line-field inverse on-inverse inverse-hover brand on-brand brand-soft brand-text circuit night petrol info info-text success success-text warning warning-text danger danger-text overlay black white transparent current`.
+- Cor: `base surface muted sheet canvas content content-mid content-low content-disabled line line-subtle line-field inverse on-inverse inverse-hover brand on-brand brand-soft brand-text brand-hover circuit night petrol info info-text success success-text warning warning-text danger danger-text overlay black white transparent current`.
 - Texto: `text-caption`(10/14) `text-label-s`(12/16) `text-label`(13/18) `text-action`(15/20) `text-body`(14/20) `text-title-s`(16/24) `text-title`(18/24) `text-heading`(20/28) `text-display`(28/34). **Não usar `text-sm`, `text-xs`, `text-lg` etc. — não existem.**
 - Fonte: `font-sans` (Public Sans), `font-display` (Bodoni Moda).
 - Espaço: escala numérica padrão do Tailwind (base 4px).
 - Z: `z-overlay` (1200), `z-toast` (1300), `z-10`.
 - Animações: `animate-gc-fade-in`, `animate-gc-slide-up`, `animate-gc-pulse`. Fundo decorativo: `bg-brand-gradient`.
 - Breakpoints: `md:` 768, `lg:` 1024, `xl:` 1280, `2xl:` 1920.
+- `tiffany-link` ainda existe (alias de `brand-text`), mas está depreciado e sai na próxima quebra.
 - **Nunca** hex, `rgb()` ou valor arbitrário de cor (`bg-[#...]`). Valores arbitrários de tamanho só se o token não existir (ex.: `aspect-[3/4]`).
 - **Nunca** classes dinâmicas em template (`text-${x}`): use mapa de literais ou `cva`.
 
@@ -40,9 +43,19 @@ Lido por todo agente antes de escrever componente. Fonte da verdade dos valores:
 - Redação de rótulos, mensagens e exemplos: siga Introdução › Voz e texto (`src/stories/Introducao.mdx`).
 - Componente controlado **e** não controlado quando houver estado (`value`/`defaultValue`/`onValueChange`, `open`/`defaultOpen`/`onOpenChange`).
 - Acessibilidade WCAG 2.2 AA: contraste já garantido pelos tokens; alvo mínimo 24x24 (AA 2.5.8), preferir 44 em toque; roles e `aria-*` corretos; `Escape` fecha sobreposições; foco preso em Modal/Drawer e devolvido ao gatilho; `prefers-reduced-motion` já tratado no tema.
-- Overlays (Modal, Drawer, MenuDrawer): `createPortal` para `document.body`, backdrop `bg-overlay` **irmão** do painel, `aria-modal="true"`, `role="dialog"`, rótulo via `aria-labelledby`. **Sempre** usar `src/lib/overlay.ts` (`useOverlay`, ou `pushOverlay`/`isTopOverlay`/`lockScroll`): nunca pilha ou trava de scroll própria.
+- Overlays (Modal, Drawer, MenuDrawer): `createPortal` para `container ?? document.body` (prop `container?: Element | null`), backdrop `bg-overlay` **irmão** do painel, `aria-modal="true"`, `role="dialog"`, rótulo via `aria-labelledby`. **Sempre** usar `src/lib/overlay.ts` (`useOverlay`, ou `pushOverlay`/`isTopOverlay`/`lockScroll`): nunca pilha ou trava de scroll própria.
+- Tema dos portais: todo portal usa `usePortalTheme(aberto)` de `src/lib/overlay.ts`. Renderize `<span hidden ref={anchorRef} />` no lugar do componente e ponha `data-theme={theme}` na raiz do portal; com mais de uma raiz, envolva-as num `<div data-theme={theme} className="contents">`. Assim o portal segue a ilha de tema onde o componente está, não o `<html>`.
 - Estado desabilitado em controles de navegação (Anterior/Próximo, pontas de carrossel, limites de stepper): `aria-disabled` + ignorar clique, não `disabled` nativo, para o foco não cair no body.
 - Contêiner com `overflow-*` em volta de itens focáveis: dar `p-1 -m-1` para o anel de foco (offset 2px) não ser recortado.
+
+## Tema escuro
+
+- O escuro é o espelho do claro: onde o claro usa branco, o escuro usa preto. Componente só usa tokens semânticos, que já trocam com o `[data-theme]` mais próximo. **Nunca** cor por tema no componente: nada de `dark:` (no Tailwind v4 ele segue o sistema operacional, não o `data-theme`) nem seletor `[data-theme="dark"]`.
+- Não invertem: `brand`, `on-brand`, preenchimentos de feedback, `circuit`, `night`, `petrol`, logotipo e monograma (trocam de versão com `tone="auto"`, não de cor).
+- Sobre foto, as cores não seguem o tema: a faixa `bg-black/75 text-white` e o fundo `bg-base/90` dos chips e do botão de salvar ficam como estão.
+- Degradê (`bg-brand-gradient`): espelhado no escuro; texto sobre ele só `text-content`.
+- Pares proibidos (abaixo do mínimo no escuro): `text-content-mid` sobre o destaque `bg-brand/20` (4,07:1; use `text-content`); anel `brand-text` sobre `bg-inverse` (1,66:1; sobre `inverse` o anel é `on-inverse`, como o do `Toast`).
+- Conferir os dois temas antes de entregar: troque o tema na barra do Storybook e veja a story e a página de docs.
 
 ## Estrutura de arquivos por componente
 

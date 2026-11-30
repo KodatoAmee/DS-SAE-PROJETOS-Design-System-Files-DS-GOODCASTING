@@ -1,4 +1,4 @@
-import { useEffect, useRef, type RefObject } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
 
 /**
  * Comportamento comum de Modal e Drawer: foco preso, Escape fecha, foco devolvido
@@ -18,6 +18,8 @@ import { useEffect, useRef, type RefObject } from "react";
  * - `lockScroll()` / `unlockScroll()`: contador de referência do bloqueio de scroll do body
  *   (com compensação da barra de rolagem). Cada `lockScroll` precisa de exatamente um `unlockScroll`.
  * - `getFocusable(root)` / `FOCUSABLE_SELECTOR`: elementos focáveis e visíveis dentro de `root`.
+ * - `usePortalTheme(active)`: tema do portal em ilhas de tema (`data-theme` num ancestral do
+ *   componente, não no `<html>`). Ver a seção "Tema dos portais".
  *
  * Escape: o listener fica no `document` em fase de BOLHA e ignora eventos com
  * `defaultPrevented`. Handlers React (delegados no contêiner da raiz ou do portal, abaixo do
@@ -171,4 +173,64 @@ export function useOverlay({ active, panelRef, onDismiss, initialFocusRef }: Use
       if (previouslyFocused?.isConnected) previouslyFocused.focus({ preventScroll: true });
     };
   }, [active, panelRef, initialFocusRef]);
+}
+
+/* ---------------------------------------------------------------- Tema dos portais */
+
+/**
+ * Tema dos portais em ilhas de tema (DM-2).
+ *
+ * Modal, Drawer, MenuDrawer e ToastProvider montam o conteúdo por portal em `document.body`
+ * (ou em `container`), fora da árvore do componente. Numa ilha (`<div data-theme="dark">` numa
+ * página clara, ou o inverso) o portal herdaria o tema do `<html>`, não o da ilha. Este hook lê o
+ * `data-theme` do ancestral mais próximo de uma âncora renderizada NO LUGAR do componente e
+ * devolve o valor para a raiz do portal:
+ *
+ * ```tsx
+ * const { anchorRef, theme } = usePortalTheme(open);
+ * if (!open) return null;
+ * return (
+ *   <>
+ *     <span hidden ref={anchorRef} />
+ *     {createPortal(<div data-theme={theme} className="fixed inset-0 …">…</div>, container ?? document.body)}
+ *   </>
+ * );
+ * ```
+ *
+ * - Renderize a âncora só enquanto `active`: fechado, o componente não deixa nada no DOM.
+ * - Lê ao abrir, antes da pintura (`useLayoutEffect`): o painel não pisca no tema errado.
+ * - Enquanto `active`, acompanha trocas de `data-theme` em qualquer elemento da página (ex.: tema
+ *   trocado na barra do Storybook com o diálogo aberto), via `MutationObserver`.
+ * - `data-theme` vai na raiz do portal. Com mais de uma raiz (MenuDrawer: overlay + diálogo),
+ *   use um wrapper `<div data-theme={theme} className="contents">`: `display: contents` não gera
+ *   caixa e só repassa por herança as variáveis `--gc-*` e o `color-scheme` (`theme.css` não
+ *   põe fundo nem cor no `[data-theme]`); `fixed`, `z-index` e layout dos filhos não mudam.
+ * - Sobreposição aberta de dentro de outra (MenuDrawer > Modal > Drawer): a âncora da de dentro fica
+ *   no portal da de fora, então herda o tema dela.
+ * - Nenhum `[data-theme]` acima da âncora: `theme` fica `undefined` (sem atributo) e o portal
+ *   herda de onde for montado (`:root` = claro).
+ * - Com `container`, o tema continua sendo o da âncora (onde o componente está na árvore):
+ *   `container` só muda onde o portal é montado.
+ */
+export function usePortalTheme(active: boolean) {
+  const anchorRef = useRef<HTMLSpanElement>(null);
+  const [theme, setTheme] = useState<string | undefined>(undefined);
+
+  useLayoutEffect(() => {
+    if (!active) return;
+    const read = () => {
+      const host = anchorRef.current?.parentElement?.closest<HTMLElement>("[data-theme]");
+      setTheme(host?.dataset.theme || undefined);
+    };
+    read();
+    const observer = new MutationObserver(read);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+      subtree: true,
+    });
+    return () => observer.disconnect();
+  }, [active]);
+
+  return { anchorRef, theme };
 }

@@ -19,9 +19,10 @@ const meta = {
   title: "Marca/Monograma",
   component: Monogram,
   tags: ["autodocs"],
-  args: { tone: "auto", width: 120, alt: "GD Casting" },
+  args: { tone: "auto", variant: "simbolo", width: 120, alt: "GD Casting" },
   argTypes: {
     tone: { control: "inline-radio", options: ["auto", "preto", "branco"] },
+    variant: { control: "inline-radio", options: ["simbolo", "completa"] },
     width: { control: { type: "range", min: 32, max: 320, step: 4 } },
     alt: { control: "text" },
   },
@@ -30,7 +31,9 @@ const meta = {
     docs: {
       description: {
         component: `
-**O que é.** Monograma GD Casting®: símbolo para espaços pequenos (avatar, favicon, ícone do app, telas de acesso).
+**O que é.** Monograma GD Casting®. O símbolo serve a espaços pequenos (avatar, favicon, ícone do app, telas de acesso).
+
+**Formas.** \`variant="simbolo"\` (padrão): só o ícone GD. \`variant="completa"\`: símbolo com "Casting" e ®; use em tamanhos grandes, porque "Casting" fica ilegível pequeno.
 
 **Versões.** \`preto\`: sobre fundo claro. \`branco\`: sobre preto ou azul-noite (p. 18). \`auto\`: preto no claro, branco no escuro.
 
@@ -40,7 +43,7 @@ const meta = {
 
 **Acessibilidade.** \`alt="GD Casting"\` por padrão; use \`alt=""\` quando for decorativo ao lado do nome. Em \`auto\`, a versão oculta sai da árvore de acessibilidade.
 
-**Arquivos.** Redesenho provisório; o texto Casting usa fonte do sistema quando renderizado como imagem. Substituir pelo vetor oficial.
+**Arquivos.** Vetores oficiais da marca, com o texto convertido em contornos (não dependem de fonte).
         `,
       },
     },
@@ -50,32 +53,29 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Preto: Story = {
-  args: { tone: "preto" },
+export const CompletaPreto: Story = {
+  name: "Completa, preto",
+  args: { tone: "preto", variant: "completa", width: 240 },
   render: (args) => (
-    <Fundo label="Sobre branco" theme="light" className="bg-white">
+    <Fundo label="Marca completa sobre branco" theme="light" className="bg-white">
       <Monogram {...args} />
     </Fundo>
   ),
 };
 
-export const Branco: Story = {
-  args: { tone: "branco" },
+export const CompletaBranco: Story = {
+  name: "Completa, branco",
+  args: { tone: "branco", variant: "completa", width: 240 },
   render: (args) => (
-    <div className="grid gap-6 sm:grid-cols-2">
-      <Fundo label="Sobre preto" className="bg-black">
-        <Monogram {...args} />
-      </Fundo>
-      <Fundo label="Sobre azul-noite" className="bg-night">
-        <Monogram {...args} />
-      </Fundo>
-    </div>
+    <Fundo label="Marca completa sobre preto" className="bg-black">
+      <Monogram {...args} />
+    </Fundo>
   ),
 };
 
-export const Auto: Story = {
-  name: "Auto (segue o tema)",
-  args: { tone: "auto" },
+export const CompletaAuto: Story = {
+  name: "Completa, auto (segue o tema)",
+  args: { tone: "auto", variant: "completa", width: 240 },
   render: (args) => (
     <div className="grid gap-6 sm:grid-cols-2">
       <Fundo label='Ilha data-theme="light": preto' theme="light" className="bg-base">

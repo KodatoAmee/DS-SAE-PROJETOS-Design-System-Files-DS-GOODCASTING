@@ -18,7 +18,7 @@ const meta = {
     docs: {
       description: {
         component: `
-**O que é.** Barra de aviso com texto de 12px e um espaço para ações. \`inline\` fica no fluxo da página (fundo \`muted\`); \`bottom\` fica fixa no rodapé da janela (fundo \`surface\`, linha superior de 1px), como o aviso de cookies com dois botões (secundário e primário).
+**O que é.** Barra de aviso com texto de 12px e um espaço para ações. \`inline\` fica no fluxo da página (fundo \`muted\`); \`bottom\` fica fixa no rodapé da janela (fundo \`surface\`, linha superior de 1px em \`line-field\`: 3,41:1 com a página no claro e 3,94:1 no escuro, então a barra se separa do conteúdo nos dois temas), como o aviso de cookies com dois botões (secundário e primário).
 
 **Quando usar.** Informação persistente que não bloqueia a navegação: prazo de inscrição, aviso de cookies, mudança de política, falha parcial de serviço.
 

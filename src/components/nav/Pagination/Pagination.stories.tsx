@@ -23,7 +23,9 @@ const meta = {
 
 **Quando não usar.** Em listagens com rolagem infinita ou "Ver mais". \`dots\` com muitas páginas: use \`compact\`.
 
-**Anatomia.** \`nav\` · Anterior · páginas (atual em \`font-medium\` + sublinhado) · reticências · Próximo. Em \`dots\`: alvo de 24x24 com pílula de 18x6px (largura = 3x a altura, \`rounded-full\`), centralizada; contorno \`tiffany-link\` em todas, atual preenchida em \`tiffany-link\`, demais só contorno (hover preenche em \`brand\`).
+**Anatomia.** \`nav\` · Anterior · páginas (atual em \`font-medium\` + sublinhado) · reticências · Próximo. Em \`dots\`: alvo de 24x24 com pílula de 18x6px (largura = 3x a altura, \`rounded-full\`), centralizada; contorno \`brand-text\` em todas, atual preenchida em \`brand-text\`, demais só contorno (hover preenche em \`brand-hover\`).
+
+**Cores por tema (\`dots\`).** \`brand-text\` é o tom de marca de maior contraste com a base; \`brand-hover\`, o intermediário. Claro: contorno e atual \`#057571\`, hover Tiffany \`#81D8D0\` (atual × hover 3,34:1). Escuro: contorno e atual Tiffany \`#81D8D0\` (12,67:1 com a base), hover \`#1f4f4b\` (atual × hover 5,56:1). Nos dois temas a atual é a mais forte e o hover não se confunde com ela.
 
 **Acessibilidade.** \`<nav aria-label="Paginação">\`. A página atual tem \`aria-current="page"\` (em \`dots\`, \`aria-current="true"\`, semântica de carrossel). Cada número/ponto tem nome "Página N de T" (\`getPageLabel\` personaliza). Anterior/Próximo ficam \`aria-disabled="true"\` nas pontas (seguem focáveis, então o foco não cai no body ao chegar à ponta pelo teclado; o clique é ignorado). Na versão compacta o texto "1 / 6" é anunciado como "Página 1 de 6" via \`aria-live\`. Com \`getPageHref\` os controles viram links reais. Controlado (\`page\` + \`onPageChange\`) ou não (\`defaultPage\`).
         `,
@@ -48,6 +50,14 @@ export const Compacta: Story = {
 
 export const Pontos: Story = {
   args: { variant: "dots", defaultPage: 2, getPageLabel: (n, t) => `Slide ${n} de ${t}` },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Pílulas 18x6px. Atual preenchida em `brand-text`; passe o ponteiro numa pílula vazia para ver o hover em `brand-hover`. Troque o tema na barra para comparar: no escuro a atual é Tiffany e o hover, Tiffany profundo.",
+      },
+    },
+  },
 };
 
 export const Estados: Story = {

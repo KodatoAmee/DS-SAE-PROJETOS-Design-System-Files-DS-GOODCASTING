@@ -10,7 +10,7 @@ import { createPortal } from "react-dom";
 import { cn } from "../../../lib/cn";
 import { CloseButton } from "../_internal/CloseButton";
 import { useControllableState } from "../_internal/useControllableState";
-import { useOverlay } from "../_internal/useOverlay";
+import { useOverlay, usePortalTheme } from "../_internal/useOverlay";
 
 export const modalPanelVariants = cva(
   [
@@ -52,7 +52,10 @@ export interface ModalProps extends Omit<ComponentPropsWithoutRef<"div">, "title
   closeLabel?: string;
   /** Elemento que recebe o foco ao abrir. Padrão: o painel. */
   initialFocusRef?: RefObject<HTMLElement | null>;
-  /** Destino do portal. Padrão `document.body`. */
+  /**
+   * Destino do portal. Padrão `document.body`. O tema do diálogo continua sendo o do
+   * `[data-theme]` mais próximo do lugar onde o Modal está na árvore (ilha de tema).
+   */
   container?: Element | null;
 }
 
@@ -80,11 +83,13 @@ export function Modal({
   const close = () => setOpen(false);
 
   useOverlay({ active: open, panelRef, onDismiss: close, initialFocusRef });
+  // O portal sai da árvore: a âncora fica no lugar do Modal e a raiz do portal repete o tema da ilha.
+  const { anchorRef, theme } = usePortalTheme(open);
 
   if (!open || typeof document === "undefined") return null;
 
-  return createPortal(
-    <div className="fixed inset-0 z-overlay flex items-center justify-center p-4">
+  const portal = createPortal(
+    <div data-theme={theme} className="fixed inset-0 z-overlay flex items-center justify-center p-4">
       <div
         aria-hidden
         className="absolute inset-0 bg-overlay animate-gc-fade-in"
@@ -124,5 +129,12 @@ export function Modal({
       </div>
     </div>,
     container ?? document.body,
+  );
+
+  return (
+    <>
+      <span hidden ref={anchorRef} />
+      {portal}
+    </>
   );
 }
