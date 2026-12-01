@@ -11,7 +11,8 @@ export default defineConfig({
     emptyOutDir: true,
     cssCodeSplit: false,
     lib: {
-      entry: resolve(import.meta.dirname, "src/index.ts"),
+      // lib-entry.ts = index.ts + import do theme.css (o CSS não pode ir para o index.d.ts).
+      entry: resolve(import.meta.dirname, "src/lib-entry.ts"),
       formats: ["es"],
       fileName: "index",
       cssFileName: "ds-goodcasting",

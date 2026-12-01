@@ -2,7 +2,7 @@ import type { ComponentPropsWithoutRef, Ref } from "react";
 import { cn } from "../../../lib/cn";
 import { mediaAspectClasses, type MediaAspect } from "../MediaPlaceholder";
 
-export interface SkeletonProps extends ComponentPropsWithoutRef<"div"> {
+export interface SkeletonProps extends Omit<ComponentPropsWithoutRef<"div">, "children"> {
   ref?: Ref<HTMLDivElement>;
   /** `text`: linhas de 12px; `media`: bloco com proporção; `block`: retângulo livre (tamanho via `className`). */
   variant?: "text" | "media" | "block";
@@ -26,7 +26,7 @@ export function Skeleton({
     return (
       <div aria-hidden className={cn("flex w-full flex-col", className)} {...rest}>
         {Array.from({ length: Math.max(1, lines) }, (_, i) => (
-          // Linha de 12px dentro de 16px de altura de linha (text-label).
+          // Linha de 12px dentro de 16px de altura de linha (`text-label-s`, 12/16).
           <div key={i} className="flex h-4 items-center">
             <div className={cn(pulse, "h-3", lines > 1 && i === lines - 1 ? "w-3/5" : "w-full")} />
           </div>

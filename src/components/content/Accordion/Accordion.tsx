@@ -9,6 +9,7 @@ import {
   type Ref,
 } from "react";
 import { cn, focusRing } from "../../../lib/cn";
+import { useMergedRefs } from "../../form/FormField/field";
 import { Icon } from "../../icon";
 import { useControllableState } from "../_internal/useControllableState";
 
@@ -49,6 +50,7 @@ export interface AccordionProps
 }
 
 export function Accordion({
+  ref,
   type = "single",
   value: valueProp,
   defaultValue = [],
@@ -62,6 +64,8 @@ export function Accordion({
 }: AccordionProps) {
   const [value, setValue] = useControllableState(valueProp, defaultValue, onValueChange);
   const rootRef = useRef<HTMLDivElement>(null);
+  // O `ref` do consumidor e o interno (navegação por teclado) apontam para a mesma div raiz.
+  const mergedRef = useMergedRefs(rootRef, ref);
 
   const toggle = (item: string) => {
     const isOpen = value.includes(item);
@@ -93,7 +97,7 @@ export function Accordion({
   return (
     <AccordionContext.Provider value={{ value, toggle, headingLevel, divided }}>
       <div
-        ref={rootRef}
+        ref={mergedRef}
         data-accordion-root=""
         className={cn("flex flex-col text-content", divided && "border-t border-line-subtle", className)}
         onKeyDown={handleKeyDown}
@@ -108,7 +112,7 @@ export function Accordion({
 export interface AccordionItemProps extends Omit<ComponentPropsWithoutRef<"div">, "title"> {
   /** Identificador único dentro do Accordion. */
   value: string;
-  /** Texto do cabeçalho (13px, maiúsculas). */
+  /** Texto do cabeçalho (`text-action`, 15/20, caixa normal). */
   title: ReactNode;
   /** Impede abrir/fechar. */
   disabled?: boolean;

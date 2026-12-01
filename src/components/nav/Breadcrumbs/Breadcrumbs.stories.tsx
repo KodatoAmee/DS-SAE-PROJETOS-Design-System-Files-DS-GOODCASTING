@@ -18,7 +18,7 @@ const meta = {
     docs: {
       description: {
         component: `
-**O que é.** Trilha de localização em 11px/16, maiúsculas, peso 300, separada por "/".
+**O que é.** Trilha de localização em \`text-label-s\` (12px/16), peso 400, separada por "/" (\`content-low\`). Os níveis anteriores ficam em \`content-mid\` (\`content\` no hover); o item atual, em \`content\`.
 
 **Quando usar.** Em detalhes de casting e listagens com mais de um nível, para voltar a níveis superiores.
 

@@ -15,7 +15,7 @@ const meta = {
     docs: {
       description: {
         component: `
-**O que é.** Etiqueta de texto curta, 10 ou 11px, maiúsculas, peso 300. Três variantes: \`plain\` (só texto), \`outline\` (contorno 1px) e \`solid\` (fundo invertido).
+**O que é.** Etiqueta de texto curta, em caixa normal e \`font-normal\`, com cantos de pílula (\`rounded-full\`). Dois tamanhos: \`s\` = \`text-caption\` (10/14) e \`m\` = \`text-label-s\` (12/16, padrão). Três variantes: \`plain\` (só texto), \`outline\` (contorno 1px \`line\`) e \`solid\` (fundo \`inverse\`, texto \`on-inverse\`).
 
 **Quando usar.** Sinalizar novidade ("Novo"), destaque ("Urgente"), perfil ("Modelo", "Ator") ou atributo do casting. \`plain\` junto ao nome no cartão; \`outline\`/\`solid\` sobre mídia ou em listas.
 
@@ -23,7 +23,7 @@ const meta = {
 
 **Anatomia.** Contêiner (borda/fundo opcionais) · rótulo.
 
-**Acessibilidade.** É texto estático: o conteúdo é lido em sequência com o que estiver ao lado. Se a etiqueta for só visual (redundante), aplique \`aria-hidden\`. Mantenha o texto curto; maiúsculas vêm do CSS, então escreva em caixa normal no código para leitores de tela soletrarem menos.
+**Acessibilidade.** É texto estático: o conteúdo é lido em sequência com o que estiver ao lado. Se a etiqueta for só visual (redundante), aplique \`aria-hidden\`. Mantenha o texto curto e escreva em caixa normal: o componente não transforma a caixa, e texto todo em caixa alta pode ser soletrado por leitores de tela.
         `,
       },
     },
@@ -41,7 +41,7 @@ export const Tamanhos: Story = {
   render: (args) => (
     <div className="flex items-center gap-4">
       <Tag {...args} variant="outline" size="s">S · 10px</Tag>
-      <Tag {...args} variant="outline" size="m">M · 11px</Tag>
+      <Tag {...args} variant="outline" size="m">M · 12px</Tag>
     </div>
   ),
 };

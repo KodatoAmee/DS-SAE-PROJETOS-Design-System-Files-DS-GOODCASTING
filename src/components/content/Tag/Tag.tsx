@@ -15,9 +15,9 @@ export const tagVariants = cva(
         solid: "border border-inverse bg-inverse px-2.5 py-0.5 text-on-inverse",
       },
       size: {
-        /** 10/16. */
+        /** `text-caption` (10/14). */
         s: "text-caption",
-        /** 11/16. */
+        /** `text-label-s` (12/16). */
         m: "text-label-s",
       },
     },

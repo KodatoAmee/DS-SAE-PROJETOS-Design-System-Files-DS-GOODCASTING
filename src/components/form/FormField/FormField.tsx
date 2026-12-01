@@ -10,17 +10,22 @@ export interface FormFieldControlProps {
 }
 
 export interface FieldMessageProps {
+  /** Id do parágrafo de ajuda. Aponte o `aria-describedby` do controle para ele. */
   helperId?: string;
+  /** Id do parágrafo de erro. Aponte o `aria-describedby` do controle para ele. */
   errorId?: string;
+  /** Texto de ajuda. Some quando há erro. */
   helperText?: ReactNode;
+  /** Mensagem de erro. Substitui a ajuda e sai em `role="alert"`. */
   error?: ReactNode;
   className?: string;
 }
 
 /**
- * Texto de ajuda (11px, `text-content-mid`) e mensagem de erro (11px, `text-danger-text`).
- * Com erro, a mensagem substitui a ajuda. O erro usa `role="alert"` para ser anunciado
- * quando aparece.
+ * Texto de ajuda (`text-label-s` 12/16, `text-content-mid`) e mensagem de erro
+ * (`text-label-s` 12/16, `text-danger-text`), ambos peso 400. Com erro, a mensagem substitui
+ * a ajuda. O erro usa `role="alert"` para ser anunciado quando aparece. Só exibe: ligar o
+ * `aria-describedby` do controle ao id certo fica com quem usa (`useFieldIds` faz isso).
  */
 export function FieldMessage({ helperId, errorId, helperText, error, className }: FieldMessageProps) {
   if (error) {
@@ -59,9 +64,9 @@ export function useFieldIds(
 }
 
 export interface FormFieldProps extends Omit<ComponentPropsWithoutRef<"div">, "children"> {
-  /** Rótulo estático acima do controle (12px, maiúsculas). */
+  /** Rótulo estático acima do controle (`text-label` 13/18, peso 400, `text-content-low`). */
   label?: ReactNode;
-  /** Texto de ajuda abaixo (11px). */
+  /** Texto de ajuda abaixo (`text-label-s` 12/16, `text-content-mid`). */
   helperText?: ReactNode;
   /** Mensagem de erro. Substitui a ajuda e marca o controle como inválido. */
   error?: string;
@@ -75,8 +80,11 @@ export interface FormFieldProps extends Omit<ComponentPropsWithoutRef<"div">, "c
 }
 
 /**
- * Invólucro de rótulo + ajuda + erro para compor controles que não trazem os seus
- * (ex.: um `input` nativo próprio, um `ChipSelector` com mensagem de validação).
+ * Invólucro de rótulo + ajuda + erro para um elemento nativo rotulável (`input`, `select`,
+ * `textarea`) que não tem componente próprio no DS. Use só com esse elemento e a função-filho:
+ * ela entrega `id`, `aria-describedby` e `aria-invalid` para espalhar nele. Com filho comum,
+ * o `<label htmlFor>` e a ajuda ficam soltos, sem ligação com o controle. Controles do DS
+ * (`TextField`, `Select`, `ChipSelector`...) já trazem rótulo, ajuda e erro: não os envolva.
  */
 export function FormField({
   label,

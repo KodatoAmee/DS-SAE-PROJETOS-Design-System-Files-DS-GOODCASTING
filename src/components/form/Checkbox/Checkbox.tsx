@@ -9,15 +9,15 @@ import {
 } from "react";
 import { cn } from "../../../lib/cn";
 import { Icon } from "../../icon";
-import { errorTextClass, helperTextClass, joinIds, useMergedRefs } from "../FormField/field";
+import { choiceFocusRing, errorTextClass, helperTextClass, joinIds, useMergedRefs } from "../FormField/field";
 
-export interface CheckboxProps extends Omit<ComponentPropsWithoutRef<"input">, "type" | "size"> {
+export interface CheckboxProps extends Omit<ComponentPropsWithoutRef<"input">, "type" | "size" | "children"> {
   ref?: Ref<HTMLInputElement>;
-  /** Rótulo à direita da caixa (12px). */
+  /** Rótulo à direita da caixa (`text-label` 13/18, peso 400). */
   label?: ReactNode;
-  /** Texto auxiliar abaixo do rótulo (11px). */
+  /** Texto auxiliar abaixo do rótulo (`text-label-s` 12/16, `text-content-mid`). */
   description?: ReactNode;
-  /** Mensagem de erro (11px, vermelho). Liga `aria-invalid`. */
+  /** Mensagem de erro (`text-label-s` 12/16, `text-danger-text`). Liga `aria-invalid`. */
   error?: string;
   /** Estado misto ("alguns marcados"). Visual de traço; o clique resolve para marcado. */
   indeterminate?: boolean;
@@ -26,10 +26,6 @@ export interface CheckboxProps extends Omit<ComponentPropsWithoutRef<"input">, "
   /** Classe do `<input>` (visualmente oculto). `className` vai para o contêiner externo (`<label>`, descrição e erro). */
   inputClassName?: string;
 }
-
-/** Foco visível na caixa, a partir do input oculto. */
-const boxFocus =
-  "group-has-focus-visible/choice:outline group-has-focus-visible/choice:outline-1 group-has-focus-visible/choice:outline-offset-2 group-has-focus-visible/choice:outline-content";
 
 export function Checkbox({
   ref,
@@ -93,7 +89,7 @@ export function Checkbox({
             "group-has-indeterminate/choice:border-inverse group-has-indeterminate/choice:bg-inverse",
             "group-has-disabled/choice:border-content-disabled group-has-disabled/choice:group-has-checked/choice:bg-content-disabled",
             "group-has-disabled/choice:group-has-indeterminate/choice:bg-content-disabled",
-            boxFocus,
+            choiceFocusRing,
           )}
         >
           <Icon

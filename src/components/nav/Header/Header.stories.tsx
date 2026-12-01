@@ -48,9 +48,11 @@ const meta = {
 
 **Quando não usar.** Para navegação dentro de uma seção use \`Tabs\` ou \`Breadcrumbs\`. Não coloque mais de 3 ou 4 ações: o resto vai para o \`MenuDrawer\`.
 
-**Anatomia.** Botão de menu · logotipo (slot \`logo\`) · pesquisa · lista de ações (\`label\`, \`href\`/\`onClick\`, \`icon\`, \`count\`). Abaixo de \`md\` (768px): altura 48, padding 20/12, ícones 20px em alvos 40x40. De \`md\` em diante: rótulos de texto.
+**Anatomia.** Botão de menu · logotipo (slot \`logo\`) · pesquisa · lista de ações (\`label\`, \`href\`/\`onClick\`, \`icon\`, \`count\`). Em todos os breakpoints: altura 48px (\`h-12\`), respiro de 20px à esquerda e 12px à direita (\`pl-5 pr-3\`), ícones 20px em alvos 40x40 (\`h-10 min-w-10\`). Ação sem \`icon\` aparece como rótulo de texto (\`text-action\`, 15px, peso 400); o contador do ícone sai em \`text-caption\` (10px).
 
-**Acessibilidade.** Raiz \`<header>\` (landmark *banner*). O botão de menu tem \`aria-expanded\`, nome "Abrir menu"/"Fechar menu" e \`aria-controls\` apontando para a gaveta (via \`menuId\`) enquanto aberta. No mobile cada ícone recebe o rótulo como nome acessível, com o contador ("Notificações, 0"). Ações com \`href\` viram links; sem, botões.
+**Fixo (\`sticky\`).** \`sticky\` pede \`scroll-padding-top\` de 48px no elemento que rola (por exemplo, \`scroll-pt-12\` no \`<html>\`), para o foco não ficar escondido sob o Header (WCAG 2.4.11). O próprio Header compensa esse recuo nos seus controles: com \`sticky\`, todo descendente ganha \`scroll-margin-top: -48px\` (\`**:-scroll-mt-12\`), e focar "Abrir menu" ou um ícone com a página rolada não a faz pular. O Header fica na camada \`z-sticky\`, abaixo de \`z-overlay\` (gavetas e modais) e \`z-toast\`.
+
+**Acessibilidade.** Raiz \`<header>\` (landmark *banner*). O botão de menu tem \`aria-expanded\`, nome "Abrir menu"/"Fechar menu" e \`aria-controls\` apontando para a gaveta (via \`menuId\`) enquanto aberta. Cada ícone recebe o rótulo como nome acessível, com o contador ("Notificações, 0"). Ações com \`href\` viram links; sem, botões. Um \`<a>\` como filho direto do slot \`logo\` recebe o anel de foco do sistema (contorno 2px \`brand-text\`, deslocado 2px) envolvendo o monograma; dê a ele um nome acessível (\`aria-label\`) quando a imagem tiver \`alt=""\`.
         `,
       },
     },
@@ -75,6 +77,12 @@ export const Solido: Story = {
   args: { variant: "solid" },
 };
 
+/**
+ * Fixo no topo ao rolar. Na aplicação, `sticky` pede `scroll-padding-top` de 48px no elemento
+ * que rola (por exemplo, `scroll-pt-12` no `<html>`), para o foco não ficar escondido sob o
+ * Header (WCAG 2.4.11). Os controles do Header já trazem `scroll-margin-top: -48px`, que anula
+ * esse recuo para eles: focá-los não rola a página.
+ */
 export const Fixo: Story = {
   args: { variant: "solid", sticky: true },
   render: (args) => (

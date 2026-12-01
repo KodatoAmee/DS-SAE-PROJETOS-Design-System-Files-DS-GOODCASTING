@@ -20,7 +20,7 @@ const meta = {
 
 **Quando não usar.** Para estado de carregamento animado, use \`Skeleton\`. Para ícones, use \`Icon\`.
 
-**Anatomia.** Contêiner com \`aspect-ratio\` · imagem opcional · rótulo opcional centrado (10px, maiúsculas).
+**Anatomia.** Contêiner com \`aspect-ratio\`, cantos de cima \`rounded-t-md\` (10px) e de baixo retos · imagem opcional · rótulo opcional centrado (\`text-caption\`, 10/14, caixa normal, \`content-low\`).
 
 **Acessibilidade.** Sem \`src\` e sem \`label\` é decorativo. Com \`label\` recebe \`role="img"\` e nome acessível. Com \`src\`, informe \`alt\` quando a imagem transmitir informação; deixe vazio quando o texto ao lado já a descreve (caso dos cartões de talento e de casting).
         `,

@@ -21,15 +21,15 @@ const meta = {
     docs: {
       description: {
         component: `
-**O que é.** Campo de texto de uma linha. Sem fundo e sem caixa: só a linha inferior de 1px (\`border-line-field\`), altura 40. O rótulo (12px, maiúsculas, \`text-content-low\`) fica na linha do texto quando o campo está vazio e flutua para o topo com foco ou valor.
+**O que é.** Campo de texto de uma linha. Sem fundo e sem caixa: só a linha inferior de 1px (\`border-line-field\`), altura 40. O rótulo (\`text-label\` 13/18, peso 400, \`text-content-low\`) fica na linha do texto quando o campo está vazio e flutua para o topo com foco ou valor. Com o ponteiro em cima e sem foco, a linha fica \`brand\` (Tiffany).
 
 **Quando usar.** Dados curtos digitados: nome, e-mail, senha, telefone, CEP.
 
 **Quando não usar.** Texto longo (use \`TextArea\`), escolha entre opções fixas (use \`Select\`, \`RadioGroup\` ou \`ChipSelector\`), pesquisa (use \`SearchField\`).
 
-**Anatomia.** Linha inferior · rótulo flutuante · texto (13/20, peso 300, padding \`18px 0 2px\`) · adorno final opcional (ex.: Mostrar/Ocultar senha) · ajuda ou erro (11px).
+**Anatomia.** Linha inferior · rótulo flutuante · texto (\`text-body\` 14/20, peso 400, padding \`18px 0 2px\`) · adorno final opcional (ex.: Mostrar/Ocultar senha) · ajuda ou erro (\`text-label-s\` 12/16).
 
-**Acessibilidade.** \`<label htmlFor>\` real, id via \`useId\`. Ajuda e erro ligados por \`aria-describedby\`; com erro, \`aria-invalid="true"\` e mensagem em \`role="alert"\` (a mensagem substitui a ajuda). Foco: a linha passa de cinza a preta (\`border-line\`). Em \`type="password"\`, o botão Mostrar/Ocultar já vem embutido, com nome "Mostrar senha"/"Ocultar senha".
+**Acessibilidade.** \`<label htmlFor>\` real, id via \`useId\`. Ajuda e erro ligados por \`aria-describedby\`; com erro, \`aria-invalid="true"\` e mensagem em \`role="alert"\` (a mensagem substitui a ajuda). Foco: a linha inferior passa a 2px em \`line\` (preta no claro, branca no escuro), sem mudar a altura; com erro, 2px em \`danger\`. Em \`type="password"\`, o botão Mostrar/Ocultar já vem embutido, com nome "Mostrar senha"/"Ocultar senha".
         `,
       },
     },

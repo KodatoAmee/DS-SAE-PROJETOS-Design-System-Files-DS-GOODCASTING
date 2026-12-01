@@ -26,7 +26,7 @@ const meta = {
     docs: {
       description: {
         component: `
-**O que é.** \`<select>\` nativo com o visual dos campos: só a linha inferior, rótulo de 12px no topo e \`chevron-down\` à direita. A lista aberta é a do sistema operacional.
+**O que é.** \`<select>\` nativo com o visual dos campos: só a linha inferior, rótulo (\`text-label\` 13/18) no topo, valor em \`text-body\` 14/20 e \`chevron-down\` à direita. A lista aberta é a do sistema operacional. Foco: linha inferior de 2px em \`line\` (em \`danger\` com erro); hover sem foco: linha \`brand\` (Tiffany).
 
 **Quando usar.** Escolha única numa lista média ou longa e conhecida (estado, país, prefixo).
 

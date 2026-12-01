@@ -55,7 +55,7 @@ const meta = {
     docs: {
       description: {
         component: `
-**O que é.** Rodapé global: colunas de links em 11px maiúsculas, linha de seletor de país/idioma e texto legal em 10px. Slot \`newsletter\` opcional acima das colunas.
+**O que é.** Rodapé global: colunas de links em \`text-label-s\` (12px/16, peso 400), linha de seletor de país/idioma no mesmo estilo e texto legal em \`text-caption\` (10px/14, \`content-low\`). Slot \`newsletter\` opcional acima das colunas.
 
 **Quando usar.** No fim de todas as páginas, para links institucionais, ajuda e políticas.
 

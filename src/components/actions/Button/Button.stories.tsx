@@ -15,15 +15,15 @@ const meta = {
     docs: {
       description: {
         component: `
-**O que é.** Gatilho de ação. Retangular, raio 0, texto em maiúsculas e peso 300.
+**O que é.** Gatilho de ação. Cantos arredondados (\`rounded-control\`, 12px), texto em caixa normal e peso 500 (\`font-medium\`).
 
 **Quando usar.** \`primary\` para a ação principal da tela (uma só). \`secondary\` para alternativas. \`tertiary\` para ações de baixa ênfase em barras e listas (Filtros, Vista).
 
 **Quando não usar.** Para navegar entre páginas, use \`Link\`. Para só um ícone, use \`IconButton\`.
 
-**Anatomia.** Contêiner (1px de borda) · ícone opcional · rótulo.
+**Anatomia.** Contêiner (40 / 48 / 56px de altura, borda 1px, \`rounded-control\`) · ícone opcional de 16px · rótulo (\`text-label\` 13/18 no \`s\`; \`text-action\` 15/20 no \`m\` e no \`l\`).
 
-**Acessibilidade.** \`type="button"\` por padrão. Em \`loading\` recebe \`aria-busy\` e \`aria-disabled\`, mantendo o foco. Use \`size="l"\` (44px) em telas de toque.
+**Acessibilidade.** \`type="button"\` por padrão. Em \`loading\` recebe \`aria-busy\` e \`aria-disabled\`, mantendo o foco. Use \`size="l"\` (56px) em telas de toque.
         `,
       },
     },

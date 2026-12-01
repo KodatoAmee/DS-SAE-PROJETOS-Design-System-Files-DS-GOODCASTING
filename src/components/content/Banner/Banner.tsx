@@ -23,7 +23,7 @@ export interface BannerProps
   extends Omit<ComponentPropsWithoutRef<"div">, "title">,
     VariantProps<typeof bannerVariants> {
   ref?: Ref<HTMLDivElement>;
-  /** Título curto (12px, maiúsculas) acima do texto. */
+  /** Título curto acima do texto, em caixa normal, na mesma escala do texto (`text-label`, 13/18). */
   title?: ReactNode;
   /** Ações (Buttons). Na barra de cookies: secundário + primário. */
   actions?: ReactNode;

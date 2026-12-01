@@ -99,7 +99,10 @@ function Timeline() {
   const list = castings.filter((c) => category[0] === "Todos" || c.category === category[0]);
 
   return (
-    <div className="-m-6 bg-base">
+    // Header sticky de 48px (`h-12`): quem rola é o `<html>` do iframe, então o `scroll-padding-top`
+    // vai nele (`html:has(...)`), para o foco não ficar escondido sob o Header (WCAG 2.4.11).
+    // Os controles do próprio Header anulam esse recuo (`scroll-margin-top: -48px`, no componente).
+    <div className="-m-6 bg-base [html:has(&)]:scroll-pt-12">
       <Header
         variant="solid"
         sticky
@@ -146,6 +149,8 @@ function Timeline() {
             <CastingCard
               key={c.title}
               href="#"
+              // Logo abaixo do `h1` da página: título do cartão em `h2` (o padrão `h3` pularia um nível).
+              titleAs="h2"
               title={c.title}
               category={c.category}
               location={c.location}
@@ -312,6 +317,8 @@ function Shortlist() {
           <TalentCard
             key={t.name}
             href="#"
+            // Logo abaixo do `h1` da página: nome em `h2` (o padrão `h3` pularia um nível).
+            nameAs="h2"
             {...t}
             saved={fav.includes(t.name)}
             onSavedChange={(on) => setFav((f) => (on ? [...f, t.name] : f.filter((n) => n !== t.name)))}

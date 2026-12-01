@@ -22,7 +22,7 @@ const meta = {
 
 **Quando não usar.** Para ações curtas (botão enviando) use \`loading\` do \`Button\`. Para carregamentos de menos de ~300ms, não mostre nada.
 
-**Anatomia.** Blocos retangulares sem raio, mesma altura de linha da tipografia real.
+**Anatomia.** Blocos \`bg-muted\` \`rounded-md\` (10px) com \`animate-gc-pulse\`. \`text\` = linhas de 12px em 16px de altura de linha (\`text-label-s\`), a última a 60% quando há mais de uma. A capa do \`CastingCardSkeleton\` não tem raio próprio (\`rounded-none\`) e é recortada pelo cartão (\`rounded-md\` + \`overflow-hidden\`).
 
 **Acessibilidade.** Os blocos são \`aria-hidden\`. Marque o contêiner com \`aria-busy="true"\` durante o carregamento e, se for demorado, anuncie com um texto \`sr-only\` ("Carregando castings"). A pulsação respeita \`prefers-reduced-motion\`.
         `,

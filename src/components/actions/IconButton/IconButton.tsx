@@ -28,7 +28,7 @@ export const iconButtonVariants = cva(
         /** 44px: alvo de toque. */
         l: "h-11 min-w-11",
       },
-      /** Com contador o botão deixa de ser quadrado e ganha respiro lateral. */
+      /** Com contador o botão fica mais largo que alto e ganha respiro lateral de 8px. */
       withBadge: { true: "gap-1 px-2", false: "" },
     },
     defaultVariants: { variant: "ghost", size: "m", withBadge: false },
@@ -45,7 +45,7 @@ export interface IconButtonProps
   icon: IconName;
   /** Nome acessível (vira `aria-label`). Obrigatório: o botão não tem texto visível. */
   label: string;
-  /** Contador 11px ao lado do ícone (ex.: "Salvos 2"). Acima de 99 mostra "99+". */
+  /** Contador em `text-label-s` (12/16) ao lado do ícone (ex.: "Salvos 2"). Acima de 99 mostra "99+". */
   badge?: number;
 }
 

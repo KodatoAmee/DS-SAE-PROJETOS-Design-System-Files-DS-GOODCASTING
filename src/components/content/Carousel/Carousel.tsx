@@ -208,7 +208,7 @@ export function Carousel({
         onScroll={onScroll}
         className={cn(
           "relative flex snap-x snap-mandatory gap-2.5 overflow-x-auto overscroll-x-contain",
-          // Respiro de 4px para o anel de foco dos slides (1px + offset 2px) não ser recortado
+          // Respiro de 4px para o anel de foco dos slides (`focusRing`: contorno 2px + offset 2px) não ser recortado
           // pelo overflow. `-m-1` compensa o `p-1`: os itens ficam onde estavam; `scroll-px-1`
           // faz o snap alinhar na borda do padding, não na da faixa.
           "-m-1 p-1 scroll-px-1",

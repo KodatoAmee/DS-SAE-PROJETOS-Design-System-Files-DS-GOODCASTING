@@ -11,7 +11,7 @@ export const buttonGroupVariants = cva("flex", {
     },
     /** Bloco compacto: vão de 4px entre os botões. */
     attached: {
-      true: "[&>*]:relative [&>*:hover]:z-10 [&>*:focus-visible]:z-10",
+      true: "[&>*]:relative [&>*:hover]:z-raised [&>*:focus-visible]:z-raised",
       false: "",
     },
     fullWidth: { true: "w-full", false: "" },

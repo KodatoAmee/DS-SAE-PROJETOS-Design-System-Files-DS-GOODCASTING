@@ -38,7 +38,7 @@ const meta = {
 
 **Anatomia.** Capa (categoria, faixa "prazo expirado") · \`StatusBadge\` opcional · título 2 linhas · metadados · prazo + \`FeeLabel\` · "Seu personagem" opcional · coração opcional.
 
-**Acessibilidade.** \`<article>\` rotulado pelo título. Um único link, no título, estendido sobre o cartão com \`::after\`. O coração fica **fora** do link, com \`aria-pressed\` e nome "Salvar <título>" (salvo: "Remover <título> dos salvos"). Salvo, o coração tem miolo Azul Tiffany (\`brand\`) e contorno \`brand-text\` (\`#057571\` no claro, porque o Tiffany sozinho some no branco); no escuro \`brand-text\` é o próprio Tiffany, então o coração fica Tiffany sólido de propósito (12,67:1 contra o fundo \`base/90\`). O anel de foco do coração é de dois tons, halo \`base\` de 2px com contorno \`brand-text\` por fora, e por isso aparece sobre qualquer foto. Prazo urgente usa texto vermelho **e** a frase do prazo (cor não é a única pista).
+**Acessibilidade.** \`<article>\` rotulado pelo título. Um único link, no título, estendido sobre o cartão com \`::after\`. O coração fica **fora** do link, com nome fixo "Salvar <título>" e o estado só em \`aria-pressed\` (o nome não muda quando salva: nome e estado trocando juntos confundem o leitor de tela). Salvo, o coração tem miolo Azul Tiffany (\`brand\`) e contorno \`brand-text\` (\`#057571\` no claro, porque o Tiffany sozinho some no branco); no escuro \`brand-text\` é o próprio Tiffany, então o coração fica Tiffany sólido de propósito (12,67:1 contra o fundo \`base/90\`). O anel de foco do coração é de dois tons, halo \`base\` de 2px com contorno \`brand-text\` por fora, e por isso aparece sobre qualquer foto. Prazo urgente usa texto vermelho **e** a frase do prazo (cor não é a única pista).
         `,
       },
     },
@@ -65,6 +65,12 @@ export const PrazoUrgente: Story = {
 
 export const Expirado: Story = {
   args: { expired: true, status: "expirado" },
+};
+
+/** `roles` e `slots` iguais a 0, sem `location`: a linha de metadados some (nenhum "0" solto no cartão). */
+export const SemMetadados: Story = {
+  name: "Sem personagens nem vagas",
+  args: { location: undefined, roles: 0, slots: 0 },
 };
 
 export const Salvar: Story = {

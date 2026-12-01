@@ -1,10 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { ChipSelector } from "../ChipSelector";
-import { FormField } from "./FormField";
+import { useId } from "react";
+import { FieldMessage, FormField } from "./FormField";
+import { staticLabel } from "./field";
 
 const meta = {
   title: "Formulário/FormField",
   component: FormField,
+  subcomponents: { FieldMessage },
   tags: ["autodocs"],
   args: {
     label: "Número do cartão-presente",
@@ -16,15 +18,15 @@ const meta = {
     docs: {
       description: {
         component: `
-**O que é.** Invólucro que dá a um controle qualquer o rótulo estático (12px maiúsculas, \`text-content-low\`), a ajuda (11px, \`text-content-mid\`) e o erro (11px, \`text-danger-text\`) do sistema. É a mesma peça usada por dentro de \`TextField\`, \`TextArea\`, \`Select\` e \`RadioGroup\`.
+**O que é.** Invólucro que dá a um elemento nativo o rótulo estático (\`text-label\` 13/18, peso 400, \`text-content-low\`), a ajuda (\`text-label-s\` 12/16, \`text-content-mid\`) e o erro (\`text-label-s\` 12/16, \`text-danger-text\`) do sistema. A ajuda e o erro vêm do \`FieldMessage\`, a mesma peça usada por dentro de \`TextField\`, \`TextArea\`, \`Select\`, \`RadioGroup\` e \`ChipSelector\`.
 
-**Quando usar.** Compor um controle que não traz rótulo/ajuda/erro próprios (um \`<input>\` nativo específico, um controle de terceiros).
+**Quando usar.** Só com um elemento nativo rotulável (\`<input>\`, \`<select>\`, \`<textarea>\`) que não tem componente próprio no DS, e sempre com \`children\` como função.
 
-**Quando não usar.** Com \`TextField\`, \`TextArea\`, \`Select\`, \`RadioGroup\`, \`ChipSelector\`: eles já incluem tudo.
+**Quando não usar.** Com \`TextField\`, \`TextArea\`, \`Select\`, \`RadioGroup\`, \`ChipSelector\`, \`Checkbox\` ou \`Switch\`: eles já trazem rótulo, ajuda e erro (no \`ChipSelector\`, use \`helperText\` e \`error\`). Envolver um deles, ou passar um filho comum, deixa o rótulo e a ajuda soltos, sem \`aria-describedby\` no controle.
 
 **Anatomia.** Rótulo · controle (filho) · ajuda **ou** erro (o erro substitui a ajuda).
 
-**Acessibilidade.** Passe \`children\` como função para receber \`id\`, \`aria-describedby\` e \`aria-invalid\` e espalhá-los no elemento nativo. O \`<label htmlFor>\` aponta para esse \`id\` (gerado com \`useId\` ou via \`controlId\`). Erro em \`role="alert"\`.
+**Acessibilidade.** \`children\` como função recebe \`id\`, \`aria-describedby\` e \`aria-invalid\` para espalhar no elemento nativo. O \`<label htmlFor>\` aponta para esse \`id\` (gerado com \`useId\` ou via \`controlId\`). Erro em \`role="alert"\`.
         `,
       },
     },
@@ -34,8 +36,15 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const nativeInput =
-  "h-10 w-full border-0 border-b border-line-field bg-transparent text-body font-normal text-content outline-none focus:border-line aria-invalid:border-danger";
+/*
+ * Input nativo com o desenho dos campos de linha: linha de 1px em `line-field`; em foco, 2px em
+ * `line`; com erro, `danger`. Um `<input>` não aceita `::after`, então aqui a própria borda passa
+ * a 2px (com `border-box`, a altura de 40px não muda).
+ */
+const nativeInput = [
+  "h-10 w-full border-0 border-b border-line-field bg-transparent text-body font-normal text-content",
+  "focus:border-b-2 focus:border-line focus:outline-hidden aria-invalid:border-danger",
+].join(" ");
 
 export const ComInputNativo: Story = {
   name: "Com input nativo",
@@ -62,14 +71,47 @@ export const ComErro: Story = {
   ),
 };
 
-export const ComControleDoDS: Story = {
-  name: "Com controle do DS",
-  args: { label: undefined, helperText: "Escolha a área principal do seu perfil." },
-  render: (args) => (
-    <div className="max-w-[398px]">
-      <FormField {...args}>
-        <ChipSelector label="Área" options={[{ value: "Atuação" }, { value: "Moda" }, { value: "Locução" }]} />
-      </FormField>
+/** `FieldMessage` sozinho, ligado ao controle pelo `aria-describedby` que o próprio uso monta. */
+function FieldMessageDemo({ label, helperText, error }: { label: string; helperText: string; error?: string }) {
+  const id = useId();
+  const helperId = `${id}-ajuda`;
+  const errorId = `${id}-erro`;
+  return (
+    <div className="flex flex-col">
+      <label htmlFor={id} className={`${staticLabel} mb-2`}>
+        {label}
+      </label>
+      <input
+        id={id}
+        aria-describedby={error ? errorId : helperId}
+        aria-invalid={error ? true : undefined}
+        defaultValue={error ? "GC10" : undefined}
+        className={nativeInput}
+      />
+      <FieldMessage helperId={helperId} errorId={errorId} helperText={helperText} error={error} />
+    </div>
+  );
+}
+
+export const MensagemDoCampo: Story = {
+  name: "FieldMessage",
+  parameters: {
+    controls: { disable: true },
+    docs: {
+      description: {
+        story:
+          "Ajuda ou erro abaixo de um controle. Só exibe: quem usa liga o `aria-describedby` do controle ao `helperId` ou ao `errorId` (o `FormField` e o `useFieldIds` fazem isso). Com erro, a mensagem substitui a ajuda.",
+      },
+    },
+  },
+  render: () => (
+    <div className="flex max-w-[398px] flex-col gap-6">
+      <FieldMessageDemo label="Cupom" helperText="Vale para a primeira compra." />
+      <FieldMessageDemo
+        label="Cupom"
+        helperText="Vale para a primeira compra."
+        error="Cupom expirado."
+      />
     </div>
   ),
 };

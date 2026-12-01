@@ -26,7 +26,7 @@ const meta = {
     docs: {
       description: {
         component: `
-**O que é.** Abas de texto em maiúsculas (13px, peso 300). A selecionada ganha \`font-medium\` e sublinhado de 1px. Sem caixas, sem fundo.
+**O que é.** Abas de texto em \`text-action\` (15px/20), peso 400 (\`font-normal\`). A selecionada ganha peso 500 (\`font-medium\`) e, na horizontal, sublinhado de 1px; na vertical, uma linha de 1px (\`line\`) sob a aba que corre até a borda do painel. Desabilitada em \`content-disabled\`. Sem caixas, sem fundo.
 
 **Quando usar.** Alternar entre vistas irmãs do mesmo contexto: categorias no menu (vertical), Sobre/Personagens/Candidatos no casting (horizontal).
 

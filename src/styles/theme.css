@@ -37,6 +37,8 @@
   --gc-gray-500-dark: #6b6b6b;
   --gc-gray-600: #5f6767;
   --gc-gray-600-dark: #808888;
+  --gc-gray-700: #4a5252;
+  --gc-gray-700-dark: #9aa2a2;
   --gc-gray-800: #333333;
   --gc-gray-800-dark: #c9c9c9;
 
@@ -64,7 +66,7 @@
   --gc-sheet: var(--gc-gray-150);
   --gc-canvas: var(--gc-gray-200);
   --gc-content: var(--gc-black);
-  --gc-content-mid: var(--gc-gray-600);
+  --gc-content-mid: var(--gc-gray-700);
   --gc-content-low: var(--gc-gray-600);
   --gc-content-disabled: var(--gc-gray-500);
   --gc-line: var(--gc-black);
@@ -109,7 +111,7 @@
   --gc-sheet: var(--gc-gray-150-dark);
   --gc-canvas: var(--gc-gray-200-dark);
   --gc-content: var(--gc-white);
-  --gc-content-mid: var(--gc-gray-600-dark);
+  --gc-content-mid: var(--gc-gray-700-dark);
   --gc-content-low: var(--gc-gray-600-dark);
   --gc-content-disabled: var(--gc-gray-500-dark);
   --gc-line: var(--gc-white);
@@ -236,6 +238,8 @@
 
   --ease-gc: ease-in-out;
 
+  --z-index-raised: 1;
+  --z-index-sticky: 10;
   --z-index-overlay: 1200;
   --z-index-toast: 1300;
 

@@ -12,17 +12,20 @@ import { useControllableState } from "../_internal/useControllableState";
 
 export const tabVariants = cva(
   [
-    "inline-flex min-h-6 items-center text-left text-action font-normal whitespace-nowrap",
+    "inline-flex min-h-6 items-center text-left text-action whitespace-nowrap",
     "underline-offset-4 decoration-1",
     "disabled:pointer-events-none disabled:text-content-disabled",
     focusRing,
   ],
   {
     variants: {
+      // O peso fica só aqui, nunca na base: `tabVariants()` não passa por `cn`, e no CSS
+      // compilado `.font-normal` vem depois de `.font-medium` e venceria a aba selecionada.
       selected: {
         /** Selecionado: peso 500 (+ sublinhado ou linha, conforme a orientação). */
         true: "font-medium",
-        false: "",
+        /** Não selecionado: peso 400. */
+        false: "font-normal",
       },
       orientation: {
         horizontal: "py-2",
@@ -151,7 +154,7 @@ export function Tabs({
         aria-orientation={orientation}
         onKeyDown={handleKeyDown}
         className={cn(
-          // Horizontal: `-m-1 p-1` dá respiro ao anel de foco (outline 1 + offset 2)
+          // Horizontal: `-m-1 p-1` dá respiro ao anel de foco (outline 2 + offset 2)
           // que o `overflow-x-auto` recortaria, sem mudar o alinhamento visual.
           vertical ? "flex shrink-0 flex-col items-stretch gap-1 self-start pr-8" : "-m-1 flex gap-6 overflow-x-auto p-1",
           listClassName,

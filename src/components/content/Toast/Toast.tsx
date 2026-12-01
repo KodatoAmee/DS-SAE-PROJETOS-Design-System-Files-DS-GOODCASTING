@@ -20,9 +20,14 @@ import { getFocusable, usePortalTheme } from "../_internal/useOverlay";
 
 export type ToastTone = "default" | "error";
 
-/** Anel de foco sobre fundo invertido (mesma forma do `focusRing`, cor oposta). */
+/**
+ * Anel de foco sobre fundo invertido (mesma forma do `focusRing`, cor oposta: `on-inverse`).
+ * A cor fica fora do prefixo `focus-visible:` (como no `focusRing`): já está definida antes do foco,
+ * então nenhuma transição anima a cor do anel quando ele aparece. Em repouso, `outline-none` (não `outline-hidden`,
+ * que no alto contraste desenha o contorno também fora do foco).
+ */
 const inverseFocusRing =
-  "outline-hidden focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-inverse";
+  "outline-none outline-on-inverse focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2";
 
 export interface ToastAction {
   label: string;

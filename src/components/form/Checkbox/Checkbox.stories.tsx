@@ -12,15 +12,15 @@ const meta = {
     docs: {
       description: {
         component: `
-**O que é.** Caixa de seleção quadrada de 16px com borda de 1px (\`border-line\`). Marcada: fundo \`bg-inverse\` com \`check\` em \`text-on-inverse\`. Indeterminada: mesmo fundo com traço (\`minus\`). Rótulo de 12px.
+**O que é.** Caixa de seleção de 16px com cantos de 4px (\`rounded-xs\`) e borda de 1px (\`border-line\`). Marcada: fundo \`bg-inverse\` com \`check\` em \`text-on-inverse\`. Indeterminada: mesmo fundo com traço (\`minus\`). Rótulo em \`text-label\` 13/18, peso 400.
 
 **Quando usar.** Opções independentes (zero, uma ou várias), aceite de termos, filtros de lista.
 
 **Quando não usar.** Escolha única entre opções (use \`RadioGroup\`). Ligar/desligar com efeito imediato (use \`Switch\`).
 
-**Anatomia.** Caixa · marca (check ou traço) · rótulo · descrição opcional (11px) · erro opcional.
+**Anatomia.** Caixa · marca (check ou traço) · rótulo · descrição opcional (\`text-label-s\` 12/16) · erro opcional (\`text-label-s\` 12/16, \`text-danger-text\`).
 
-**Acessibilidade.** \`<input type="checkbox">\` nativo, visualmente oculto (\`sr-only\`) mas focável e anunciado; o \`<label>\` envolve tudo, então clicar no texto marca. Foco visível desenhado na caixa (anel de 1px). \`indeterminate\` é aplicado na propriedade DOM, e leitores anunciam "misto". Descrição e erro entram em \`aria-describedby\`; erro com \`aria-invalid\` e \`role="alert"\`. A linha tem no mínimo 24px de altura.
+**Acessibilidade.** \`<input type="checkbox">\` nativo, visualmente oculto (\`sr-only\`) mas focável e anunciado; o \`<label>\` envolve tudo, então clicar no texto marca. Foco visível desenhado na caixa: contorno sólido de 2px em \`brand-text\`, deslocado 2px (o desenho do \`focusRing\`). \`indeterminate\` é aplicado na propriedade DOM, e leitores anunciam "misto". Descrição e erro entram em \`aria-describedby\`; erro com \`aria-invalid\` e \`role="alert"\`. A linha tem no mínimo 24px de altura.
         `,
       },
     },

@@ -15,13 +15,13 @@ const meta = {
     docs: {
       description: {
         component: `
-**O que é.** Interruptor liga/desliga. Trilho **retangular** de 32x16 com borda de 1px e botão **quadrado** de 12px. Ligado: trilho \`bg-inverse\` e botão \`bg-on-inverse\` à direita.
+**O que é.** Interruptor liga/desliga. Trilho em pílula (\`rounded-full\`) de 32x16 com borda de 1px e botão circular de 12px. Ligado: trilho \`bg-inverse\` e botão \`bg-on-inverse\` à direita.
 
 **Quando usar.** Preferências com efeito imediato, sem botão de salvar (notificações, modo escuro).
 
 **Quando não usar.** Escolha que só vale ao enviar um formulário (use \`Checkbox\`). Mais de dois estados (use \`RadioGroup\`).
 
-**Anatomia.** Trilho · botão · rótulo (12px) · descrição opcional (11px).
+**Anatomia.** Trilho · botão · rótulo (\`text-label\` 13/18, peso 400) · descrição opcional (\`text-label-s\` 12/16).
 
 **Acessibilidade.** \`<button role="switch" aria-checked>\`: Espaço e Enter alternam. O rótulo é um \`<label htmlFor>\` real (clicar no texto também alterna). Área de toque estendida a 24px de altura sem mudar o desenho. Com \`name\`, envia um \`<input type="hidden">\` quando ligado.
         `,

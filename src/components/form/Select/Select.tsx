@@ -12,9 +12,9 @@ export interface SelectOption {
 
 export interface SelectProps extends Omit<ComponentPropsWithoutRef<"select">, "size" | "multiple"> {
   ref?: Ref<HTMLSelectElement>;
-  /** Rótulo (12px, maiúsculas), sempre no topo: o `<select>` sempre mostra um texto. */
+  /** Rótulo (`text-label` 13/18, peso 400, `text-content-low`), sempre no topo: o `<select>` sempre mostra um texto. */
   label?: ReactNode;
-  /** Texto de ajuda abaixo da linha (11px). */
+  /** Texto de ajuda abaixo da linha (`text-label-s` 12/16, `text-content-mid`). */
   helperText?: ReactNode;
   /** Mensagem de erro. Pinta a linha de vermelho e liga `aria-invalid`. */
   error?: string;
@@ -57,7 +57,7 @@ export function Select({
 
   return (
     <div className={cn("w-full", className)}>
-      <div className={cn(fieldLine, "h-10", fieldLineState({ error: !!error, disabled }), !disabled && !error && "hover:border-brand")}>
+      <div className={cn(fieldLine, "h-10", fieldLineState({ error: !!error, disabled }))}>
         <select
           ref={ref}
           id={ids.controlId}

@@ -2,7 +2,7 @@ import { useId, useRef, useState, type ComponentPropsWithoutRef, type KeyboardEv
 import { cn, focusRing } from "../../../lib/cn";
 
 export interface ViewSelectorProps
-  extends Omit<ComponentPropsWithoutRef<"div">, "defaultValue" | "onChange" | "role"> {
+  extends Omit<ComponentPropsWithoutRef<"div">, "defaultValue" | "onChange" | "role" | "children"> {
   ref?: Ref<HTMLDivElement>;
   /** Densidades disponíveis (colunas por linha). Padrão `[1, 2, 3]`. */
   options?: number[];

@@ -14,13 +14,13 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        /** Preto sólido, texto branco. Uma por tela. */
+        /** Fundo `inverse` (preto no claro, branco no escuro), texto `on-inverse`. Uma por tela. */
         primary:
           "border border-inverse bg-inverse text-on-inverse hover:border-inverse-hover hover:bg-inverse-hover disabled:border-content-disabled disabled:bg-content-disabled",
-        /** Azul Tiffany, texto preto (13:1). Destaque de marca: "Completar perfil", "Candidatar". */
+        /** Fundo `brand` (Azul Tiffany), texto `on-brand` (preto, 12,67:1). Destaque de marca: "Completar perfil", "Candidatar". */
         brand:
           "border border-brand bg-brand text-on-brand hover:opacity-85 disabled:border-content-disabled disabled:bg-content-disabled disabled:text-on-inverse",
-        /** Contorno 1px, fundo da página. */
+        /** Contorno 1px `line`, fundo transparente; no hover a borda vai a `brand`. */
         secondary:
           "border border-line bg-transparent text-content hover:border-brand disabled:border-content-disabled disabled:text-content-disabled",
         /** Só texto, sem sublinhado no hover. */
@@ -28,11 +28,11 @@ export const buttonVariants = cva(
           "border border-transparent bg-transparent text-content underline-offset-4 disabled:text-content-disabled",
       },
       size: {
-        /** 40px: ações compactas. */
+        /** 40px, `text-label` (13/18): ações compactas. */
         s: "h-10 px-4 text-label",
-        /** 48px: padrão. */
+        /** 48px, `text-action` (15/20): padrão. */
         m: "h-12 px-5 text-action",
-        /** 56px: CTA de rodapé do app. */
+        /** 56px, `text-action` (15/20): CTA de rodapé do app e alvo de toque. */
         l: "h-14 px-6 text-action",
       },
       fullWidth: { true: "w-full", false: "" },

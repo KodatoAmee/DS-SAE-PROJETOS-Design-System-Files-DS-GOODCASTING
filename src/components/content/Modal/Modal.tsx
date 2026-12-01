@@ -36,7 +36,7 @@ export interface ModalProps extends Omit<ComponentPropsWithoutRef<"div">, "title
   defaultOpen?: boolean;
   /** Pedido de abrir/fechar (Esc, backdrop, botão Fechar). */
   onOpenChange?: (open: boolean) => void;
-  /** Título (15px, maiúsculas). Rotula o diálogo. */
+  /** Título (`text-title-s`, 16/24, caixa normal). Rotula o diálogo. */
   title: ReactNode;
   /** Texto de apoio abaixo do título. Descreve o diálogo. */
   description?: ReactNode;

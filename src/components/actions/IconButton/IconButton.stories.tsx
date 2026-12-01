@@ -18,7 +18,7 @@ const meta = {
     docs: {
       description: {
         component: `
-**O que é.** Botão quadrado só com ícone de traço fino (React Icons). Opcionalmente mostra um contador de 11px ao lado do ícone.
+**O que é.** Botão só com ícone de traço fino (Circum Icons, via React Icons), largura igual à altura e cantos \`rounded-control\` (12px). Opcionalmente mostra um contador (\`text-label-s\`, 12/16) ao lado do ícone.
 
 **Quando usar.** Ações recorrentes e reconhecíveis por ícone: abrir menu, pesquisar, fechar, salvar, notificações. \`ghost\` (padrão) em barras de topo; \`outline\` quando o botão precisa de contorno (ex.: +/− de quantidade).
 

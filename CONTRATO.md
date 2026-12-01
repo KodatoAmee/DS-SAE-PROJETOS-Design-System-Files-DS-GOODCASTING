@@ -11,7 +11,8 @@ Lido por todo agente antes de escrever componente. Fonte da verdade dos valores:
 - Tons de marca: em cada tema, `brand-text` é o tom de maior contraste com a base (texto, link, foco) e `brand-hover` é o intermediário, entre a base e o `brand-text` (hover de indicador, como na Pagination). `brand` (Tiffany) é igual nos dois temas e nunca é texto. `tiffany-link` está depreciado: use `brand-text`.
 - Sombra só `shadow-card` (cartão elevado) e `shadow-overlay` (sobreposição); no escuro elas viram contorno de 1px. Nunca sombra literal nem sombra no logotipo.
 - Tipo: **Public Sans** (`font-sans`) em tudo; **Bodoni Moda** (`font-display`) só em títulos editoriais (`text-heading`, `text-display`). Pesos: 400 texto, 500 ações e selecionado, 600 títulos Public Sans. Caixa normal (sem maiúsculas forçadas).
-- Campo = só linha inferior 1px `border-line-field`, rótulo 13px `text-content-low`, altura 40.
+- Campo = só linha inferior 1px `border-line-field`, rótulo 13px `text-content-low`, altura 40. Campo de linha (`TextField`, `TextArea`, `Select`, `SearchField`; D-11, D-12): hover = linha `brand` (Tiffany), só sem foco; foco = linha inferior de 2px `line`, no lugar do anel; erro = linha `danger`, sem hover, e 2px no foco. Use `fieldLine` e `fieldLineState` de `src/components/form/FormField/field.ts`.
+- Link (D-14, no lugar da D-06): texto sempre `brand-text`, que não muda no hover; sublinhado sempre na cor do texto, nunca `decoration-brand`. `default` ganha sublinhado no hover; `underline` engrossa de 1px para 2px. `caps` está depreciada e sem efeito (D-05).
 - Movimento: `duration-200` hover/opacidade, `duration-300`–`duration-500` painéis, `ease-gc` (ease-in-out).
 - Marca: só via componentes `Logo` e `Monogram` (vetores oficiais da marca, contornados). Não distorcer, recolorir, girar ou aplicar efeitos.
   - Logotipo: mínimo 120 px (brandbook p. 15), recomendado 200 px. Abaixo disso (Header, avatar, favicon), use o `Monogram`. A largura mede a arte (viewBox recortado, sem margens). Mínimo do monograma: pendente da marca.
@@ -25,7 +26,7 @@ Lido por todo agente antes de escrever componente. Fonte da verdade dos valores:
 - Texto: `text-caption`(10/14) `text-label-s`(12/16) `text-label`(13/18) `text-action`(15/20) `text-body`(14/20) `text-title-s`(16/24) `text-title`(18/24) `text-heading`(20/28) `text-display`(28/34). **Não usar `text-sm`, `text-xs`, `text-lg` etc. — não existem.**
 - Fonte: `font-sans` (Public Sans), `font-display` (Bodoni Moda).
 - Espaço: escala numérica padrão do Tailwind (base 4px).
-- Z: `z-overlay` (1200), `z-toast` (1300), `z-10`.
+- Z: `z-raised` (1), `z-sticky` (10), `z-overlay` (1200), `z-toast` (1300).
 - Animações: `animate-gc-fade-in`, `animate-gc-slide-up`, `animate-gc-pulse`. Fundo decorativo: `bg-brand-gradient`.
 - Breakpoints: `md:` 768, `lg:` 1024, `xl:` 1280, `2xl:` 1920.
 - `tiffany-link` ainda existe (alias de `brand-text`), mas está depreciado e sai na próxima quebra.
@@ -35,9 +36,10 @@ Lido por todo agente antes de escrever componente. Fonte da verdade dos valores:
 ## Padrões de código
 
 - React 19 + TypeScript estrito. Componentes função, `forwardRef` não é necessário (React 19 aceita `ref` como prop): declare `ref?: React.Ref<HTMLButtonElement>` quando fizer sentido.
-- Variantes com `cva` de `class-variance-authority`. Junte classes com `cn` de `src/lib/cn.ts`. Foco: `focusRing` de `src/lib/cn.ts` (anel de 2px `brand-text`).
-- Ícones: `Icon` de `src/components/icon` (`name`: menu, close, search, bag, user, help, bookmark, filter, plus, minus, check, chevron-down/up/left/right, arrow-right, info, pin, calendar, clock, users, heart, mask, star). Não crie outro sistema de ícones; se precisar de um ícone novo, desenhe SVG inline 20x20 traço 1px no próprio componente.
-- Sem dependências novas. Sem Radix, sem Headless UI. Implementar foco, teclado e ARIA à mão.
+- Variantes com `cva` de `class-variance-authority`. Junte classes com `cn` de `src/lib/cn.ts`. Foco: `focusRing` de `src/lib/cn.ts` (anel de 2px `brand-text`). Exceções: campo de linha (linha de 2px, ver acima); `Checkbox` e `Radio` usam `choiceFocusRing` (`field.ts`), o mesmo anel na caixa; sobre fundo `inverse` o anel é `outline-on-inverse`.
+- Anel de foco escrito à mão: a cor fica fora de `focus-visible:`, junto de `outline-none` (ex.: `outline-none outline-brand-text focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2`); dentro do prefixo, só estilo, largura e offset. Em repouso, `outline-none`, nunca `outline-hidden` sem prefixo: no modo de alto contraste (`forced-colors: active`) o `outline-hidden` vira `outline: 2px solid transparent`, o sistema pinta o contorno e o elemento em repouso fica igual ao focado (WCAG 2.4.7). `focus:outline-hidden` nos controles nativos dos campos continua valendo (D-12). Em `::after`, não use `outline-none` nem `outline-hidden` (zeram `--tw-outline-style` e o anel some): só a cor fora do prefixo. No `cn`, não junte `outline` sem número com `outline-<n>`: o merge descarta o `outline`.
+- Ícones: `Icon` de `src/components/icon` (React Icons, 20px por padrão via `size`). Componentes do DS usam só os nomes semânticos (`name`: menu, close, search, bag, user, help, bookmark, filter, plus, minus, check, chevron-down/up/left/right, arrow-right, info, pin, calendar, clock, users, heart, mask, star). Ícone novo entra no mapa `icons` de `Icon.tsx`, com nome semântico, vindo do Circum Icons (`react-icons/ci`) ou, quando o Circum não tiver par sem moldura, do Phosphor Light (`react-icons/pi`). Os nomes `ci-*` (catálogo completo do Circum, `circumIconNames`) são para os apps, não para componentes do DS. Não crie outro sistema de ícones nem desenhe ícone à mão no componente.
+- Sem dependências novas. Exceção: `react-icons`, usado só pelo `Icon` e externo no build. Sem Radix, sem Headless UI. Implementar foco, teclado e ARIA à mão.
 - Props estendem os atributos HTML nativos do elemento raiz (`ComponentPropsWithoutRef<"button">` etc.) e repassam `...rest` e `className`.
 - Textos padrão em **português** (rótulos ARIA incluídos): "Fechar", "Abrir menu", "Pesquisar", "Anterior", "Próximo".
 - Redação de rótulos, mensagens e exemplos: siga Introdução › Voz e texto (`src/stories/Introducao.mdx`).
@@ -48,6 +50,11 @@ Lido por todo agente antes de escrever componente. Fonte da verdade dos valores:
 - Exceção, Toast: fica fixo no viewport sobre o fundo da página, sem backdrop, então o portal usa o tema da PÁGINA (`usePortalTheme(aberto, "page")`: `data-theme` do `<html>`, do `<body>` ou do ancestral temático mais externo), não o da ilha; sem tema de página, cai no da ilha. Modal, Drawer e MenuDrawer seguem a ilha (têm backdrop próprio). Renderize a âncora sempre que aberto e o portal só com `ready` (SSR sem erro de hidratação).
 - Estado desabilitado em controles de navegação (Anterior/Próximo, pontas de carrossel, limites de stepper): `aria-disabled` + ignorar clique, não `disabled` nativo, para o foco não cair no body.
 - Contêiner com `overflow-*` em volta de itens focáveis: dar `p-1 -m-1` para o anel de foco (offset 2px) não ser recortado.
+- Camadas: cartão com link estendido ou botão sobreposto leva `isolate`, para o `z-index` de dentro não subir acima do Header `sticky`; botão sobre mídia usa `z-raised`, nunca `z-10`.
+- `Header` `sticky`: quem consome aplica `scroll-padding-top` igual à altura do Header (48px, `scroll-pt-12`) no elemento que rola, em geral o `<html>`, para o foco não ficar escondido (WCAG 2.4.11). O Header compensa esse recuo nos próprios controles: com `sticky`, todo descendente ganha `scroll-margin-top: -48px` (`**:-scroll-mt-12`), e focar um controle do Header com a página rolada não a faz pular. Se a altura do Header ou o `scroll-padding-top` mudarem, os dois valores mudam juntos. Slot `logo`: só um `<a>` filho direto recebe o anel; com a imagem decorativa (`alt=""`), o link precisa de nome acessível (`aria-label`).
+- Botão de alternância (salvar, favoritar): nome acessível fixo (`Salvar <título>`); o estado vai só em `aria-pressed`.
+- Componente que declara `ref` e também usa um ref interno junta os dois com `useMergedRefs` (`field.ts`).
+- `FormField`: só com elemento nativo rotulável (`input`, `select`, `textarea`) e a função-filho. Não envolva controles do DS: eles já trazem rótulo, ajuda e erro.
 
 ## Tema escuro
 
@@ -55,7 +62,7 @@ Lido por todo agente antes de escrever componente. Fonte da verdade dos valores:
 - Não invertem: `brand`, `on-brand`, preenchimentos de feedback, `circuit`, `night`, `petrol`, logotipo e monograma (trocam de versão com `tone="auto"`, não de cor).
 - Sobre foto, as cores não seguem o tema: a faixa `bg-black/75 text-white` e o fundo `bg-base/90` dos chips e do botão de salvar ficam como estão.
 - Degradê (`bg-brand-gradient`): espelhado no escuro; texto sobre ele só `text-content`.
-- Pares proibidos (abaixo do mínimo no escuro): `text-content-mid` sobre o destaque `bg-brand/20` (4,07:1; use `text-content`); anel `brand-text` sobre `bg-inverse` (1,66:1; sobre `inverse` o anel é `on-inverse`, como o do `Toast`).
+- Pares proibidos (abaixo do mínimo no escuro): `text-content-low` sobre o destaque `bg-brand/20` (4,07:1; use `text-content-mid`, que passa com 7,25:1 no claro e 5,67:1 no escuro, ou `text-content`); anel `brand-text` sobre `bg-inverse` (1,66:1; sobre `inverse` o anel é `on-inverse`, como o do `Toast`).
 - Conferir os dois temas antes de entregar: troque o tema na barra do Storybook e veja a story e a página de docs.
 
 ## Estrutura de arquivos por componente

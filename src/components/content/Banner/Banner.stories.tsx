@@ -18,13 +18,13 @@ const meta = {
     docs: {
       description: {
         component: `
-**O que é.** Barra de aviso com texto de 12px e um espaço para ações. \`inline\` fica no fluxo da página (fundo \`muted\`); \`bottom\` fica fixa no rodapé da janela (fundo \`surface\`, linha superior de 1px em \`line-field\`: 3,41:1 com a página no claro e 3,94:1 no escuro, então a barra se separa do conteúdo nos dois temas), como o aviso de cookies com dois botões (secundário e primário).
+**O que é.** Barra de aviso \`rounded-md\` (10px) com texto \`text-label\` (13/18) e um espaço para ações. \`inline\` fica no fluxo da página (fundo \`muted\`); \`bottom\` fica fixa no rodapé da janela (fundo \`surface\`, linha superior de 1px em \`line-field\`: 3,41:1 com a página no claro e 3,94:1 no escuro, então a barra se separa do conteúdo nos dois temas), como o aviso de cookies com dois botões (secundário e primário).
 
 **Quando usar.** Informação persistente que não bloqueia a navegação: prazo de inscrição, aviso de cookies, mudança de política, falha parcial de serviço.
 
 **Quando não usar.** Confirmação passageira de ação: \`Toast\`. Decisão obrigatória antes de continuar: \`Modal\`. Erro de campo: mensagem do campo.
 
-**Anatomia.** Título opcional (12px, maiúsculas) · texto · Fechar opcional · ações (Buttons).
+**Anatomia.** Título opcional (\`text-label\`, caixa normal) · texto · Fechar opcional · ações (Buttons).
 
 **Acessibilidade.** \`bottom\` é \`role="region"\` com nome (\`label\`, padrão "Aviso"), alcançável por navegação de regiões; \`inline\` é \`role="note"\`. Não rouba o foco. Garanta que o conteúdo da página não fica escondido atrás da barra fixa (reserve espaço no rodapé). Links no texto ficam sublinhados. Ordem do DOM: ação secundária antes da primária.
         `,

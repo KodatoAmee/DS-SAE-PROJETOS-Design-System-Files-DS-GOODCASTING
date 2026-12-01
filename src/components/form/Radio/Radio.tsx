@@ -9,7 +9,7 @@ import {
 } from "react";
 import { cn } from "../../../lib/cn";
 import { FieldMessage, useFieldIds } from "../FormField/FormField";
-import { helperTextClass, joinIds, staticLabel, useControllableState } from "../FormField/field";
+import { choiceFocusRing, helperTextClass, joinIds, staticLabel, useControllableState } from "../FormField/field";
 
 /* ------------------------------------------------------------------ */
 /* Contexto do grupo                                                   */
@@ -30,23 +30,21 @@ const RadioGroupContext = createContext<RadioGroupContextValue | null>(null);
 /* Radio                                                               */
 /* ------------------------------------------------------------------ */
 
-export interface RadioProps extends Omit<ComponentPropsWithoutRef<"input">, "type" | "size" | "value"> {
+export interface RadioProps extends Omit<ComponentPropsWithoutRef<"input">, "type" | "size" | "value" | "children"> {
   ref?: Ref<HTMLInputElement>;
   /** Valor enviado e comparado com o do `RadioGroup`. */
   value: string;
-  /** Rótulo à direita (12px). */
+  /** Rótulo à direita (`text-label` 13/18, peso 400). */
   label?: ReactNode;
-  /** Texto auxiliar abaixo do rótulo (11px). */
+  /** Texto auxiliar abaixo do rótulo (`text-label-s` 12/16, `text-content-mid`). */
   description?: ReactNode;
   /** Classe do `<input>` (visualmente oculto). `className` vai para o contêiner externo (`<label>` + descrição). */
   inputClassName?: string;
 }
 
-const boxFocus =
-  "group-has-focus-visible/choice:outline group-has-focus-visible/choice:outline-1 group-has-focus-visible/choice:outline-offset-2 group-has-focus-visible/choice:outline-content";
-
 /**
- * Opção única. Quadrado (raio 0 em tudo) com ponto quadrado interno quando marcado.
+ * Opção única. Círculo de 16px com borda de 1px (`border-line`) e ponto central de 8px
+ * (`bg-inverse`) quando marcado. Foco: contorno de 2px em `brand-text` em volta do círculo.
  * Dentro de `RadioGroup` herda `name`, valor e estado; fora dele funciona como `<input type="radio">`.
  */
 export function Radio({
@@ -107,7 +105,7 @@ export function Radio({
             group?.invalid ? "border-danger" : "border-line",
             "group-has-checked/choice:border-line",
             "group-has-disabled/choice:border-content-disabled",
-            boxFocus,
+            choiceFocusRing,
           )}
         >
           <span
@@ -145,7 +143,7 @@ export function Radio({
 export interface RadioGroupProps
   extends Omit<ComponentPropsWithoutRef<"fieldset">, "onChange" | "defaultValue"> {
   ref?: Ref<HTMLFieldSetElement>;
-  /** Título do grupo (`<legend>`, 12px maiúsculas). */
+  /** Título do grupo (`<legend>`, `text-label` 13/18, peso 400, `text-content-low`). */
   legend: ReactNode;
   /** Esconde a legenda visualmente, mantendo-a para leitores de tela. */
   hideLegend?: boolean;
@@ -158,9 +156,9 @@ export interface RadioGroupProps
   onValueChange?: (value: string) => void;
   /** Disposição das opções. Padrão `vertical`. */
   orientation?: "vertical" | "horizontal";
-  /** Texto de ajuda abaixo das opções (11px). */
+  /** Texto de ajuda abaixo das opções (`text-label-s` 12/16, `text-content-mid`). */
   helperText?: ReactNode;
-  /** Mensagem de erro (11px, vermelho). */
+  /** Mensagem de erro (`text-label-s` 12/16, `text-danger-text`). Substitui a ajuda. */
   error?: string;
   required?: boolean;
   children: ReactNode;

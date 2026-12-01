@@ -13,7 +13,7 @@ const meta = {
     docs: {
       description: {
         component: `
-**O que é.** Campo de pesquisa grande, no estilo do cabeçalho da página de busca: lupa à esquerda, texto de 20px peso 300 sobre uma linha inferior de 1px, botão limpar (\`close\`) quando há texto.
+**O que é.** Campo de pesquisa grande, no estilo do cabeçalho da página de busca: lupa à esquerda, texto \`text-heading\` 20/28, peso 400, sobre uma linha inferior de 1px (\`border-line-field\`), botão limpar (\`close\`) quando há texto. Altura 48. Foco: linha inferior de 2px em \`line\`; hover sem foco: linha \`brand\` (Tiffany).
 
 **Quando usar.** Pesquisa de castings e talentos no topo da página ou dentro de uma gaveta de busca.
 

@@ -19,7 +19,7 @@ const meta = {
     docs: {
       description: {
         component: `
-**O que é.** Campo de texto de várias linhas com o mesmo visual do \`TextField\`: só a linha inferior, rótulo flutuante, texto 13/20 peso 300.
+**O que é.** Campo de texto de várias linhas com o mesmo visual do \`TextField\`: só a linha inferior, rótulo flutuante (\`text-label\` 13/18), texto \`text-body\` 14/20, peso 400. Foco: linha inferior de 2px em \`line\` (em \`danger\` com erro); hover sem foco: linha \`brand\` (Tiffany).
 
 **Quando usar.** Texto livre longo: apresentação do talento, mensagem à produtora, observações da candidatura.
 

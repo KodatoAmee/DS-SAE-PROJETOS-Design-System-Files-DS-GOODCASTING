@@ -19,7 +19,7 @@ export const dividerVariants = cva("shrink-0 border-0", {
 });
 
 export interface DividerProps
-  extends ComponentPropsWithoutRef<"div">,
+  extends Omit<ComponentPropsWithoutRef<"div">, "children">,
     VariantProps<typeof dividerVariants> {
   ref?: Ref<HTMLDivElement>;
   /** Só visual: sai da árvore de acessibilidade. */

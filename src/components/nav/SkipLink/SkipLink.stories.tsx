@@ -10,7 +10,7 @@ const meta = {
     docs: {
       description: {
         component: `
-**O que é.** Link "Pular para o conteúdo principal", invisível até receber foco. Estilo de botão secundário: contorno 1px, 13px maiúsculas, padding 2px 12px.
+**O que é.** Link "Pular para o conteúdo principal", invisível até receber foco (\`sr-only\`). Contorno 1px (\`line\`), fundo \`base\`, texto \`text-action\` (15px/20) em peso 400, padding 4px 12px (\`py-1 px-3\`) e altura mínima de 24px.
 
 **Quando usar.** Como **primeiro elemento focável** de toda página, antes do \`Header\`, apontando para o \`<main id="conteudo-principal">\`.
 

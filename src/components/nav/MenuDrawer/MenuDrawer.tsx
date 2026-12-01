@@ -58,8 +58,7 @@ const ITEM = "flex min-h-8 items-center rounded-xs px-3 py-1.5 text-action trans
 /**
  * Lista de seções (o `Tabs` vertical), ajustada só aqui, sem mexer no padrão do Tabs:
  * - sem o traço `::after` da aba ativa; cada aba vira um item igual aos links;
- * - fundo Tiffany 20% no hover e na ativa; a ativa também em peso 500, forçado aqui porque
- *   o `font-normal` da base do Tabs vence o `font-medium` na cascata;
+ * - fundo Tiffany 20% no hover e na ativa (o peso 500 da ativa vem do próprio Tabs);
  * - `pr-4` no lugar do `pr-8`: sem a linha, o respiro entre as colunas pode ser menor.
  */
 const SECTION_LIST = cn(
@@ -68,7 +67,7 @@ const SECTION_LIST = cn(
   "[&>[role=tab]]:min-h-8 [&>[role=tab]]:rounded-xs [&>[role=tab]]:px-3 [&>[role=tab]]:py-1.5",
   "[&>[role=tab]]:transition-colors [&>[role=tab]]:duration-200 [&>[role=tab]]:ease-gc",
   "[&>[role=tab]:hover]:bg-brand/20",
-  "[&>[aria-selected=true]]:bg-brand/20 [&>[aria-selected=true]]:font-medium",
+  "[&>[aria-selected=true]]:bg-brand/20",
 );
 
 export interface MenuDrawerLink {

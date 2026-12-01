@@ -1,5 +1,3 @@
-import "./styles/theme.css";
-
 export { cn, focusRing } from "./lib/cn";
 export * from "./components/icon";
 export * from "./components/brand";

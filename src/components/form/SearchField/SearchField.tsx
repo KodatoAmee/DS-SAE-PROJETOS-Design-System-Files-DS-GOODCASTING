@@ -9,10 +9,10 @@ import {
 } from "react";
 import { cn, focusRing } from "../../../lib/cn";
 import { Icon } from "../../icon";
-import { useControllableState, useMergedRefs } from "../FormField/field";
+import { fieldLine, fieldLineState, useControllableState, useMergedRefs } from "../FormField/field";
 
 export interface SearchFieldProps
-  extends Omit<ComponentPropsWithoutRef<"input">, "type" | "size" | "value" | "defaultValue"> {
+  extends Omit<ComponentPropsWithoutRef<"input">, "type" | "size" | "value" | "defaultValue" | "children"> {
   ref?: Ref<HTMLInputElement>;
   /** Nome acessível do campo (rótulo visualmente oculto). Padrão "Pesquisar". */
   label?: string;
@@ -36,7 +36,8 @@ export interface SearchFieldProps
 
 /**
  * Campo de pesquisa grande, estilo cabeçalho: linha inferior, ícone de lupa,
- * botão limpar quando há texto e `onSearch` no Enter.
+ * botão limpar quando há texto e `onSearch` no Enter. Linha, hover e foco iguais aos
+ * dos outros campos de linha (`fieldLineState`): em foco, linha de 2px em `line`.
  */
 export function SearchField({
   ref,
@@ -89,12 +90,7 @@ export function SearchField({
 
   return (
     <form role="search" onSubmit={handleSubmit} className={cn("w-full", className)}>
-      <div
-        className={cn(
-          "flex h-12 w-full items-center gap-3 border-b transition-[border-color] duration-200 ease-gc",
-          disabled ? "border-content-disabled" : "border-line-field focus-within:border-line",
-        )}
-      >
+      <div className={cn(fieldLine, "h-12 items-center gap-3", fieldLineState({ disabled }))}>
         <label htmlFor={inputId} className="sr-only">
           {label}
         </label>
@@ -115,7 +111,7 @@ export function SearchField({
           disabled={disabled}
           className={cn(
             "h-full w-full min-w-0 flex-1 rounded-control border-0 bg-transparent",
-            "text-heading font-normal text-content outline-none placeholder:text-content-low",
+            "text-heading font-normal text-content focus:outline-hidden placeholder:text-content-low",
             "disabled:cursor-not-allowed disabled:text-content-disabled",
             // Esconde o botão limpar nativo (WebKit): o DS tem o seu.
             "[&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none",

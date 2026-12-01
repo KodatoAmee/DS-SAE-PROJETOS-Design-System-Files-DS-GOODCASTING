@@ -93,7 +93,7 @@ const colorGroups: { group: string; rows: ColorRow[] }[] = [
     group: "Conteúdo",
     rows: [
       { token: "content", cls: "bg-content", use: "Texto e ícones" },
-      { token: "content-mid", cls: "bg-content-mid", use: "Texto secundário" },
+      { token: "content-mid", cls: "bg-content-mid", use: "Texto secundário. Um degrau acima de content-low" },
       { token: "content-low", cls: "bg-content-low", use: "Rótulo de campo" },
       { token: "content-disabled", cls: "bg-content-disabled", use: "Desabilitado (isento de contraste)" },
     ],
@@ -236,7 +236,13 @@ export const Cor: Story = {
         <li>
           Onde o claro usa branco, o escuro usa preto, e vice-versa. Cada cinza do claro vira o cinza escuro que fica à mesma
           distância de contraste do preto que o original fica do branco, com o mesmo matiz. Por isso o contraste com a base se
-          repete nos dois temas (<code>content-mid</code>: 5,80:1 nos dois).
+          repete nos dois temas (<code>content-mid</code>: 8,02:1 no claro e 8,06:1 no escuro; <code>content-low</code>: 5,80:1
+          nos dois).
+        </li>
+        <li>
+          Texto secundário e rótulo de campo são degraus diferentes: <code>content-mid</code> usa <code>gray-700</code> (#4A5252;
+          #9AA2A2 no escuro) e <code>content-low</code>, <code>gray-600</code> (#5F6767; #808888 no escuro). Os dois passam AA
+          com a base; a diferença entre eles (1,38:1 no claro, 1,39:1 no escuro) marca hierarquia, não legibilidade.
         </li>
         <li>
           Tiffany continua Tiffany: <code>brand</code> e <code>on-brand</code> não mudam. Em cada tema, <code>brand-text</code>{" "}

@@ -32,7 +32,7 @@ const meta = {
     docs: {
       description: {
         component: `
-**O que é.** Painel lateral (ou inferior) que desliza sobre a página: branco, sem sombra, sem raio, backdrop \`rgba(0,0,0,.5)\`. 400px de largura no desktop, largura total no mobile. Transição de 500ms.
+**O que é.** Painel lateral (ou inferior) que desliza sobre a página: \`bg-surface\` \`rounded-lg\` (16px), sem sombra, sobre o véu \`bg-overlay\` (preto 50% no claro, branco 42% no escuro). Nas laterais, largura total no mobile e \`md:w-[400px]\` no desktop; embaixo, largura total e até 85% da altura (\`max-h-[85dvh]\`). Título \`text-title-s\` (16/24) em caixa normal. Transição de 500ms \`ease-gc\`.
 
 **Quando usar.** Filtros da busca, ordenação, detalhes de um personagem no mobile (\`side="bottom"\`): tarefas que pedem contexto da página por trás.
 

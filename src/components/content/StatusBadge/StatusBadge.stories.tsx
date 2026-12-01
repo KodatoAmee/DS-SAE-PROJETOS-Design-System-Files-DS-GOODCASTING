@@ -17,7 +17,7 @@ const meta = {
 
 **Quando não usar.** Para categorias ou habilidades (use \`Tag\`) ou filtros clicáveis (use \`ChipSelector\`).
 
-**Anatomia.** Ponto (decorativo) · texto 12px 500.
+**Anatomia.** Pílula \`rounded-full\` com contorno 1px na cor do tom · ponto \`size-1.5\` (6px, decorativo) · texto \`text-label-s\` (12/16) \`font-medium\`.
 
 **Acessibilidade.** O texto carrega o significado; a cor é reforço (WCAG 1.4.1). Textos de tom com contraste AA.
         `,

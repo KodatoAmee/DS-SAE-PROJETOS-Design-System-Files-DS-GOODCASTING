@@ -8,7 +8,7 @@ export function CloseButton({
   className,
   type = "button",
   ...rest
-}: ComponentPropsWithoutRef<"button"> & { label?: string }) {
+}: Omit<ComponentPropsWithoutRef<"button">, "children"> & { label?: string }) {
   return (
     <button
       type={type}

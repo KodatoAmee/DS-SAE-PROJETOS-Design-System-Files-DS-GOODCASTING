@@ -41,7 +41,7 @@ const meta = {
     docs: {
       description: {
         component: `
-**O que é.** Diálogo modal centrado: painel branco, sem sombra, sem raio, sobre backdrop \`rgba(0,0,0,.5)\`. Título de 15px em maiúsculas, botão Fechar e rodapé opcional para ações.
+**O que é.** Diálogo modal centrado: painel \`bg-surface\` \`rounded-lg\` (16px), sem sombra, sobre o véu \`bg-overlay\` (preto 50% no claro, branco 42% no escuro). Título \`text-title-s\` (16/24) em caixa normal, botão Fechar e rodapé opcional para ações.
 
 **Quando usar.** Decisões curtas que bloqueiam o fluxo: confirmar remoção, requisitos do personagem, aviso legal, escolha de país.
 

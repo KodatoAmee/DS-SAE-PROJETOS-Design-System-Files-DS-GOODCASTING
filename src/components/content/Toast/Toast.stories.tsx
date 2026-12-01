@@ -54,7 +54,7 @@ const meta = {
     docs: {
       description: {
         component: `
-**O que é.** Mensagem curta e temporária numa barra preta (\`bg-inverse text-on-inverse\`), 12px, no canto inferior. Sem ação, fecha sozinha após 4s; **com ação** (ex.: "Desfazer") fica aberta até o usuário usar a ação, clicar em Fechar ou apertar Escape com o foco nela (padrão \`duration: Infinity\`, WCAG 2.2.1; passe \`duration\` para forçar um tempo). Três peças: \`Toast\` (apresentação), \`ToastProvider\` (pilha e portal, \`z-toast\`) e \`useToast()\` (\`toast()\` / \`dismiss()\`).
+**O que é.** Mensagem curta e temporária numa barra \`bg-inverse\` com texto \`on-inverse\` (preta no tema claro, branca no escuro), \`rounded-md\` (10px), texto \`text-label\` (13/18), no canto inferior (largura \`md:w-[400px]\`). Sem ação, fecha sozinha após 4s; **com ação** (ex.: "Desfazer") fica aberta até o usuário usar a ação, clicar em Fechar ou apertar Escape com o foco nela (padrão \`duration: Infinity\`, WCAG 2.2.1; passe \`duration\` para forçar um tempo). Três peças: \`Toast\` (apresentação), \`ToastProvider\` (pilha e portal, \`z-toast\`) e \`useToast()\` (\`toast()\` / \`dismiss()\`).
 
 **Quando usar.** Confirmar uma ação concluída ("Candidatura enviada"), oferecer "Desfazer", avisar de uma falha recuperável.
 

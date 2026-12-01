@@ -26,10 +26,14 @@ export function renderMedia(media: ReactNode | MediaPlaceholderProps | undefined
 /**
  * Link que cobre o cartão inteiro via ::after (um só ponto de tabulação).
  * O anel fica no ::after e sai 4px da caixa: nenhum ancestral até o cartão pode ter `overflow-hidden`.
+ * A cor (`after:outline-brand-text`) fica fora do prefixo `focus-visible:`, como no `focusRing`: em repouso
+ * o ::after não tem `outline-style` (padrão `none`), então nada aparece. No foco, `outline-2` liga estilo
+ * (`var(--tw-outline-style)`, `solid` por padrão) e largura; `outline-offset-2` afasta o anel.
+ * Sem `after:outline-hidden`: ele zeraria `--tw-outline-style` no ::after e o anel não apareceria no foco.
  */
 export const stretchedLink = [
-  "outline-none after:absolute after:inset-0 after:rounded-md after:content-['']",
-  "focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-brand-text",
+  "outline-none after:absolute after:inset-0 after:rounded-md after:content-[''] after:outline-brand-text",
+  "focus-visible:after:outline-2 focus-visible:after:outline-offset-2",
 ].join(" ");
 
 /** Botão "salvar" (coração) por cima da mídia, fora do link. `aria-pressed` diz o estado. */
@@ -58,7 +62,7 @@ export function SaveToggle({
       aria-label={label}
       onClick={onToggle}
       className={cn(
-        "relative z-10 inline-flex size-11 items-center justify-center rounded-full bg-base/90 text-content",
+        "relative z-raised inline-flex size-11 items-center justify-center rounded-full bg-base/90 text-content",
         "transition-opacity duration-200 ease-gc hover:opacity-80",
         focusRing,
         // Anel de dois tons (fica sobre qualquer foto): halo `base` de 2px preenche o offset e o outline

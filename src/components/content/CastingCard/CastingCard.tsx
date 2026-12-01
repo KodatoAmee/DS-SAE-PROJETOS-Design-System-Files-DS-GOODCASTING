@@ -71,7 +71,8 @@ export function CastingCard({
       aria-labelledby={titleId}
       className={cn(
         // Sem `overflow-hidden` aqui: cortaria o anel de foco do link (no ::after). Quem recorta é a mídia.
-        "group/card relative flex flex-col rounded-md border border-line-subtle bg-surface text-content",
+        // `isolate`: o z-index do link estendido e do SaveToggle fica preso ao cartão (não sobe acima do Header sticky).
+        "group/card relative isolate flex flex-col rounded-md border border-line-subtle bg-surface text-content",
         "transition-shadow duration-200 ease-gc hover:shadow-card",
         className,
       )}
@@ -101,13 +102,14 @@ export function CastingCard({
           </a>
         </TitleEl>
 
-        {(location || roles || slots) && (
+        {/* Ternário com `null`: `roles`/`slots` iguais a 0 com `&&` renderizariam "0". */}
+        {location || roles || slots ? (
           <div className="flex flex-wrap gap-x-4 gap-y-1">
-            {location && <MetaItem icon="pin">{location}</MetaItem>}
+            {location ? <MetaItem icon="pin">{location}</MetaItem> : null}
             {roles ? <MetaItem icon="mask">{`${roles} ${roles === 1 ? "personagem" : "personagens"}`}</MetaItem> : null}
             {slots ? <MetaItem icon="users">{`${slots} ${slots === 1 ? "vaga" : "vagas"}`}</MetaItem> : null}
           </div>
-        )}
+        ) : null}
 
         {((deadline && !expired) || fee) && (
           <div className="mt-auto flex flex-wrap items-end justify-between gap-x-4 gap-y-2 pt-1">
@@ -135,7 +137,8 @@ export function CastingCard({
         <SaveToggle
           saved={saved}
           onToggle={() => onSavedChange(!saved)}
-          label={saved ? `Remover ${title} dos salvos` : `Salvar ${title}`}
+          // Nome fixo; o estado vai só no `aria-pressed` (nome e estado não mudam juntos).
+          label={`Salvar ${title}`}
           className="absolute top-2 right-2"
         />
       )}

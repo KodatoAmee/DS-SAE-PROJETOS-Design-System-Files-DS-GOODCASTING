@@ -54,8 +54,9 @@ export function TalentCard({
   const extra = skills.length - visible.length;
   const meta = [age !== undefined ? `${age} anos` : null, location].filter(Boolean).join(" · ");
 
+  // `isolate`: o z-index do link estendido e do SaveToggle fica preso ao cartão (não sobe acima do Header sticky).
   return (
-    <article aria-labelledby={nameId} className={cn("relative flex flex-col text-content", className)} {...rest}>
+    <article aria-labelledby={nameId} className={cn("relative isolate flex flex-col text-content", className)} {...rest}>
       <div className="relative">
         {renderMedia(photo, "3/4")}
         {match !== undefined && (
@@ -66,11 +67,19 @@ export function TalentCard({
       </div>
 
       <div className="flex flex-col gap-1.5 pt-3">
-        <NameEl id={nameId} className="flex items-center gap-1 text-title-s font-semibold">
-          <a href={href} {...linkProps} className={cn(stretchedLink, "truncate underline-offset-2", linkProps?.className)}>
+        {/* O nome quebra linha em vez de cortar (cartão estreito, ex.: viewport de 320px). O selo (16px) fica centrado
+            na 1ª linha do `text-title-s` (24px): `mt-1` = (24 − 16) / 2. */}
+        <NameEl id={nameId} className="flex items-start gap-1 text-title-s font-semibold">
+          <a
+            href={href}
+            {...linkProps}
+            className={cn(stretchedLink, "min-w-0 break-words underline-offset-2", linkProps?.className)}
+          >
             {name}
           </a>
-          {verified && <Icon name="check" size={16} label="Perfil verificado" className="text-brand-text" />}
+          {verified && (
+            <Icon name="check" size={16} label="Perfil verificado" className="mt-1 shrink-0 text-brand-text" />
+          )}
         </NameEl>
         {meta && <MetaItem icon="pin">{meta}</MetaItem>}
         {visible.length > 0 && (
@@ -97,7 +106,8 @@ export function TalentCard({
         <SaveToggle
           saved={saved}
           onToggle={() => onSavedChange(!saved)}
-          label={saved ? `Remover ${name} dos favoritos` : `Favoritar ${name}`}
+          // Nome fixo; o estado vai só no `aria-pressed` (nome e estado não mudam juntos).
+          label={`Favoritar ${name}`}
           className="absolute top-2 right-2"
         />
       )}

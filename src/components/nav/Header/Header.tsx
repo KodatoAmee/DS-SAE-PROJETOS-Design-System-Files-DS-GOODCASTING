@@ -3,7 +3,7 @@ import type { ComponentPropsWithoutRef, ReactNode, Ref } from "react";
 import { cn, focusRing } from "../../../lib/cn";
 import { Icon, type IconName } from "../../icon";
 
-export const headerVariants = cva("inset-x-0 top-0 z-10 w-full text-content", {
+export const headerVariants = cva("inset-x-0 top-0 z-sticky w-full text-content", {
   variants: {
     variant: {
       /** Sem fundo: sobre mídia/conteúdo editorial. */
@@ -12,7 +12,10 @@ export const headerVariants = cva("inset-x-0 top-0 z-10 w-full text-content", {
       solid: "bg-base",
     },
     sticky: {
-      true: "sticky",
+      // `**:-scroll-mt-12`: `scroll-margin-top: -48px` em todo descendente. Anula, para os controles do próprio
+      // Header, o `scroll-padding-top` de 48px que a página aplica no elemento que rola: sem ele, focar
+      // "Abrir menu" (topo 4px < 48px) fazia o navegador rolar a página para "desobstruir" o controle.
+      true: "sticky **:-scroll-mt-12",
       false: "relative",
     },
   },
@@ -41,7 +44,18 @@ export interface HeaderProps
   extends Omit<ComponentPropsWithoutRef<"header">, "children">,
     VariantProps<typeof headerVariants> {
   ref?: Ref<HTMLElement>;
-  /** Marca. Passe um `<a>` se o logotipo for link para a home. */
+  /**
+   * Fixa o Header no topo ao rolar (`position: sticky`, `z-sticky`). Pede `scroll-padding-top`
+   * de 48px no elemento que rola (por exemplo, `scroll-pt-12` no `<html>`), para o foco não
+   * ficar escondido sob o Header (WCAG 2.4.11). O próprio Header compensa esse recuo nos seus
+   * controles (`scroll-margin-top: -48px` em todo descendente): focá-los não rola a página.
+   * Padrão: `false`.
+   */
+  sticky?: VariantProps<typeof headerVariants>["sticky"];
+  /**
+   * Marca. Passe um `<a>` se o logotipo for link para a home: um `<a>` como filho direto
+   * recebe o anel de foco do sistema.
+   */
   logo?: ReactNode;
   /** Sem ele, o botão de menu não é renderizado. */
   onMenuClick?: () => void;
@@ -138,7 +152,16 @@ export function Header({
         )}
 
         {logo && (
-          <div className={cn("flex min-w-0 items-center", onMenuClick && "ml-2")}>
+          // `<a>` filho direto: `inline-flex` faz o contorno envolver o monograma (`span` block)
+          // e recebe o mesmo anel de `focusRing` (o slot não controla as classes do link).
+          <div
+            className={cn(
+              "flex min-w-0 items-center",
+              "[&>a]:inline-flex [&>a]:outline-none [&>a]:outline-brand-text",
+              "[&>a:focus-visible]:outline-solid [&>a:focus-visible]:outline-2 [&>a:focus-visible]:outline-offset-2",
+              onMenuClick && "ml-2",
+            )}
+          >
             {logo}
           </div>
         )}

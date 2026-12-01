@@ -12,11 +12,11 @@ import {
 
 export type TextFieldType = "text" | "email" | "password" | "tel";
 
-export interface TextFieldProps extends Omit<ComponentPropsWithoutRef<"input">, "type" | "size"> {
+export interface TextFieldProps extends Omit<ComponentPropsWithoutRef<"input">, "type" | "size" | "children"> {
   ref?: Ref<HTMLInputElement>;
-  /** Rótulo (12px, maiúsculas) que flutua para o topo com valor ou foco. */
+  /** Rótulo (`text-label` 13/18, peso 400, `text-content-low`) que flutua para o topo com valor ou foco. */
   label?: ReactNode;
-  /** Texto de ajuda abaixo da linha (11px). */
+  /** Texto de ajuda abaixo da linha (`text-label-s` 12/16, `text-content-mid`). */
   helperText?: ReactNode;
   /** Mensagem de erro. Pinta a linha de vermelho e liga `aria-invalid`. */
   error?: string;

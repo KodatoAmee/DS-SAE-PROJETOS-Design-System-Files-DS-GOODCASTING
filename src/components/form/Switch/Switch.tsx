@@ -10,9 +10,9 @@ export interface SwitchProps
   /** Estado inicial (não controlado). */
   defaultChecked?: boolean;
   onCheckedChange?: (checked: boolean) => void;
-  /** Rótulo visível (12px). Sem ele, passe `aria-label`. */
+  /** Rótulo visível (`text-label` 13/18, peso 400). Sem ele, passe `aria-label`. */
   label?: ReactNode;
-  /** Texto auxiliar abaixo do rótulo (11px). */
+  /** Texto auxiliar abaixo do rótulo (`text-label-s` 12/16, `text-content-mid`). */
   description?: ReactNode;
   /** Lado do rótulo em relação ao trilho. Padrão `end` (trilho à esquerda). */
   labelPosition?: "start" | "end";
@@ -25,7 +25,8 @@ export interface SwitchProps
 }
 
 /**
- * Liga/desliga com efeito imediato. Trilho retangular 32x16 e botão quadrado.
+ * Liga/desliga com efeito imediato. Trilho em pílula de 32x16 (`rounded-full`, borda de 1px)
+ * e botão circular de 12px. Foco: `focusRing` (2px em `brand-text`, deslocado 2px).
  */
 export function Switch({
   ref,

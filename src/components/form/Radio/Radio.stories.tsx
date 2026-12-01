@@ -24,15 +24,15 @@ const meta = {
     docs: {
       description: {
         component: `
-**O que é.** Escolha única entre opções. \`Radio\` é **quadrado** (raio 0 em tudo, por coerência com o sistema) com um ponto quadrado interno de 8px quando marcado. \`RadioGroup\` agrupa, dá \`name\` comum e controla o valor.
+**O que é.** Escolha única entre opções. \`Radio\` é um círculo de 16px com borda de 1px (\`border-line\`) e ponto central de 8px (\`bg-inverse\`) quando marcado. \`RadioGroup\` agrupa, dá \`name\` comum e controla o valor.
 
 **Quando usar.** De 2 a ~5 opções mutuamente exclusivas que valem a pena ver todas de uma vez (formato do teste, disponibilidade).
 
 **Quando não usar.** Opções independentes (use \`Checkbox\`). Listas longas (use \`Select\`). Categorias e perfis (use \`ChipSelector\`).
 
-**Anatomia.** \`<fieldset>\` · \`<legend>\` (12px maiúsculas) · opções (caixa 16px · ponto · rótulo 12px · descrição 11px) · ajuda ou erro.
+**Anatomia.** \`<fieldset>\` · \`<legend>\` (\`text-label\` 13/18, \`text-content-low\`) · opções (círculo 16px · ponto 8px · rótulo \`text-label\` 13/18 · descrição \`text-label-s\` 12/16) · ajuda ou erro (\`text-label-s\` 12/16).
 
-**Acessibilidade.** Inputs \`radio\` nativos, visualmente ocultos: setas movem e marcam, Tab entra e sai do grupo (comportamento do navegador). O \`<fieldset>\` recebe \`role="radiogroup"\`, \`aria-labelledby\` na legenda, \`aria-invalid\`/\`aria-required\` e \`aria-describedby\` para ajuda/erro. Controlado (\`value\` + \`onValueChange\`) ou não (\`defaultValue\`).
+**Acessibilidade.** Inputs \`radio\` nativos, visualmente ocultos: setas movem e marcam, Tab entra e sai do grupo (comportamento do navegador). Foco visível no círculo: contorno sólido de 2px em \`brand-text\`, deslocado 2px. O \`<fieldset>\` recebe \`role="radiogroup"\`, \`aria-labelledby\` na legenda, \`aria-invalid\`/\`aria-required\` e \`aria-describedby\` para ajuda/erro. Controlado (\`value\` + \`onValueChange\`) ou não (\`defaultValue\`).
         `,
       },
     },

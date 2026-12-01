@@ -25,7 +25,7 @@
 ## Checklist de PR
 
 - [ ] Só tokens: nenhum hex, `rgb()` ou cor arbitrária em componente.
-- [ ] Raio 0, sem sombra, linhas de 1px.
+- [ ] Raios, sombras e linhas só pelos tokens do `CONTRATO.md`: raios da escala `rounded-*`, sombra só `shadow-card` e `shadow-overlay`, linhas de 1px; 2px só em foco e hover.
 - [ ] Contraste AA: texto 4,5:1, componentes e bordas 3:1, nos dois temas.
 - [ ] Alvo mínimo 24x24; 44 em toque.
 - [ ] Teclado completo; `Esc` fecha sobreposições; foco visível (`focusRing`).
@@ -41,6 +41,7 @@
 - **Patch**: correção sem mudança de API ou visual intencional.
 - **Minor**: componente, variante ou token novo; mudança visual compatível.
 - **Major**: prop removida ou renomeada, token removido, mudança de comportamento. Deprecie numa minor antes, com aviso em dev.
+- **Em 0.x**: mudança que quebra sai em minor (SemVer §4: em `0.y.z` a API pública ainda não é estável) e fica registrada no `CHANGELOG.md`, marcada como quebra de compatibilidade. A regra de major vale a partir da 1.0.0.
 
 ## Ciclo de release
 

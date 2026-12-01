@@ -51,7 +51,7 @@ export interface DrawerProps extends Omit<ComponentPropsWithoutRef<"div">, "titl
   onOpenChange?: (open: boolean) => void;
   /** Lado de entrada. Padrão `right`. */
   side?: DrawerSide;
-  /** Título (15px, maiúsculas). Rotula o diálogo. */
+  /** Título (`text-title-s`, 16/24, caixa normal). Rotula o diálogo. */
   title: ReactNode;
   /** Texto de apoio abaixo do título. */
   description?: ReactNode;

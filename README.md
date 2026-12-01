@@ -19,7 +19,7 @@ tokens/tokens.json         fonte canônica (W3C DTCG)
 src/styles/theme.css       tema: primitivas -> semânticas [data-theme] -> @theme
 src/lib/cn.ts              cn() e focusRing
 src/lib/overlay.ts         pilha de sobreposições, trava de scroll, foco preso, tema dos portais (usePortalTheme)
-src/components/icon        Icon (traço 1px, 20x20)
+src/components/icon        Icon (React Icons: Circum + Phosphor Light, 20px)
 src/components/brand       Logo, Monogram (vetores oficiais da marca em src/assets/brand)
 src/components/actions     Button, IconButton, Link, ViewSelector, ButtonGroup
 src/components/form        TextField, TextArea, Select, SearchField, Checkbox, Radio, Switch, ChipSelector, NumberStepper
@@ -58,6 +58,8 @@ npm install github:KodatoAmee/DS-SAE-PROJETOS-Design-System-Files-DS-GOODCASTING
 ```
 
 Ainda não há tags: use `#main` e troque pela tag da versão quando ela existir, para a instalação não mudar sem aviso. O npm baixa as dependências de desenvolvimento do DS e roda o `prepare` (`npm run build`), que gera `dist/lib`; por isso a instalação demora mais que a de um pacote comum.
+
+Importar `ds-goodcasting` traz só JS e tipos, nenhum CSS: o app importa o CSS explicitamente, por um dos dois caminhos abaixo. Os tipos são um único `dist/lib/index.d.ts` e funcionam com `moduleResolution` `bundler`, `node16` e `nodenext`, também com `skipLibCheck: false`.
 
 Sem Tailwind no app, importe o CSS compilado uma vez, na entrada do app:
 

@@ -72,7 +72,7 @@ export const iconNames = Object.keys(icons) as IconName[];
 /** Catálogo completo do Circum Icons disponível via `name="ci-…"`. */
 export const circumIconNames = Object.keys(circumIcons) as IconName[];
 
-export interface IconProps extends Omit<SVGProps<SVGSVGElement>, "name"> {
+export interface IconProps extends Omit<SVGProps<SVGSVGElement>, "name" | "children"> {
   name: IconName;
   /** Lado em px. Padrão 20. */
   size?: number;

@@ -64,7 +64,7 @@ export const docsThemes = {
     "line-subtle": "#d3d3d3",
     "line-field": "#8b8b8b",
     content: "#000000",
-    "content-mid": "#5f6767",
+    "content-mid": "#4a5252",
     "on-inverse": "#ffffff",
   }),
   dark: docsTheme("dark", {
@@ -75,7 +75,7 @@ export const docsThemes = {
     "line-subtle": "#2c2c2c",
     "line-field": "#6b6b6b",
     content: "#ffffff",
-    "content-mid": "#808888",
+    "content-mid": "#9aa2a2",
     "on-inverse": "#000000",
   }),
 } satisfies Record<DocsThemeName, ReturnType<typeof create>>;

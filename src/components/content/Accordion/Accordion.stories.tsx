@@ -43,7 +43,7 @@ const meta = {
     docs: {
       description: {
         component: `
-**O que é.** Lista de seções que expandem e recolhem. Cabeçalho de 13px em maiúsculas com ícone \`plus\`/\`minus\`; linha de 1px \`line-subtle\` entre itens.
+**O que é.** Lista de seções que expandem e recolhem. Cabeçalho \`text-action\` (15/20) em caixa normal, com ícone \`plus\`/\`minus\` de 16px; linha de 1px \`line-subtle\` entre itens (\`divided\`, padrão \`true\`).
 
 **Quando usar.** Detalhes do casting (personagens, datas de gravação, direitos de imagem), perguntas frequentes, grupos de filtros dentro do \`Drawer\`.
 
