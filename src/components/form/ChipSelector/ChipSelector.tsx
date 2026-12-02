@@ -81,7 +81,8 @@ export function ChipSelector({
     if (!enabled(option)) return;
     const on = current.includes(option.value);
     if (!multiple) {
-      setCurrent([option.value]);
+      // Escolha única: o chip já selecionado não muda nada (nem chama `onValueChange` de novo).
+      if (!on) setCurrent([option.value]);
       return;
     }
     if (on) setCurrent(current.filter((v) => v !== option.value));

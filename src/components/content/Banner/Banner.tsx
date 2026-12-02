@@ -23,7 +23,7 @@ export interface BannerProps
   extends Omit<ComponentPropsWithoutRef<"div">, "title">,
     VariantProps<typeof bannerVariants> {
   ref?: Ref<HTMLDivElement>;
-  /** Título curto acima do texto, em caixa normal, na mesma escala do texto (`text-label`, 13/18). */
+  /** Título curto acima do texto, em caixa normal, na mesma escala do texto (`text-label`, 13/18), em `font-semibold`. */
   title?: ReactNode;
   /** Ações (Buttons). Na barra de cookies: secundário + primário. */
   actions?: ReactNode;
@@ -57,7 +57,7 @@ export function Banner({
     >
       <div className="flex min-w-0 flex-1 items-start gap-4">
         <div className="flex min-w-0 flex-1 flex-col gap-1 text-label font-normal">
-          {title && <p className="">{title}</p>}
+          {title && <p className="font-semibold">{title}</p>}
           <div className="[&_a]:underline [&_a]:underline-offset-2">{children}</div>
         </div>
         {onClose && <CloseButton label={closeLabel} onClick={onClose} className="-my-1.5" />}

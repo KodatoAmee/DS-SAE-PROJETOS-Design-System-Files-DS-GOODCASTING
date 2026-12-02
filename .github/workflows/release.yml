@@ -1,0 +1,46 @@
+# Gera o pacote (.tgz) e o anexa à GitHub Release a cada push de tag v*.
+# Os consumidores instalam esse .tgz pronto: a instalação não roda script nenhum (o build é feito aqui).
+name: Release do pacote
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Confere a tag com a versão do package.json
+        run: |
+          VERSAO="v$(node -p "require('./package.json').version")"
+          if [ "$VERSAO" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::A tag $GITHUB_REF_NAME não bate com a versão do package.json ($VERSAO)."
+            exit 1
+          fi
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      # O passo anterior já gerou o dist; --ignore-scripts evita repetir o build no prepack.
+      - name: Empacota
+        id: pack
+        run: echo "tgz=$(npm pack --ignore-scripts | tail -n 1)" >> "$GITHUB_OUTPUT"
+      # gh já vem no runner: sem action de terceiros e sem segredo novo (só o GITHUB_TOKEN do job).
+      - name: Anexa o .tgz à release da tag
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          TGZ: ${{ steps.pack.outputs.tgz }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "$TGZ" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "$TGZ" --title "$GITHUB_REF_NAME" --generate-notes --verify-tag
+          fi

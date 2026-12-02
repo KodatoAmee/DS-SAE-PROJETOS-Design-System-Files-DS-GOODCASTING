@@ -12,7 +12,7 @@ export interface ViewSelectorProps
   defaultValue?: number;
   /** Chamado quando o usuário escolhe outra densidade. */
   onValueChange?: (value: number) => void;
-  /** Rótulo visível do grupo. Padrão "Vista". */
+  /** Rótulo visível do grupo. Padrão "Exibir". */
   label?: string;
   /** Nome acessível de cada opção. Deve conter o número visível (WCAG 2.5.3). */
   getOptionLabel?: (option: number) => string;
@@ -27,7 +27,7 @@ export function ViewSelector({
   value: valueProp,
   defaultValue,
   onValueChange,
-  label = "Vista",
+  label = "Exibir",
   getOptionLabel = defaultOptionLabel,
   disabled = false,
   className,

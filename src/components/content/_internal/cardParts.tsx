@@ -17,9 +17,19 @@ export function isPlaceholderProps(media: unknown): media is MediaPlaceholderPro
   );
 }
 
-export function renderMedia(media: ReactNode | MediaPlaceholderProps | undefined, aspect: MediaAspect) {
-  if (media === undefined) return <MediaPlaceholder aspect={aspect} />;
-  if (isPlaceholderProps(media)) return <MediaPlaceholder aspect={aspect} {...media} />;
+/**
+ * Mídia do cartão. `className` vai para o `MediaPlaceholder` (ex.: `rounded-b-none` no `CastingCard`);
+ * a `className` passada nas props da mídia vem depois e vence. Nó React próprio passa intocado.
+ */
+export function renderMedia(
+  media: ReactNode | MediaPlaceholderProps | undefined,
+  aspect: MediaAspect,
+  className?: string,
+) {
+  if (media === undefined) return <MediaPlaceholder aspect={aspect} className={className} />;
+  if (isPlaceholderProps(media)) {
+    return <MediaPlaceholder aspect={aspect} {...media} className={cn(className, media.className)} />;
+  }
   return media;
 }
 

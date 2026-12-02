@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "license": "UNLICENSED",
-  "description": "DS-GoodCasting: design system da Good Casting (React + Tailwind v4 + Storybook). Estrutura do DS-Zara, identidade do brandbook Good Casting.",
+  "description": "Design system da Good Casting: tokens, componentes React e Storybook.",
   "type": "module",
   "sideEffects": [
     "**/*.css"
@@ -30,7 +30,7 @@
     "build": "vite build && dts-bundle-generator --project tsconfig.build.json --no-banner --silent --export-referenced-types false -o dist/lib/index.d.ts src/index.ts",
     "build-storybook": "storybook build --config-dir .storybook -o storybook-static",
     "typecheck": "tsc --noEmit",
-    "prepare": "npm run build"
+    "prepack": "npm run build"
   },
   "peerDependencies": {
     "react": "^19.0.0",
@@ -43,9 +43,9 @@
     "tailwind-merge": "^3.7.0"
   },
   "devDependencies": {
-    "@storybook/addon-a11y": "^10.6.7",
-    "@storybook/addon-docs": "^10.6.7",
-    "@storybook/react-vite": "^10.6.7",
+    "@storybook/addon-a11y": "^10.6.10",
+    "@storybook/addon-docs": "^10.6.10",
+    "@storybook/react-vite": "^10.6.10",
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
@@ -53,9 +53,14 @@
     "dts-bundle-generator": "^9.5.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "storybook": "^10.6.7",
+    "storybook": "^10.6.10",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.0",
     "vite": "^8.3.8"
+  },
+  "overrides": {
+    "@joshwooding/vite-plugin-react-docgen-typescript": {
+      "glob": "^14.0.6"
+    }
   }
 }

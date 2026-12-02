@@ -1,12 +1,10 @@
 import { useEffect, useRef, type ComponentPropsWithRef, type ComponentPropsWithoutRef } from "react";
-import { cn } from "../../lib/cn";
-import logoPrincipal from "../../assets/brand/good-casting-logo.svg";
-import logoNegativa from "../../assets/brand/good-casting-logo-white.svg";
-import logoBranco from "../../assets/brand/good-casting-logo-branco.svg";
-import logoPreto from "../../assets/brand/good-casting-logo-preto.svg";
-
-// Tipagem mínima, local ao módulo: dispensa @types/node e não conflita com a global se ela existir.
-declare const process: { env?: { NODE_ENV?: string } } | undefined;
+import { cn } from "../../../lib/cn";
+import { isDevEnv } from "../../../lib/env";
+import logoPrincipal from "../../../assets/brand/good-casting-logo.svg";
+import logoNegativa from "../../../assets/brand/good-casting-logo-white.svg";
+import logoBranco from "../../../assets/brand/good-casting-logo-branco.svg";
+import logoPreto from "../../../assets/brand/good-casting-logo-preto.svg";
 
 const sources = {
   principal: logoPrincipal,
@@ -48,7 +46,10 @@ export interface LogoProps extends LogoWrapperProps, LogoImageProps {
    * `preto`: versão monocromática, quando a principal não garantir contraste.
    */
   tone?: LogoTone;
-  /** Largura em px. Mínimo 120 (brandbook p. 15); recomendado 200. Abaixo disso, use o Monogram. */
+  /**
+   * Largura em px. Mínimo 120 (brandbook p. 15); recomendado 200. Abaixo disso, use o Monogram.
+   * Valores menores são elevados a 120 e, em desenvolvimento, geram um aviso no console por instância.
+   */
   width?: number;
   /** Texto alternativo. Vazio quando o logo é decorativo ao lado do nome. */
   alt?: string;
@@ -73,13 +74,11 @@ export function Logo({
   fetchPriority,
   ...rest
 }: LogoProps) {
-  // `import.meta.env.DEV` cobre o Storybook (lá não há `process`) e vira `false` no build da lib;
-  // `process.env.NODE_ENV` o Vite não substitui no modo biblioteca, e o bundler de quem consome substitui.
+  // `isDevEnv` (src/lib/env.ts): `import.meta.env.DEV` no Storybook do DS; em quem consome, `process.env.NODE_ENV`
+  // substituído pelo bundler. Sem a guarda `typeof process`, que barrava o aviso onde `process` não existe no navegador.
   const warned = useRef(false);
   useEffect(() => {
-    const dev =
-      import.meta.env.DEV || (typeof process !== "undefined" && process.env?.NODE_ENV !== "production");
-    if (!dev || warned.current || width >= LOGO_MIN_WIDTH) return;
+    if (warned.current || width >= LOGO_MIN_WIDTH || !isDevEnv()) return;
     warned.current = true;
     console.warn(`Logo: largura mínima ${LOGO_MIN_WIDTH} px (brandbook p. 15). Para espaços pequenos use o Monogram.`);
   }, [width]);

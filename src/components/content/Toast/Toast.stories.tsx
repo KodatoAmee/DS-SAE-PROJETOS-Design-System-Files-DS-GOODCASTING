@@ -15,7 +15,7 @@ function Disparadores() {
           toast({
             // Com ação: fica aberto até Desfazer, Fechar ou Escape (duration padrão Infinity).
             message: "Casting removido dos salvos",
-            action: { label: "Desfazer", onClick: () => toast("Artigo restaurado") },
+            action: { label: "Desfazer", onClick: () => toast("Casting restaurado nos salvos") },
           })
         }
       >
@@ -54,13 +54,13 @@ const meta = {
     docs: {
       description: {
         component: `
-**O que é.** Mensagem curta e temporária numa barra \`bg-inverse\` com texto \`on-inverse\` (preta no tema claro, branca no escuro), \`rounded-md\` (10px), texto \`text-label\` (13/18), no canto inferior (largura \`md:w-[400px]\`). Sem ação, fecha sozinha após 4s; **com ação** (ex.: "Desfazer") fica aberta até o usuário usar a ação, clicar em Fechar ou apertar Escape com o foco nela (padrão \`duration: Infinity\`, WCAG 2.2.1; passe \`duration\` para forçar um tempo). Três peças: \`Toast\` (apresentação), \`ToastProvider\` (pilha e portal, \`z-toast\`) e \`useToast()\` (\`toast()\` / \`dismiss()\`).
+**O que é.** Mensagem curta e temporária numa barra \`bg-inverse\` com texto \`on-inverse\` (preta no tema claro, branca no escuro), \`rounded-md\` (10px), texto \`text-label\` (13/18), no canto inferior (largura \`md:w-100\`, 400px). Sem ação, fecha sozinha após 4s; **com ação** (ex.: "Desfazer") fica aberta até o usuário usar a ação, clicar em Fechar ou apertar Escape com o foco nela (padrão \`duration: Infinity\`, WCAG 2.2.1; passe \`duration\` para forçar um tempo). Três peças: \`Toast\` (apresentação), \`ToastProvider\` (pilha e portal, \`z-toast\`) e \`useToast()\` (\`toast()\` / \`dismiss()\`).
 
 **Quando usar.** Confirmar uma ação concluída ("Candidatura enviada"), oferecer "Desfazer", avisar de uma falha recuperável.
 
 **Quando não usar.** Para informação que precisa permanecer (avisos de prazo, cookies) use \`Banner\`. Para erros de campo use a mensagem do próprio campo. Para decisões, \`Modal\`.
 
-**Anatomia.** Ícone (só em erro) · mensagem · ação opcional (sublinhada) · Fechar.
+**Anatomia.** Ícone (só em erro) · mensagem · ação opcional (sublinhada, alvo de pelo menos 24px de altura) · Fechar (32×32).
 
 **Acessibilidade.** O provider monta, desde o primeiro render no cliente e ainda vazias, duas regiões vivas fixas dentro da região rotulada "Notificações": \`role="status"\` (\`aria-live="polite"\`) para mensagens normais e \`role="alert"\` (\`aria-live="assertive"\`) para \`tone="error"\`. Cada mensagem entra nelas como item novo, sem role próprio (WCAG 4.1.3: região viva criada já com conteúdo não é anunciada de forma confiável). O \`Toast\` avulso, fora do provider, mantém \`role="status"\`/\`role="alert"\` no próprio elemento (\`announce={false}\` desliga). O tempo pausa com o mouse em cima ou com o foco dentro (WCAG 2.2.1); \`duration: Infinity\` mantém a mensagem até fechar. Ao fechar pela ação, por Fechar ou por Escape com o foco dentro, o foco vai para o próximo toast ou volta ao elemento que estava focado antes de entrar nas notificações. Não ponha a única via de uma tarefa num toast: ele desaparece.
         `,
@@ -82,7 +82,7 @@ type Story = StoryObj<typeof meta>;
 export const Estatico: Story = {
   name: "Estático",
   render: (args) => (
-    <div className="max-w-[400px]">
+    <div className="max-w-100">
       <Toast {...args} />
     </div>
   ),
@@ -91,7 +91,7 @@ export const Estatico: Story = {
 export const ComAcao: Story = {
   name: "Com ação",
   render: () => (
-    <div className="max-w-[400px]">
+    <div className="max-w-100">
       <Toast action={{ label: "Desfazer", onClick: () => {} }} onClose={() => {}}>
         Casting removido dos salvos
       </Toast>
@@ -101,7 +101,7 @@ export const ComAcao: Story = {
 
 export const Erro: Story = {
   render: () => (
-    <div className="max-w-[400px]">
+    <div className="max-w-100">
       <Toast tone="error" onClose={() => {}}>
         Não foi possível enviar a candidatura. Tente novamente.
       </Toast>
@@ -114,7 +114,7 @@ export const ComProvider: Story = { name: "Com provider", render: () => <Dispara
 export const Playground: Story = {
   name: "Área de testes",
   render: (args) => (
-    <div className="max-w-[400px]">
+    <div className="max-w-100">
       <Toast {...args} />
     </div>
   ),

@@ -36,7 +36,8 @@ export interface CardGridProps extends ComponentPropsWithoutRef<"ul"> {
 
 export function CardGrid({ kind = "castings", view = 2, className, children, ...rest }: CardGridProps) {
   return (
-    <ul className={cn(cardGridVariants({ kind, view }), className)} {...rest}>
+    // `role="list"`: com `list-none`, o Safari com VoiceOver tira a semântica de lista (e o total de itens) do `<ul>`.
+    <ul role="list" className={cn(cardGridVariants({ kind, view }), className)} {...rest}>
       {Children.map(children, (child) => {
         if (child === null || child === undefined || typeof child === "boolean") return null;
         if (isValidElement(child) && child.type === "li") return child;

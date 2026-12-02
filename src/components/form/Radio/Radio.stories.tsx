@@ -57,13 +57,13 @@ export const Horizontal: Story = {
 
 export const Controlado: Story = {
   render: (args) => {
-    const [value, setValue] = useState("pix");
+    const [value, setValue] = useState("diaria");
     return (
       <div className="flex flex-col gap-4">
-        <RadioGroup {...args} legend="Pagamento" value={value} onValueChange={setValue}>
-          <Radio value="cartao" label="Cartão de crédito" />
-          <Radio value="pix" label="Pix" />
-          <Radio value="boleto" label="Boleto" />
+        <RadioGroup {...args} legend="Formato do cachê" value={value} onValueChange={setValue}>
+          <Radio value="diaria" label="Cachê por diária" />
+          <Radio value="fechado" label="Cachê fechado (pacote)" />
+          <Radio value="permuta" label="Permuta (sem cachê)" />
         </RadioGroup>
         <p className="text-label-s font-normal text-content-mid">Selecionado: {value}</p>
       </div>

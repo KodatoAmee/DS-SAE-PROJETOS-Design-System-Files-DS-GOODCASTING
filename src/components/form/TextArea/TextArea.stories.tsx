@@ -9,7 +9,7 @@ const meta = {
   args: { label: "Mensagem", name: "mensagem" },
   decorators: [
     (Story) => (
-      <div className="max-w-[398px]">
+      <div className="max-w-99.5">
         <Story />
       </div>
     ),
@@ -41,14 +41,14 @@ export const Padrao: Story = { name: "Padrão" };
 
 export const ComContador: Story = {
   name: "Com contador",
-  args: { label: "Mensagem de presente", maxLength: 150, helperText: "Será impressa no cartão." },
+  args: { label: "Mensagem à produtora", maxLength: 150, helperText: "Aparece junto da sua candidatura." },
 };
 
 export const MaisLinhas: Story = { name: "Mais linhas", args: { minRows: 6 } };
 
 export const Controlado: Story = {
   render: (args) => {
-    const [value, setValue] = useState("Deixar na portaria, por favor.");
+    const [value, setValue] = useState("Tenho disponibilidade nas manhãs de segunda a quarta.");
     return (
       <TextArea
         {...args}

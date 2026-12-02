@@ -41,13 +41,13 @@ const meta = {
     docs: {
       description: {
         component: `
-**O que é.** Diálogo modal centrado: painel \`bg-surface\` \`rounded-lg\` (16px), sem sombra, sobre o véu \`bg-overlay\` (preto 50% no claro, branco 42% no escuro). Título \`text-title-s\` (16/24) em caixa normal, botão Fechar e rodapé opcional para ações.
+**O que é.** Diálogo modal centrado: painel \`bg-surface\` \`rounded-lg\` (16px), sem sombra, sobre o véu \`bg-overlay\` (preto 50% no claro, branco 42% no escuro). Título \`text-title-s\` (16/24) \`font-semibold\` em caixa normal, botão Fechar e rodapé opcional para ações. Larguras máximas: \`s\` \`max-w-100\` (400px), \`m\` \`max-w-140\` (560px, padrão), \`l\` \`max-w-200\` (800px).
 
 **Quando usar.** Decisões curtas que bloqueiam o fluxo: confirmar remoção, requisitos do personagem, aviso legal, escolha de país.
 
 **Quando não usar.** Para listas longas ou filtros use \`Drawer\`. Para avisos que não exigem resposta use \`Toast\` ou \`Banner\`.
 
-**Anatomia.** Backdrop (irmão do painel) · painel · cabeçalho (título, descrição opcional, Fechar) · corpo rolável · rodapé opcional.
+**Anatomia.** Backdrop (irmão do painel) · painel · cabeçalho (título \`font-semibold\`, descrição opcional, Fechar) · corpo rolável · rodapé opcional.
 
 **Acessibilidade.** Renderizado com \`createPortal\` em \`document.body\`. \`role="dialog"\`, \`aria-modal="true"\`, rotulado pelo título (\`aria-labelledby\`) e descrito por \`description\`. Ao abrir, o foco vai para o painel (ou \`initialFocusRef\`) e fica preso nele (Tab/Shift+Tab circulam); Esc fecha; ao fechar, o foco volta ao gatilho. Bloqueia o scroll da página. Controlado (\`open\`/\`onOpenChange\`) ou não controlado (\`defaultOpen\`).
         `,

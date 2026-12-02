@@ -4,7 +4,7 @@
  * Escuro = espelho do claro: cada neutro escuro (sufixo -dark) fica à mesma distância de contraste do preto que o
  * original fica do branco, com o mesmo matiz. Tiffany e preenchimentos de feedback não invertem.
  * Marca: brandbook Good Casting (Azul Tiffany #81D8D0, preto, branco). Tipo do DS: Bodoni Moda + Public Sans.
- * Tons de apoio e feedback: GC-DS2 / goodcasting-app.
+ * Tons de apoio e feedback: herdados do app anterior da Good Casting.
  */
 @import "tailwindcss";
 
@@ -55,6 +55,13 @@
   --gc-yellow: #bcaa09;
   --gc-yellow-text: #8a6d00;
   --gc-yellow-text-dark: #cdbb2a;
+
+  /* Movimento (motion.duration-* do tokens.json). Únicas durações escritas à mão; as animações usam var(). */
+  --gc-duration-fast: 200ms;
+  --gc-duration-base: 300ms;
+  --gc-duration-slow: 500ms;
+  /* Pulso do Skeleton e do carregamento do Button. */
+  --gc-duration-pulse: 1600ms;
 }
 
 :root,
@@ -80,8 +87,6 @@
   --gc-brand-soft: var(--gc-tiffany-soft);
   --gc-brand-text: var(--gc-teal-text);
   --gc-brand-hover: var(--gc-tiffany);
-  /* Depreciado: use brand-text. Sai na próxima quebra. */
-  --gc-tiffany-link: var(--gc-teal-text);
   /* circuit e petrol: semântica = primitiva de mesmo nome (:root), sem redeclarar. */
   --gc-night: var(--gc-navy);
   --gc-info: var(--gc-blue);
@@ -126,8 +131,6 @@
   /* Tons de marca: brand-text é o de maior contraste com a base; brand-hover, o intermediário. */
   --gc-brand-text: var(--gc-tiffany);
   --gc-brand-hover: var(--gc-tiffany-deep);
-  /* Depreciado: use brand-text. */
-  --gc-tiffany-link: var(--gc-tiffany);
   --gc-night: var(--gc-navy);
   --gc-info: var(--gc-blue);
   --gc-info-text: var(--gc-blue-text-dark);
@@ -180,7 +183,6 @@
   --color-white: var(--gc-white);
   --color-brand-text: var(--gc-brand-text);
   --color-brand-hover: var(--gc-brand-hover);
-  --color-tiffany-link: var(--gc-tiffany-link);
   --color-info: var(--gc-info);
   --color-info-text: var(--gc-info-text);
   --color-success: var(--gc-success);
@@ -231,6 +233,8 @@
   --radius-xl: 24px;
   --radius-full: 9999px;
 
+  /* Só os breakpoints do DS: zera os padrões do Tailwind (o sm, de 640px, deixa de existir). */
+  --breakpoint-*: initial;
   --breakpoint-md: 768px;
   --breakpoint-lg: 1024px;
   --breakpoint-xl: 1280px;
@@ -243,9 +247,9 @@
   --z-index-overlay: 1200;
   --z-index-toast: 1300;
 
-  --animate-gc-fade-in: gc-fade-in 200ms ease-in-out both;
-  --animate-gc-slide-up: gc-slide-up 300ms ease-in-out both;
-  --animate-gc-pulse: gc-pulse 1.6s ease-in-out infinite;
+  --animate-gc-fade-in: gc-fade-in var(--gc-duration-fast) var(--ease-gc) both;
+  --animate-gc-slide-up: gc-slide-up var(--gc-duration-base) var(--ease-gc) both;
+  --animate-gc-pulse: gc-pulse var(--gc-duration-pulse) var(--ease-gc) infinite;
 
   @keyframes gc-fade-in {
     from {

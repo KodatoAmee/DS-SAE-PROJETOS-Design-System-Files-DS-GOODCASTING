@@ -29,10 +29,10 @@ const meta = {
     },
   },
   render: (args) => (
-    <div className="flex max-w-[400px] flex-col gap-4 text-body">
-      <p>Composição</p>
+    <div className="flex max-w-100 flex-col gap-4 text-body">
+      <p>Requisitos do personagem</p>
       <Divider {...args} />
-      <p>Cuidados</p>
+      <p>Datas de gravação</p>
     </div>
   ),
 } satisfies Meta<typeof Divider>;
@@ -49,7 +49,7 @@ export const Vertical: Story = {
     <div className="flex h-8 items-center gap-4 text-action">
       <span>Filtros</span>
       <Divider {...args} />
-      <span>Vista</span>
+      <span>Exibir</span>
     </div>
   ),
 };

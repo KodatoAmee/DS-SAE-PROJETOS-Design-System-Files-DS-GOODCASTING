@@ -65,7 +65,7 @@ export const LarguraTotal: Story = {
   name: "Largura total",
   args: { fullWidth: true },
   render: (args) => (
-    <div className="max-w-[398px]">
+    <div className="max-w-99.5">
       <ButtonGroup {...args}>
         <Button variant="secondary">Cancelar</Button>
         <Button>Confirmar</Button>

@@ -24,7 +24,7 @@ const meta = {
 
 **Quando não usar.** Se o ícone não for óbvio sozinho, use \`Button\` com rótulo. Para navegar entre páginas, use \`Link\`.
 
-**Anatomia.** Contêiner (32 / 40 / 44px, borda 1px em \`outline\`) · ícone 16 ou 20px · contador opcional (\`text-label-s\`, números tabulares).
+**Anatomia.** Contêiner (32 / 40 / 44px, borda 1px em \`outline\`) · ícone 16 ou 20px · contador opcional (\`text-label-s\`, números tabulares). No \`outline\`, o hover pinta o fundo de Azul Tiffany 20% (\`bg-brand/20\`) e a borda continua \`line\`: ícone 19,00:1 no claro e 14,76:1 no escuro, borda 21:1. A Tiffany não vai para a borda, que sobre branco teria 1,66:1. No \`ghost\`, o hover reduz a opacidade a 60%.
 
 **Acessibilidade.** \`label\` é obrigatório e vira \`aria-label\`; o ícone é decorativo. Com \`badge\` o nome acessível inclui o mesmo número exibido ("Salvos, 2"; acima de 99, "Salvos, 99+") e o contador visual fica \`aria-hidden\`. \`type="button"\` por padrão. Use \`size="l"\` (44px) em toque.
         `,

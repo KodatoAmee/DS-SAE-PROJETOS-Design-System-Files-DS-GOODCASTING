@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ReactNode } from "react";
-import { cn } from "../../lib/cn";
+import { cn } from "../../../lib/cn";
 import { Logo } from "./Logo";
 
 /** Moldura com o fundo indicado pelo brandbook para cada versão. */
@@ -31,6 +31,12 @@ const meta = {
       description: {
         component: `
 **O que é.** Logotipo Good Casting nas versões do brandbook, mais \`auto\`, que segue o tema.
+
+**Quando usar.** Para assinar a marca onde o logotipo cabe com 120px ou mais (recomendado 200px): páginas institucionais, capas, telas de boas-vindas. É o principal elemento de identificação da marca. \`auto\` quando a área acompanha o tema; uma versão fixa quando o fundo é sempre o mesmo.
+
+**Quando não usar.** Abaixo de 120px (Header, avatar, favicon, ícone do app): use o \`Monogram\`. Sobre foto ou fundo sem contraste. Para citar a marca no meio de um texto, escreva "Good Casting".
+
+**Anatomia.** \`<span>\` raiz (\`block\`, largura do conteúdo) · \`<img>\` com o vetor oficial: letras e circuito (circuito ciano \`circuit\` em \`principal\` e \`negativa\`; uma cor só em \`branco\` e \`preto\`) · em \`auto\`, duas \`<img>\`, uma por tema. Área de proteção: X = 25% da largura (a altura do "G", p. 14), regra de layout, fora do componente.
 
 **Versões.** \`principal\`: texto preto #000000 e circuito ciano, sobre fundo claro (preferencial). \`negativa\`: branco com circuito ciano, sobre preto (p. 17). \`branco\`: tudo branco, sobre preto ou azul-noite (p. 18). \`preto\`: monocromática, quando a principal não garantir contraste. \`auto\`: principal no claro, negativa no escuro.
 
@@ -71,7 +77,7 @@ export const Negativa: Story = {
 export const Branco: Story = {
   args: { tone: "branco" },
   render: (args) => (
-    <div className="grid gap-6 sm:grid-cols-2">
+    <div className="grid gap-6 md:grid-cols-2">
       <Fundo label="Sobre preto" className="bg-black">
         <Logo {...args} />
       </Fundo>
@@ -96,7 +102,7 @@ export const Auto: Story = {
   name: "Auto (segue o tema)",
   args: { tone: "auto" },
   render: (args) => (
-    <div className="grid gap-6 sm:grid-cols-2">
+    <div className="grid gap-6 md:grid-cols-2">
       <Fundo label='Ilha data-theme="light": principal' theme="light" className="bg-base">
         <Logo {...args} />
       </Fundo>
@@ -106,3 +112,5 @@ export const Auto: Story = {
     </div>
   ),
 };
+
+export const Playground: Story = { name: "Área de testes" };

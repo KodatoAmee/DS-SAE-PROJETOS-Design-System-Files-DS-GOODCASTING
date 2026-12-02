@@ -79,6 +79,13 @@ export interface NumberStepperProps
   name?: string;
 }
 
+/** Casas decimais de um número (`0.1` → 1, `1.25` → 2, `1e-7` → 7). */
+function decimalPlaces(n: number) {
+  const [mantissa, exponent] = String(n).split("e-");
+  const fraction = mantissa.split(".")[1]?.length ?? 0;
+  return fraction + (exponent ? Number(exponent) : 0);
+}
+
 /** Contador `−  170 cm  +` para números curtos do perfil: altura, idade, anos de experiência, vagas. */
 export function NumberStepper({
   ref,
@@ -101,6 +108,15 @@ export function NumberStepper({
   const valueId = useId();
   const [current, setCurrent] = useControllableState(value, defaultValue ?? min, onValueChange);
   const clamp = (n: number) => Math.min(max ?? Number.POSITIVE_INFINITY, Math.max(min, n));
+  // Arredonda pelas casas de `step` e `min`: 0.1 + 0.2 dá 0.3, não 0.30000000000000004.
+  const places = Math.max(decimalPlaces(step), decimalPlaces(min));
+  const stepTo = (n: number) => setCurrent(clamp(Number(n.toFixed(places))));
+  // Vírgula decimal (pt-BR) e casas fixas; inteiros saem como antes.
+  const display = current.toLocaleString("pt-BR", {
+    minimumFractionDigits: places,
+    maximumFractionDigits: 20,
+    useGrouping: false,
+  });
   const atMin = disabled || current <= min;
   const atMax = disabled || (max !== undefined && current >= max);
 
@@ -119,7 +135,7 @@ export function NumberStepper({
         inactive={atMin}
         aria-label={decrementLabel}
         aria-controls={valueId}
-        onClick={() => setCurrent(clamp(current - step))}
+        onClick={() => stepTo(current - step)}
       />
       <output
         id={valueId}
@@ -130,7 +146,7 @@ export function NumberStepper({
           disabled ? "text-content-disabled" : "text-content",
         )}
       >
-        {current}
+        {display}
         {unit && <span className="ml-1 text-label text-content-mid">{unit}</span>}
       </output>
       <StepButton
@@ -139,7 +155,7 @@ export function NumberStepper({
         inactive={atMax}
         aria-label={incrementLabel}
         aria-controls={valueId}
-        onClick={() => setCurrent(clamp(current + step))}
+        onClick={() => stepTo(current + step)}
       />
       {name && <input type="hidden" name={name} value={current} disabled={disabled} />}
     </div>

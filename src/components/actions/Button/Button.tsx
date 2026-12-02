@@ -20,9 +20,12 @@ export const buttonVariants = cva(
         /** Fundo `brand` (Azul Tiffany), texto `on-brand` (preto, 12,67:1). Destaque de marca: "Completar perfil", "Candidatar". */
         brand:
           "border border-brand bg-brand text-on-brand hover:opacity-85 disabled:border-content-disabled disabled:bg-content-disabled disabled:text-on-inverse",
-        /** Contorno 1px `line`, fundo transparente; no hover a borda vai a `brand`. */
+        /**
+         * Contorno 1px `line`, fundo transparente. No hover o fundo vai a Azul Tiffany 20% (`brand/20`) e a borda segue `line`:
+         * texto 19,00:1 no claro e 14,76:1 no escuro; borda 21:1.
+         */
         secondary:
-          "border border-line bg-transparent text-content hover:border-brand disabled:border-content-disabled disabled:text-content-disabled",
+          "border border-line bg-transparent text-content hover:bg-brand/20 disabled:border-content-disabled disabled:text-content-disabled",
         /** Só texto, sem sublinhado no hover. */
         tertiary:
           "border border-transparent bg-transparent text-content underline-offset-4 disabled:text-content-disabled",

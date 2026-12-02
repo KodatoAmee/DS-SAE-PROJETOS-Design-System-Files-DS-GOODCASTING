@@ -6,7 +6,7 @@ const meta = {
   title: "Ações/ViewSelector",
   component: ViewSelector,
   tags: ["autodocs"],
-  args: { options: [1, 2, 3], defaultValue: 2, label: "Vista" },
+  args: { options: [1, 2, 3], defaultValue: 2, label: "Exibir" },
   argTypes: {
     value: { control: "number" },
     defaultValue: { control: "number" },
@@ -17,13 +17,13 @@ const meta = {
     docs: {
       description: {
         component: `
-**O que é.** Seletor da densidade da grade de castings ou talentos, no formato "Vista 1 2 3": rótulo em caixa normal (\`text-label\`, 13/18, peso 400) seguido de opções numéricas. A opção ativa fica em \`font-medium\` (500) e sublinhada.
+**O que é.** Seletor da densidade da grade de castings ou talentos, no formato "Exibir 1 2 3": rótulo em caixa normal (\`text-label\`, 13/18, peso 400) seguido de opções numéricas. A opção ativa fica em \`font-medium\` (500) e sublinhada.
 
 **Quando usar.** Barras de listagem para trocar quantas colunas a grade mostra. Funciona controlado (\`value\` + \`onValueChange\`) ou não controlado (\`defaultValue\`).
 
 **Quando não usar.** Para escolhas que não são números de colunas, use um grupo de rádio do formulário ou abas. Para filtrar ou ordenar, use os componentes de filtro.
 
-**Anatomia.** Rótulo ("Vista", \`text-label\` 13/18) · lista de opções numéricas em algarismos tabulares (alvo 24×24px, cantos \`rounded-control\`) · na opção selecionada, peso 500 e sublinhado de 1px na cor do texto, deslocado 4px.
+**Anatomia.** Rótulo ("Exibir", \`text-label\` 13/18) · lista de opções numéricas em algarismos tabulares (alvo 24×24px, cantos \`rounded-control\`) · na opção selecionada, peso 500 e sublinhado de 1px na cor do texto, deslocado 4px.
 
 **Acessibilidade.** \`role="radiogroup"\` rotulado pelo texto visível; cada número é \`role="radio"\` com \`aria-checked\` e nome acessível "2 colunas" (contém o número visível). Tab entra só na opção selecionada (roving tabindex); ←/→ (e ↑/↓) movem e selecionam, Home/End vão às pontas. Selecionado não depende só de peso: também é sublinhado.
         `,

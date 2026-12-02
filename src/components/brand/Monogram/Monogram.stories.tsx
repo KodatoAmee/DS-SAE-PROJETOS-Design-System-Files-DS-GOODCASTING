@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ReactNode } from "react";
-import { cn } from "../../lib/cn";
+import { cn } from "../../../lib/cn";
 import { Monogram } from "./Monogram";
 
 /** Moldura com o fundo indicado pelo brandbook para cada versão. */
@@ -16,7 +16,7 @@ function Fundo({ label, className, theme, children }: { label: string; className
 }
 
 const meta = {
-  title: "Marca/Monograma",
+  title: "Marca/Monogram",
   component: Monogram,
   tags: ["autodocs"],
   args: { tone: "auto", variant: "simbolo", width: 120, alt: "GD Casting" },
@@ -32,6 +32,12 @@ const meta = {
       description: {
         component: `
 **O que é.** Monograma GD Casting®. O símbolo serve a espaços pequenos (avatar, favicon, ícone do app, telas de acesso).
+
+**Quando usar.** Onde o logotipo não cabe em 120px: Header (56px), avatar, favicon, ícone do app, tela Entrar. \`variant="completa"\` só em tamanhos grandes, como na área de testes (240px).
+
+**Quando não usar.** Quando o logotipo cabe (120px ou mais) e a tela pede a marca por extenso: use o \`Logo\`, o principal elemento de identificação. \`variant="completa"\` em tamanho pequeno: "Casting" fica ilegível (a 56px, o tamanho do Header, já não se lê).
+
+**Anatomia.** \`<span>\` raiz (\`block\`, largura do conteúdo) · \`<img>\` com o vetor oficial: em \`simbolo\`, a pílula GD (recortada na pílula, 618×358); em \`completa\`, pílula, "Casting" e ® · em \`auto\`, duas \`<img>\`, uma por tema. Área de proteção do símbolo: X = 58% da largura (a altura da pílula, p. 20), regra de layout, fora do componente.
 
 **Formas.** \`variant="simbolo"\` (padrão): só o ícone GD. \`variant="completa"\`: símbolo com "Casting" e ®; use em tamanhos grandes, porque "Casting" fica ilegível pequeno.
 
@@ -77,7 +83,7 @@ export const CompletaAuto: Story = {
   name: "Completa, auto (segue o tema)",
   args: { tone: "auto", variant: "completa", width: 240 },
   render: (args) => (
-    <div className="grid gap-6 sm:grid-cols-2">
+    <div className="grid gap-6 md:grid-cols-2">
       <Fundo label='Ilha data-theme="light": preto' theme="light" className="bg-base">
         <Monogram {...args} />
       </Fundo>
@@ -86,4 +92,16 @@ export const CompletaAuto: Story = {
       </Fundo>
     </div>
   ),
+};
+
+export const Playground: Story = {
+  name: "Área de testes",
+  args: { variant: "completa", width: 240 },
+  parameters: {
+    docs: {
+      description: {
+        story: "Marca completa a 240px. Troque `tone` e `variant` nos controles; em `auto`, troque o tema na barra.",
+      },
+    },
+  },
 };

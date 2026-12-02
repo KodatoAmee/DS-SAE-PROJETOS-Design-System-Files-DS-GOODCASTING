@@ -28,7 +28,7 @@ const meta = {
         component: `
 **O que é.** Abas de texto em \`text-action\` (15px/20), peso 400 (\`font-normal\`). A selecionada ganha peso 500 (\`font-medium\`) e, na horizontal, sublinhado de 1px; na vertical, uma linha de 1px (\`line\`) sob a aba que corre até a borda do painel. Desabilitada em \`content-disabled\`. Sem caixas, sem fundo.
 
-**Quando usar.** Alternar entre vistas irmãs do mesmo contexto: categorias no menu (vertical), Sobre/Personagens/Candidatos no casting (horizontal).
+**Quando usar.** Alternar entre visões irmãs do mesmo contexto: categorias no menu (vertical), Sobre/Personagens/Candidatos no casting (horizontal).
 
 **Quando não usar.** Para navegar entre páginas use links (\`Breadcrumbs\`, \`Header\`). Para filtrar uma lista com múltipla escolha, use filtros/checkbox.
 
@@ -68,7 +68,7 @@ export const AtivacaoManual: Story = {
 };
 
 function Controlado() {
-  const [value, setValue] = useState("criancas");
+  const [value, setValue] = useState("personagens");
   return (
     <div className="flex flex-col gap-6">
       <Tabs items={items} label="Categorias" value={value} onValueChange={setValue} />

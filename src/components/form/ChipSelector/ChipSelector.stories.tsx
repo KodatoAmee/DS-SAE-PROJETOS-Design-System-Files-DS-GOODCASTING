@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
+import { fn } from "storybook/test";
 import { ChipSelector } from "./ChipSelector";
 
 const categorias = ["Publicidade", "Cinema", "Televisão", "Moda", "Teatro", "Videoclipe"].map((v) => ({ value: v }));
@@ -33,7 +34,8 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const EscolhaUnica: Story = { name: "Escolha única" };
+/** Clicar (ou Espaço) no chip já selecionado não chama `onValueChange`; em outro chip, chama uma vez. */
+export const EscolhaUnica: Story = { name: "Escolha única", args: { onValueChange: fn() } };
 
 export const Varias: Story = {
   name: "Várias (perfis)",
@@ -60,7 +62,7 @@ export const Estados: Story = {
         options={[{ value: "Feminino" }, { value: "Masculino" }, { value: "Não binário" }, { value: "Indiferente", disabled: true }]}
         defaultValue={["Não binário"]}
       />
-      <ChipSelector label="Com erro" options={categorias} error="Selecione uma categoria" required />
+      <ChipSelector label="Com erro" options={categorias} error="Selecione uma categoria." required />
     </div>
   ),
 };

@@ -16,9 +16,12 @@ export const iconButtonVariants = cva(
       variant: {
         /** Transparente, sem borda visível. Barras de topo e cabeçalhos. */
         ghost: "border border-transparent bg-transparent hover:opacity-60",
-        /** Contorno 1px. Quantidade, fechar dentro de cartões. */
+        /**
+         * Contorno 1px `line`. Quantidade, fechar dentro de cartões. No hover o fundo vai a Azul Tiffany 20% (`brand/20`)
+         * e a borda segue `line`: ícone 19,00:1 no claro e 14,76:1 no escuro; borda 21:1.
+         */
         outline:
-          "border border-line bg-transparent hover:border-brand disabled:border-content-disabled",
+          "border border-line bg-transparent hover:bg-brand/20 disabled:border-content-disabled",
       },
       size: {
         /** 32px. */

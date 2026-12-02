@@ -9,8 +9,8 @@ const meta = {
   subcomponents: { FieldMessage },
   tags: ["autodocs"],
   args: {
-    label: "Número do cartão-presente",
-    helperText: "16 dígitos no verso do cartão.",
+    label: "Número do DRT",
+    helperText: "Registro profissional de artista, só números.",
     children: null,
   },
   parameters: {
@@ -49,7 +49,7 @@ const nativeInput = [
 export const ComInputNativo: Story = {
   name: "Com input nativo",
   render: (args) => (
-    <div className="max-w-[398px]">
+    <div className="max-w-99.5">
       <FormField {...args}>
         {(control) => <input {...control} inputMode="numeric" className={nativeInput} />}
       </FormField>
@@ -59,9 +59,9 @@ export const ComInputNativo: Story = {
 
 export const ComErro: Story = {
   name: "Com erro",
-  args: { error: "Cartão inválido ou expirado." },
+  args: { error: "DRT inválido. Confira o número do registro." },
   render: (args) => (
-    <div className="max-w-[398px]">
+    <div className="max-w-99.5">
       <FormField {...args}>
         {(control) => (
           <input {...control} inputMode="numeric" defaultValue="1234" className={nativeInput} />
@@ -105,12 +105,12 @@ export const MensagemDoCampo: Story = {
     },
   },
   render: () => (
-    <div className="flex max-w-[398px] flex-col gap-6">
-      <FieldMessageDemo label="Cupom" helperText="Vale para a primeira compra." />
+    <div className="flex max-w-99.5 flex-col gap-6">
+      <FieldMessageDemo label="Código do casting" helperText="Está no convite enviado pela produtora." />
       <FieldMessageDemo
-        label="Cupom"
-        helperText="Vale para a primeira compra."
-        error="Cupom expirado."
+        label="Código do casting"
+        helperText="Está no convite enviado pela produtora."
+        error="Código expirado. Peça um novo à produtora."
       />
     </div>
   ),
@@ -119,7 +119,7 @@ export const MensagemDoCampo: Story = {
 export const Playground: Story = {
   name: "Área de testes",
   render: (args) => (
-    <div className="max-w-[398px]">
+    <div className="max-w-99.5">
       <FormField {...args}>
         {(control) => <input {...control} className={nativeInput} />}
       </FormField>

@@ -17,11 +17,11 @@ const meta = {
         component: `
 **O que é.** Gatilho de ação. Cantos arredondados (\`rounded-control\`, 12px), texto em caixa normal e peso 500 (\`font-medium\`).
 
-**Quando usar.** \`primary\` para a ação principal da tela (uma só). \`secondary\` para alternativas. \`tertiary\` para ações de baixa ênfase em barras e listas (Filtros, Vista).
+**Quando usar.** \`primary\` para a ação principal da tela (uma só). \`secondary\` para alternativas. \`tertiary\` para ações de baixa ênfase em barras e listas (Filtros, Exibir).
 
 **Quando não usar.** Para navegar entre páginas, use \`Link\`. Para só um ícone, use \`IconButton\`.
 
-**Anatomia.** Contêiner (40 / 48 / 56px de altura, borda 1px, \`rounded-control\`) · ícone opcional de 16px · rótulo (\`text-label\` 13/18 no \`s\`; \`text-action\` 15/20 no \`m\` e no \`l\`).
+**Anatomia.** Contêiner (40 / 48 / 56px de altura, borda 1px, \`rounded-control\`) · ícone opcional de 16px · rótulo (\`text-label\` 13/18 no \`s\`; \`text-action\` 15/20 no \`m\` e no \`l\`). No \`secondary\` (contorno \`line\`), o hover pinta o fundo de Azul Tiffany 20% (\`bg-brand/20\`) e a borda continua \`line\`: texto 19,00:1 no claro e 14,76:1 no escuro, borda 21:1. A Tiffany não vai para a borda, que sobre branco teria 1,66:1.
 
 **Acessibilidade.** \`type="button"\` por padrão. Em \`loading\` recebe \`aria-busy\` e \`aria-disabled\`, mantendo o foco. Use \`size="l"\` (56px) em telas de toque.
         `,
@@ -64,7 +64,7 @@ export const LarguraTotal: Story = {
   name: "Largura total",
   args: { fullWidth: true, children: "Continuar" },
   render: (args) => (
-    <div className="max-w-[398px]">
+    <div className="max-w-99.5">
       <Button {...args} />
     </div>
   ),

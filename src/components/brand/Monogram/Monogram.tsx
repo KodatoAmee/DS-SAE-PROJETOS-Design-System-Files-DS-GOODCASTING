@@ -1,9 +1,9 @@
 import type { ComponentPropsWithRef, ComponentPropsWithoutRef } from "react";
-import { cn } from "../../lib/cn";
-import monogramWhite from "../../assets/brand/gd-casting.svg";
-import monogramBlack from "../../assets/brand/gd-casting-preto.svg";
-import monogramFullWhite from "../../assets/brand/gd-casting-completa.svg";
-import monogramFullBlack from "../../assets/brand/gd-casting-completa-preto.svg";
+import { cn } from "../../../lib/cn";
+import monogramWhite from "../../../assets/brand/gd-casting.svg";
+import monogramBlack from "../../../assets/brand/gd-casting-preto.svg";
+import monogramFullWhite from "../../../assets/brand/gd-casting-completa.svg";
+import monogramFullBlack from "../../../assets/brand/gd-casting-completa-preto.svg";
 
 const sources = {
   simbolo: { preto: monogramBlack, branco: monogramWhite },

@@ -1,11 +1,17 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { StatusBadge, candidacyStatus, type CandidacyStatus } from "./StatusBadge";
+import { StatusBadge, candidacyStatus, type CandidacyStatus, type StatusTone } from "./StatusBadge";
 
 const meta = {
   title: "Conteúdo/StatusBadge",
   component: StatusBadge,
   tags: ["autodocs"],
   args: { status: "analise" },
+  argTypes: {
+    status: { control: "select", options: Object.keys(candidacyStatus) },
+    tone: { control: "select", options: ["neutral", "brand", "info", "success", "warning", "danger"] },
+    dot: { control: "boolean" },
+    children: { control: "text" },
+  },
   parameters: {
     layout: "padded",
     docs: {
@@ -42,14 +48,27 @@ export const Candidatura: Story = {
   ),
 };
 
+/** Rótulo em PT-BR de cada tom, só para esta vitrine (o valor da prop segue em inglês). */
+const toneLabel: Record<StatusTone, string> = {
+  neutral: "Neutro",
+  brand: "Marca",
+  info: "Informação",
+  success: "Sucesso",
+  warning: "Atenção",
+  danger: "Erro",
+};
+
 export const Tons: Story = {
   render: () => (
     <div className="flex flex-wrap gap-2">
-      {(["neutral", "brand", "info", "success", "warning", "danger"] as const).map((t) => (
+      {(Object.keys(toneLabel) as StatusTone[]).map((t) => (
         <StatusBadge key={t} tone={t}>
-          {t}
+          {toneLabel[t]}
         </StatusBadge>
       ))}
     </div>
   ),
 };
+
+/** `tone` e `children` sobrepõem o tom e o texto do `status`. */
+export const Playground: Story = { name: "Área de testes" };

@@ -32,13 +32,13 @@ const meta = {
     docs: {
       description: {
         component: `
-**O que é.** Painel lateral (ou inferior) que desliza sobre a página: \`bg-surface\` \`rounded-lg\` (16px), sem sombra, sobre o véu \`bg-overlay\` (preto 50% no claro, branco 42% no escuro). Nas laterais, largura total no mobile e \`md:w-[400px]\` no desktop; embaixo, largura total e até 85% da altura (\`max-h-[85dvh]\`). Título \`text-title-s\` (16/24) em caixa normal. Transição de 500ms \`ease-gc\`.
+**O que é.** Painel lateral (ou inferior) que desliza sobre a página: \`bg-surface\` \`rounded-lg\` (16px), sem sombra, sobre o véu \`bg-overlay\` (preto 50% no claro, branco 42% no escuro). Nas laterais, largura total no mobile e \`md:w-100\` (400px) no desktop; embaixo, largura total e até 85% da altura (\`max-h-[85dvh]\`). Título \`text-title-s\` (16/24) \`font-semibold\` em caixa normal. Transição de 500ms \`ease-gc\`.
 
 **Quando usar.** Filtros da busca, ordenação, detalhes de um personagem no mobile (\`side="bottom"\`): tarefas que pedem contexto da página por trás.
 
 **Quando não usar.** Para confirmações curtas use \`Modal\`. Para a navegação principal use o menu da frente Navegação.
 
-**Anatomia.** Backdrop (irmão do painel) · painel · cabeçalho (título, descrição opcional, Fechar) · corpo rolável · rodapé fixo opcional.
+**Anatomia.** Backdrop (irmão do painel) · painel · cabeçalho (título \`font-semibold\`, descrição opcional, Fechar) · corpo rolável · rodapé fixo opcional.
 
 **Acessibilidade.** Mesmo comportamento do \`Modal\`: portal em \`document.body\`, \`role="dialog"\` + \`aria-modal\`, rotulado pelo título, foco preso, Esc fecha, foco devolvido ao gatilho, scroll da página bloqueado. Fica montado durante a animação de saída. \`prefers-reduced-motion\` anula a transição.
         `,

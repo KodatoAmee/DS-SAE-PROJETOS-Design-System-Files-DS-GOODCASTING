@@ -47,7 +47,7 @@ const meta = {
 
 **Quando usar.** Detalhes do casting (personagens, datas de gravação, direitos de imagem), perguntas frequentes, grupos de filtros dentro do \`Drawer\`.
 
-**Quando não usar.** Para conteúdo que o usuário precisa comparar lado a lado, ou quando só há uma seção (mostre aberta). Para navegação entre vistas use abas.
+**Quando não usar.** Para conteúdo que o usuário precisa comparar lado a lado, ou quando só há uma seção (mostre aberta). Para navegação entre visões use abas.
 
 **Anatomia.** \`Accordion\` (contêiner, linha superior) · \`AccordionItem\` (título em \`<h3>\` com \`<button>\`, ícone, região de conteúdo, linha inferior).
 
@@ -57,7 +57,7 @@ const meta = {
     },
   },
   render: (args) => (
-    <div className="max-w-[480px]">
+    <div className="max-w-120">
       <Accordion {...args}>{itens()}</Accordion>
     </div>
   ),
@@ -72,7 +72,7 @@ export const SemLinhas: Story = { name: "Sem linhas", args: { divided: false } }
 
 export const Estados: Story = {
   render: (args) => (
-    <div className="max-w-[480px]">
+    <div className="max-w-120">
       <Accordion {...args} defaultValue={["aberto"]}>
         <AccordionItem value="aberto" title="Aberto">
           Conteúdo visível.
@@ -92,7 +92,7 @@ export const Controlado: Story = {
   render: function Render(args) {
     const [value, setValue] = useState<string[]>(["agenda"]);
     return (
-      <div className="flex max-w-[480px] flex-col gap-4">
+      <div className="flex max-w-120 flex-col gap-4">
         <p className="text-label text-content-low">Abertos: {value.join(", ") || "nenhum"}</p>
         <Accordion {...args} type="multiple" value={value} onValueChange={setValue}>
           {itens()}

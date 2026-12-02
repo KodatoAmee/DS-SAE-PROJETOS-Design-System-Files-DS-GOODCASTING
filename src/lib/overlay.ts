@@ -108,7 +108,7 @@ export interface UseOverlayOptions {
   active: boolean;
   /** Painel com `role="dialog"`. Recebe o foco inicial se nada for indicado. */
   panelRef: RefObject<HTMLElement | null>;
-  /** Pedido de fecho (Escape). */
+  /** Pedido de fechamento (Escape). */
   onDismiss: () => void;
   /** Elemento que recebe o foco ao abrir. Padrão: o próprio painel. */
   initialFocusRef?: RefObject<HTMLElement | null>;

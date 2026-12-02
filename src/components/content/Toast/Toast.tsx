@@ -86,7 +86,8 @@ export function Toast({
           type="button"
           onClick={action.onClick}
           className={cn(
-            "shrink-0 text-label font-normal underline underline-offset-4",
+            // `min-h-6`: alvo de pelo menos 24px de altura (WCAG 2.5.8), sem mudar o tamanho do texto.
+            "inline-flex min-h-6 shrink-0 items-center text-label font-normal underline underline-offset-4",
             "transition-opacity duration-200 ease-gc hover:opacity-70",
             inverseFocusRing,
           )}
@@ -103,7 +104,6 @@ export function Toast({
             "-mr-2 inline-flex size-8 shrink-0 items-center justify-center",
             "transition-opacity duration-200 ease-gc hover:opacity-70",
             inverseFocusRing,
-            "focus-visible:outline-offset-0",
           )}
         >
           <Icon name="close" size={16} />
@@ -148,7 +148,7 @@ export function useToast(): ToastApi {
 }
 
 export const toastViewportVariants = cva(
-  "pointer-events-none fixed bottom-4 z-toast flex w-[calc(100%-32px)] flex-col gap-2 md:w-[400px]",
+  "pointer-events-none fixed bottom-4 z-toast flex w-[calc(100%-32px)] flex-col gap-2 md:w-100",
   {
     variants: {
       position: {
@@ -188,9 +188,9 @@ function ToastItem({
 }: {
   record: ToastRecord;
   defaultDuration: number;
-  /** Fecho automático (tempo esgotado): não mexe no foco. */
+  /** Fechamento automático (tempo esgotado): não mexe no foco. */
   onDismiss: (id: number) => void;
-  /** Fecho pelo usuário (ação, Fechar, Escape): devolve o foco antes de remover. */
+  /** Fechamento pelo usuário (ação, Fechar, Escape): devolve o foco antes de remover. */
   onDismissFromInside: (id: number, item: HTMLElement | null) => void;
 }) {
   // Com ação, não fecha sozinho: o usuário precisa de tempo para "Desfazer" (WCAG 2.2.1).

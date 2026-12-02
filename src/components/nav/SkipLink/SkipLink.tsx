@@ -31,7 +31,7 @@ export function SkipLink({
       href={href}
       onClick={handleClick}
       className={cn(
-        "sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-toast",
+        "sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-toast focus:px-3 focus:py-1",
         "inline-flex items-center border border-line bg-base min-h-6 px-3 py-1 text-action font-normal text-content",
         focusRing,
         className,

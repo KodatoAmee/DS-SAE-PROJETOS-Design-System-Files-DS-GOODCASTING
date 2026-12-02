@@ -4,21 +4,21 @@ import { TalentCard } from "../TalentCard";
 import { Carousel } from "./Carousel";
 
 const nomes = [
-  "Blazer de lã",
-  "Camisa de linho",
-  "Calça reta de algodão",
-  "Casaco acolchoado",
-  "Vestido midi",
-  "Suéter de caxemira",
-  "Sapato de couro",
-  "Saia plissada",
+  "Ana Beatriz Souza",
+  "Lucas Andrade",
+  "Mariana Costa",
+  "Rafael Nogueira",
+  "Juliana Ribeiro",
+  "Thiago Martins",
+  "Camila Ferreira",
+  "Pedro Henrique Lima",
 ];
 
 const meta = {
   title: "Conteúdo/Carousel",
   component: Carousel,
   tags: ["autodocs"],
-  args: { label: "Novidades", heading: "Novidades" },
+  args: { label: "Talentos sugeridos", heading: "Talentos sugeridos" },
   argTypes: {
     itemSize: { control: "inline-radio", options: ["default", "full"] },
   },
@@ -33,7 +33,7 @@ const meta = {
 
 **Quando não usar.** Para listar todos os resultados use \`CardGrid\`: esconder itens fora da tela prejudica a comparação. Não use rotação automática.
 
-**Anatomia.** Cabeçalho (título opcional · indicador · Anterior · Próximo) · faixa rolável · itens.
+**Anatomia.** Cabeçalho (título opcional · indicador · Anterior · Próximo, botões 32×32 \`rounded-control\`) · faixa rolável · itens (\`w-54\`, 216px).
 
 **Acessibilidade.** \`<section aria-roledescription="carrossel">\` com \`aria-label\` obrigatório. Cada item é \`role="group"\` com rótulo "x de N". Com o foco dentro do carrossel: ← / → movem um item, Home/End vão ao início/fim. A faixa é focável para rolar pelo teclado. Os botões usam \`aria-disabled\` nas pontas para não perder o foco. O indicador é região \`aria-live="polite"\` ("Item 2 de 8"). \`prefers-reduced-motion\` desliga a rolagem suave.
         `,
@@ -70,7 +70,7 @@ export const LarguraTotal: Story = {
   name: "Largura total",
   args: { label: "Book do talento", heading: undefined, itemSize: "full" },
   render: (args) => (
-    <div className="max-w-[420px]">
+    <div className="max-w-105">
       <Carousel {...args}>
         {Array.from({ length: 5 }, (_, i) => (
           <MediaPlaceholder key={i} aspect="3/4" label={`Foto ${i + 1}`} />

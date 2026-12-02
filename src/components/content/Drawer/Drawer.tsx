@@ -27,8 +27,8 @@ export const drawerPanelVariants = cva(
   {
     variants: {
       side: {
-        left: "inset-y-0 left-0 h-full w-full md:w-[400px]",
-        right: "inset-y-0 right-0 h-full w-full md:w-[400px]",
+        left: "inset-y-0 left-0 h-full w-full md:w-100",
+        right: "inset-y-0 right-0 h-full w-full md:w-100",
         bottom: "inset-x-0 bottom-0 max-h-[85dvh] w-full",
       },
       shown: { true: "translate-x-0 translate-y-0", false: "" },
@@ -51,7 +51,7 @@ export interface DrawerProps extends Omit<ComponentPropsWithoutRef<"div">, "titl
   onOpenChange?: (open: boolean) => void;
   /** Lado de entrada. Padrão `right`. */
   side?: DrawerSide;
-  /** Título (`text-title-s`, 16/24, caixa normal). Rotula o diálogo. */
+  /** Título (`text-title-s`, 16/24, `font-semibold`, caixa normal). Rotula o diálogo. */
   title: ReactNode;
   /** Texto de apoio abaixo do título. */
   description?: ReactNode;
@@ -147,7 +147,7 @@ export function Drawer({
       >
         <header className="flex shrink-0 items-start justify-between gap-4 px-6 pt-6 pb-4">
           <div className="min-w-0">
-            <h2 id={titleId} className="text-title-s font-normal">
+            <h2 id={titleId} className="text-title-s font-semibold">
               {title}
             </h2>
             {description && (

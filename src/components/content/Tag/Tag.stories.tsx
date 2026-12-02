@@ -5,7 +5,7 @@ const meta = {
   title: "Conteúdo/Tag",
   component: Tag,
   tags: ["autodocs"],
-  args: { children: "New" },
+  args: { children: "Novo" },
   argTypes: {
     variant: { control: "inline-radio", options: ["plain", "outline", "solid"] },
     size: { control: "inline-radio", options: ["s", "m"] },
@@ -34,8 +34,8 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Plain: Story = { name: "Simples", args: { variant: "plain" } };
-export const Outline: Story = { name: "Contorno", args: { variant: "outline", children: "Edição limitada" } };
-export const Solid: Story = { name: "Sólido", args: { variant: "solid", children: "Últimas unidades" } };
+export const Outline: Story = { name: "Contorno", args: { variant: "outline", children: "Remoto" } };
+export const Solid: Story = { name: "Sólido", args: { variant: "solid", children: "Urgente" } };
 
 export const Tamanhos: Story = {
   render: (args) => (
@@ -49,10 +49,10 @@ export const Tamanhos: Story = {
 export const Todas: Story = {
   render: () => (
     <div className="flex flex-wrap items-center gap-4">
-      <Tag>New</Tag>
-      <Tag variant="outline">Edição limitada</Tag>
-      <Tag variant="solid">Últimas unidades</Tag>
-      <Tag variant="solid" size="s">-30%</Tag>
+      <Tag>Novo</Tag>
+      <Tag variant="outline">Remoto</Tag>
+      <Tag variant="solid">Urgente</Tag>
+      <Tag variant="solid" size="s">Últimas vagas</Tag>
     </div>
   ),
 };

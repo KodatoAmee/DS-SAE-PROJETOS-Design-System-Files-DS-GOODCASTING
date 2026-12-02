@@ -20,9 +20,9 @@ export const modalPanelVariants = cva(
   {
     variants: {
       size: {
-        s: "max-w-[400px]",
-        m: "max-w-[560px]",
-        l: "max-w-[800px]",
+        s: "max-w-100",
+        m: "max-w-140",
+        l: "max-w-200",
       },
     },
     defaultVariants: { size: "m" },
@@ -36,7 +36,7 @@ export interface ModalProps extends Omit<ComponentPropsWithoutRef<"div">, "title
   defaultOpen?: boolean;
   /** Pedido de abrir/fechar (Esc, backdrop, botão Fechar). */
   onOpenChange?: (open: boolean) => void;
-  /** Título (`text-title-s`, 16/24, caixa normal). Rotula o diálogo. */
+  /** Título (`text-title-s`, 16/24, `font-semibold`, caixa normal). Rotula o diálogo. */
   title: ReactNode;
   /** Texto de apoio abaixo do título. Descreve o diálogo. */
   description?: ReactNode;
@@ -108,7 +108,7 @@ export function Modal({
       >
         <header className="flex items-start justify-between gap-4 px-6 pt-6 pb-4">
           <div className="min-w-0">
-            <h2 id={titleId} className="text-title-s font-normal">
+            <h2 id={titleId} className="text-title-s font-semibold">
               {title}
             </h2>
             {description && (

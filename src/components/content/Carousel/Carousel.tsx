@@ -33,7 +33,7 @@ function CarouselButton({
       aria-disabled={disabled || undefined}
       onClick={disabled ? undefined : onClick}
       className={cn(
-        "inline-flex size-8 items-center justify-center rounded-md text-content",
+        "inline-flex size-8 items-center justify-center rounded-control text-content",
         "transition-opacity duration-200 ease-gc hover:opacity-60",
         "aria-disabled:cursor-default aria-disabled:text-content-disabled aria-disabled:hover:opacity-100",
         focusRing,
@@ -45,8 +45,8 @@ function CarouselButton({
 }
 
 const itemSizes = {
-  /** 216px: medido na referência. */
-  default: "w-[216px]",
+  /** 216px (`w-54`, escala de espaçamento): medido na referência. */
+  default: "w-54",
   /** Um item por vez, largura total. */
   full: "w-full",
 } as const;

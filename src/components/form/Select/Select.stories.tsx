@@ -16,7 +16,7 @@ const meta = {
   args: { label: "Estado", name: "estado", options: estados, placeholder: "Selecione" },
   decorators: [
     (Story) => (
-      <div className="max-w-[398px]">
+      <div className="max-w-99.5">
         <Story />
       </div>
     ),

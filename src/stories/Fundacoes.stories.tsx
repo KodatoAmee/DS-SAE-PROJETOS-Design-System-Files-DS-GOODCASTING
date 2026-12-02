@@ -24,7 +24,7 @@ type Story = StoryObj;
 
 function Section({ title, note, children }: { title: string; note?: string; children: ReactNode }) {
   return (
-    <section className="mb-18">
+    <section className="mb-12">
       <h2 className="mb-1 font-display text-heading">{title}</h2>
       {note && <p className="mb-6 max-w-[640px] text-body text-content-mid">{note}</p>}
       {children}
@@ -122,7 +122,6 @@ const colorGroups: { group: string; rows: ColorRow[] }[] = [
       { token: "brand-soft", cls: "bg-brand-soft", use: "Fundo de item selecionado" },
       { token: "brand-text", cls: "bg-brand-text", use: "Texto, link e anel de foco: o tom de marca de maior contraste com a base" },
       { token: "brand-hover", cls: "bg-brand-hover", use: "Tom intermediário entre a base e brand-text: hover da Pagination" },
-      { token: "tiffany-link", cls: "bg-tiffany-link", use: "Depreciado: use brand-text (mesmo valor)" },
     ],
   },
   {
@@ -426,17 +425,10 @@ export const Tipografia5: Story = {
   ),
 };
 
-const spaces = [
-  { k: "1", px: 4, cls: "w-1" },
-  { k: "2", px: 8, cls: "w-2" },
-  { k: "3", px: 12, cls: "w-3" },
-  { k: "4", px: 16, cls: "w-4" },
-  { k: "5", px: 20, cls: "w-5" },
-  { k: "6", px: 24, cls: "w-6" },
-  { k: "8", px: 32, cls: "w-8" },
-  { k: "10", px: 40, cls: "w-10" },
-  { k: "18", px: 72, cls: "w-18" },
-];
+/** Escala de espaço lida de tokens/tokens.json (`space`); chaves com `$` são metadados do grupo. */
+const spaces = Object.entries(tokens.space)
+  .flatMap(([k, v]) => (typeof v === "object" && "$value" in v ? [{ k, value: v.$value }] : []))
+  .sort((a, b) => Number(a.k) - Number(b.k));
 
 export const Espaco: Story = {
   name: "Espaço e tamanho",
@@ -447,8 +439,8 @@ export const Espaco: Story = {
           {spaces.map((s) => (
             <div key={s.k} className="flex items-center gap-4">
               <span className="w-10 text-label-s text-content-mid">{s.k}</span>
-              <span className={`h-4 bg-content ${s.cls}`} />
-              <span className="text-label-s text-content-mid">{s.px}px</span>
+              <span className="h-4 bg-content" style={{ width: s.value }} />
+              <span className="text-label-s text-content-mid">{s.value}</span>
             </div>
           ))}
         </div>
@@ -467,19 +459,28 @@ export const Espaco: Story = {
   ),
 };
 
+const motionNames: Record<string, string> = { "duration-fast": "rápido", "duration-base": "base", "duration-slow": "lento" };
+
+/** Durações lidas de tokens/tokens.json (`motion.duration-*`); a amostra usa a variável `--gc-duration-*` do theme.css. */
+const durations = Object.entries(tokens.motion).flatMap(([k, v]) =>
+  v.$type === "duration" && typeof v.$value === "string" ? [{ k, value: v.$value, name: motionNames[k] ?? k }] : [],
+);
+
 export const Movimento: Story = {
   render: () => (
     <Section title="Movimento" note="200ms para hover e opacidade; 300–500ms ease-in-out para painéis e gavetas. Tudo cai para ~0ms com prefers-reduced-motion.">
-      <div className="flex gap-10">
-        {[
-          { d: "duration-200", l: "200ms · rápido" },
-          { d: "duration-500", l: "500ms · base" },
-        ].map((m) => (
-          <div key={m.d} className="group w-48 cursor-default">
+      <div className="flex flex-wrap gap-10">
+        {durations.map((m) => (
+          <div key={m.k} className="group w-48 cursor-default">
             <div className="h-24 overflow-hidden border border-line">
-              <div className={`h-full w-1/3 bg-inverse transition-transform ease-gc group-hover:translate-x-[200%] ${m.d}`} />
+              <div
+                className="h-full w-1/3 bg-inverse transition-transform ease-gc group-hover:translate-x-[200%]"
+                style={{ transitionDuration: `var(--gc-${m.k}, ${m.value})` }}
+              />
             </div>
-            <p className="mt-2 text-label-s text-content-mid">{m.l} (passe o mouse)</p>
+            <p className="mt-2 text-label-s text-content-mid">
+              {m.value} · {m.name} (passe o mouse)
+            </p>
           </div>
         ))}
       </div>
@@ -532,11 +533,11 @@ export const Iconografia: Story = {
 
 /* ---------- Marca (brandbook Good Casting, p. 10–21) ---------- */
 
-/** Rótulo de seção no estilo do brandbook: caixa alta em teal com fio até a borda. */
+/** Rótulo de seção no estilo do brandbook: teal, em caixa normal (D-19), com fio até a borda. */
 function BrandLabel({ children }: { children: ReactNode }) {
   return (
     <div className="mb-4 flex items-center gap-4">
-      <span className="shrink-0 text-label-s font-semibold tracking-wide text-brand-text uppercase">{children}</span>
+      <span className="shrink-0 text-label-s font-semibold text-brand-text">{children}</span>
       <span aria-hidden className="h-px flex-1 bg-brand-text/40" />
     </div>
   );
@@ -547,7 +548,7 @@ function BrandNote({ children }: { children: ReactNode }) {
     <p className="mt-4 flex max-w-[720px] items-start gap-3 text-label text-content-mid">
       <span
         aria-hidden
-        className="inline-flex size-6 shrink-0 items-center justify-center rounded-[100%] border border-brand-text text-label-s font-semibold text-brand-text"
+        className="inline-flex size-6 shrink-0 items-center justify-center rounded-full border border-brand-text text-label-s font-semibold text-brand-text"
       >
         !
       </span>
@@ -672,6 +673,18 @@ function Pending({ label }: { label: string }) {
   );
 }
 
+/**
+ * "Imagem" movimentada feita só de CSS, sem foto de pessoa (D-17): listras e manchas claras nos tons do tema claro,
+ * onde o logotipo branco se perde. Variáveis `--gc-*` do theme.css, sem hex solto.
+ */
+const busyTexture = [
+  "radial-gradient(circle at 22% 30%, var(--gc-base) 0 10%, transparent 30%)",
+  "radial-gradient(circle at 80% 72%, var(--gc-brand-soft) 0 12%, transparent 36%)",
+  "repeating-linear-gradient(35deg, var(--gc-base) 0 4px, transparent 4px 13px)",
+  "repeating-linear-gradient(-50deg, var(--gc-line-subtle) 0 2px, transparent 2px 9px)",
+  "linear-gradient(120deg, var(--gc-brand-soft), var(--gc-brand) 50%, var(--gc-muted))",
+].join(", ");
+
 const wrongUses: { caption: string; tile: ReactNode }[] = [
   { caption: "Não distorcer ou deformar.", tile: <Logo width={150} alt="" style={{ transform: "scaleX(0.7)" }} /> },
   { caption: "Não alterar as cores.", tile: <Logo width={150} alt="" style={{ filter: "hue-rotate(110deg) saturate(3)" }} /> },
@@ -703,7 +716,7 @@ const wrongUses: { caption: string; tile: ReactNode }[] = [
   {
     caption: "Não aplicar sobre fundos com baixo contraste.",
     tile: (
-      <span className="flex size-full items-center justify-center bg-[#3b4045]">
+      <span data-theme="light" className="flex size-full items-center justify-center bg-inverse-hover">
         <Logo tone="branco" width={150} alt="" style={{ opacity: 0.55 }} />
       </span>
     ),
@@ -711,10 +724,7 @@ const wrongUses: { caption: string; tile: ReactNode }[] = [
   {
     caption: "Não aplicar sobre imagens sem o devido contraste.",
     tile: (
-      <span
-        className="flex size-full items-center justify-center bg-cover bg-center"
-        style={{ backgroundImage: "url(https://images.unsplash.com/photo-1742360401311-b8a56a428dbc?w=600&h=340&fit=crop)" }}
-      >
+      <span data-theme="light" className="flex size-full items-center justify-center" style={{ backgroundImage: busyTexture }}>
         <Logo tone="branco" width={150} alt="" />
       </span>
     ),
@@ -1025,7 +1035,7 @@ export const Marca: Story = {
 
       <BrandBlock title="Usos incorretos" lead="Preservar a integridade da marca.">
         <BrandLabel>O que não fazer</BrandLabel>
-        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {wrongUses.map((u) => (
             <li key={u.caption}>
               <div
@@ -1037,7 +1047,7 @@ export const Marca: Story = {
               <p className="mt-3 flex items-start gap-2 text-label text-content-mid">
                 <span
                   aria-hidden
-                  className="inline-flex size-6 shrink-0 items-center justify-center rounded-[100%] border border-brand-text text-brand-text"
+                  className="inline-flex size-6 shrink-0 items-center justify-center rounded-full border border-brand-text text-brand-text"
                 >
                   <Icon name="close" size={14} />
                 </span>

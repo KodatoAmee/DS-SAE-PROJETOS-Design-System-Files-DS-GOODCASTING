@@ -24,7 +24,7 @@ const meta = {
 
 **Quando não usar.** Confirmação passageira de ação: \`Toast\`. Decisão obrigatória antes de continuar: \`Modal\`. Erro de campo: mensagem do campo.
 
-**Anatomia.** Título opcional (\`text-label\`, caixa normal) · texto · Fechar opcional · ações (Buttons).
+**Anatomia.** Título opcional (\`text-label\` \`font-semibold\`, caixa normal) · texto · Fechar opcional · ações (Buttons).
 
 **Acessibilidade.** \`bottom\` é \`role="region"\` com nome (\`label\`, padrão "Aviso"), alcançável por navegação de regiões; \`inline\` é \`role="note"\`. Não rouba o foco. Garanta que o conteúdo da página não fica escondido atrás da barra fixa (reserve espaço no rodapé). Links no texto ficam sublinhados. Ordem do DOM: ação secundária antes da primária.
         `,

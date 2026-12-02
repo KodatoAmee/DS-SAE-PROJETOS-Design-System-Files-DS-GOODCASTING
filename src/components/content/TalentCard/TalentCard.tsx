@@ -58,6 +58,7 @@ export function TalentCard({
   return (
     <article aria-labelledby={nameId} className={cn("relative isolate flex flex-col text-content", className)} {...rest}>
       <div className="relative">
+        {/* Foto sem moldura: fica com o padrão do `MediaPlaceholder`, `rounded-md` (10px) nos 4 cantos (D-18). */}
         {renderMedia(photo, "3/4")}
         {match !== undefined && (
           <span className="absolute bottom-2 left-2 rounded-full bg-brand px-2.5 py-0.5 text-label-s font-semibold text-on-brand">

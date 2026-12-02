@@ -89,7 +89,7 @@ function Ilha({
     >
       <ToastProvider position={position} label={`Notificações da ilha ${nome}`}>
         <header>
-          <h2 id={titleId} className="text-title-s font-normal">
+          <h2 id={titleId} className="text-title-s font-semibold">
             Ilha {nome}
           </h2>
           <p className="pt-1 text-body font-normal text-content-mid">

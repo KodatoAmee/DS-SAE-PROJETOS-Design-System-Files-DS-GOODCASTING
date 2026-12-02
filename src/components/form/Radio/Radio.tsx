@@ -100,7 +100,7 @@ export function Radio({
         <span
           aria-hidden
           className={cn(
-            "relative mt-1 flex size-4 shrink-0 items-center justify-center rounded-[100%] border",
+            "relative mt-1 flex size-4 shrink-0 items-center justify-center rounded-full border",
             "transition-colors duration-200 ease-gc",
             group?.invalid ? "border-danger" : "border-line",
             "group-has-checked/choice:border-line",
@@ -110,7 +110,7 @@ export function Radio({
         >
           <span
             className={cn(
-              "size-2 rounded-[100%] bg-inverse opacity-0 transition-opacity duration-200 ease-gc",
+              "size-2 rounded-full bg-inverse opacity-0 transition-opacity duration-200 ease-gc",
               "group-has-checked/choice:opacity-100 group-has-disabled/choice:bg-content-disabled",
             )}
           />

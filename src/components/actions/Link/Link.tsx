@@ -1,9 +1,7 @@
 import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentPropsWithoutRef, ReactNode, Ref } from "react";
 import { cn, focusRing } from "../../../lib/cn";
-
-// Tipagem mínima, local ao módulo: dispensa @types/node e não conflita com a global se ela existir.
-declare const process: { env?: { NODE_ENV?: string } } | undefined;
+import { isDevEnv } from "../../../lib/env";
 
 export const linkVariants = cva(
   [
@@ -36,11 +34,9 @@ export const linkVariants = cva(
 let capsWarned = false;
 
 function warnCapsDeprecated() {
-  // Mesmo teste do Logo: `import.meta.env.DEV` cobre o Storybook e vira `false` no build da lib;
-  // `process.env.NODE_ENV` o bundler de quem consome substitui (o Vite, no navegador, não define `process`).
-  const dev =
-    import.meta.env.DEV || (typeof process !== "undefined" && process.env?.NODE_ENV !== "production");
-  if (!dev || capsWarned) return;
+  // `isDevEnv` (src/lib/env.ts): `import.meta.env.DEV` no Storybook do DS; em quem consome, `process.env.NODE_ENV`
+  // substituído pelo bundler. Sem a guarda `typeof process`, que barrava o aviso onde `process` não existe no navegador.
+  if (capsWarned || !isDevEnv()) return;
   capsWarned = true;
   console.warn('Link: a prop "caps" está depreciada e não tem efeito. Remova-a; ela sai na próxima versão com quebra de compatibilidade (em 0.x, uma minor).');
 }
@@ -53,8 +49,9 @@ export interface LinkProps
   external?: boolean;
   /**
    * @deprecated Sem efeito: o link não usa caixa alta. Remova a prop; ela sai na próxima versão com quebra de compatibilidade (em 0.x, uma minor).
-   * Em desenvolvimento, passar `caps` gera um aviso no console (uma vez por página): no Storybook do DS e em
-   * consumidores que definem `process.env.NODE_ENV` (webpack, Next.js); em consumidor Vite no navegador o aviso não aparece.
+   * Em desenvolvimento, passar `caps` gera um aviso no console (uma vez por página), sem efeito visual: no Storybook
+   * do DS e, em quem consome, quando o bundler define `process.env.NODE_ENV` com valor diferente de `"production"`.
+   * Se o bundler não define `process.env.NODE_ENV`, o aviso não aparece.
    */
   caps?: boolean | null;
   children?: ReactNode;

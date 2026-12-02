@@ -37,8 +37,8 @@ export const Marcado: Story = { args: { defaultChecked: true } };
 export const ComDescricao: Story = {
   name: "Com descrição",
   args: {
-    label: "Embrulho para presente",
-    description: "O preço não aparece na nota dentro da caixa.",
+    label: "Aceito testes por self-tape",
+    description: "Você grava o vídeo em casa e envia em até 48h.",
   },
 };
 
@@ -47,7 +47,7 @@ export const Indeterminado: Story = {
     const [items, setItems] = useState([true, false, true]);
     const all = items.every(Boolean);
     const some = items.some(Boolean) && !all;
-    const nomes = ["Camisas", "Calças", "Sapatos"];
+    const nomes = ["Publicidade", "Cinema", "Televisão"];
     return (
       <div className="flex flex-col gap-2">
         <Checkbox

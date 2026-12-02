@@ -6,7 +6,7 @@ const meta = {
   title: "Formulário/Switch",
   component: Switch,
   tags: ["autodocs"],
-  args: { label: "Notificações de reposição de estoque" },
+  args: { label: "Avisos de novos castings no meu perfil" },
   argTypes: {
     labelPosition: { control: "inline-radio", options: ["start", "end"] },
   },

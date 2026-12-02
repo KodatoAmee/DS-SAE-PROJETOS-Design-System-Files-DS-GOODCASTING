@@ -159,7 +159,7 @@ export function Pagination({
                   <span
                     aria-hidden
                     className={cn(
-                      "h-1.5 w-[18px] rounded-full border border-brand-text transition-colors duration-200 ease-gc",
+                      "h-1.5 w-4.5 rounded-full border border-brand-text transition-colors duration-200 ease-gc",
                       isCurrent ? "bg-brand-text" : "bg-transparent group-hover:bg-brand-hover",
                     )}
                   />

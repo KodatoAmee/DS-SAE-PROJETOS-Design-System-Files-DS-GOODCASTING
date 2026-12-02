@@ -113,7 +113,7 @@ export function SearchField({
             "h-full w-full min-w-0 flex-1 rounded-control border-0 bg-transparent",
             "text-heading font-normal text-content focus:outline-hidden placeholder:text-content-low",
             "disabled:cursor-not-allowed disabled:text-content-disabled",
-            // Esconde o botão limpar nativo (WebKit): o DS tem o seu.
+            // Esconde o botão limpar nativo (WebKit): o DS usa um próprio.
             "[&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none",
             inputClassName,
           )}

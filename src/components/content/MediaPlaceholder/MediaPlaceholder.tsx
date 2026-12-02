@@ -42,7 +42,9 @@ export function MediaPlaceholder({
       role={empty && label ? "img" : undefined}
       aria-label={empty && label ? label : undefined}
       className={cn(
-        "relative w-full overflow-hidden rounded-t-md rounded-b-none bg-muted",
+        // `rounded-md` (10px) nos 4 cantos. Dentro de cartão com moldura (`CastingCard`), quem chama passa
+        // `rounded-b-none`: os cantos de baixo ficam retos e encostam no corpo do cartão.
+        "relative w-full overflow-hidden rounded-md bg-muted",
         mediaAspectClasses[aspect],
         className,
       )}
@@ -56,8 +58,8 @@ export function MediaPlaceholder({
           alt={alt}
           loading="lazy"
           decoding="async"
-          // Dentro de um cartão `group/card`, a imagem amplia 1,15× no hover (200ms, ease-in, volta ao sair).
-          className="absolute inset-0 size-full object-cover transition-transform duration-200 ease-in group-hover/card:scale-115 motion-reduce:transition-none"
+          // Dentro de um cartão `group/card`, a imagem amplia 1,15× no hover (200ms, `ease-gc`, volta ao sair).
+          className="absolute inset-0 size-full object-cover transition-transform duration-200 ease-gc group-hover/card:scale-115 motion-reduce:transition-none"
         />
       ) : (
         label && (

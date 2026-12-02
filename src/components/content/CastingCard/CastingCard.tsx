@@ -79,7 +79,8 @@ export function CastingCard({
       {...rest}
     >
       <div className="relative overflow-hidden rounded-t-[inherit]">
-        {renderMedia(cover, "16/9")}
+        {/* Cartão com moldura: a capa tem os cantos de baixo retos, colados ao corpo (D-18). */}
+        {renderMedia(cover, "16/9", "rounded-b-none")}
         {category && (
           <span className="absolute top-3 left-3 rounded-full bg-base/90 px-2.5 py-0.5 text-label-s font-medium">
             {category}
