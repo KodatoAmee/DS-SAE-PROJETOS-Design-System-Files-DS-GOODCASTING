@@ -1,5 +1,5 @@
 import { useId, useRef, useState, type ComponentPropsWithoutRef, type KeyboardEvent, type Ref } from "react";
-import { cn, focusRing } from "../../../lib/cn";
+import { cn, focusOpaque, focusRing } from "../../../lib/cn";
 
 export interface ViewSelectorProps
   extends Omit<ComponentPropsWithoutRef<"div">, "defaultValue" | "onChange" | "role" | "children"> {
@@ -114,8 +114,9 @@ export function ViewSelector({
               className={cn(
                 "inline-flex h-6 min-w-6 items-center justify-center rounded-control tabular-nums underline-offset-4 decoration-1",
                 "transition-opacity duration-200 ease-gc disabled:pointer-events-none",
-                checked ? "font-medium underline" : "font-normal hover:opacity-60",
+                checked ? "font-medium underline" : "font-normal hover:opacity-60 active:opacity-60",
                 focusRing,
+                focusOpaque,
               )}
             >
               {option}

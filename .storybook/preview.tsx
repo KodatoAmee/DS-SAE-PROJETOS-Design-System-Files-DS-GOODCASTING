@@ -96,6 +96,9 @@ const preview: Preview = {
   parameters: {
     layout: "fullscreen",
     controls: { matchers: { color: /(background|color)$/i, date: /Date$/i } },
+    // O fundo segue o tema do DS (barra "Tema" e `bg-base` no decorator). Sem a ferramenta Backgrounds, que oferecia
+    // fundos fora dos tokens, sem acompanhar o tema; a grade dela sai junto (D-31).
+    backgrounds: { disable: true },
     docs: { container: ThemedDocsContainer },
     options: {
       // Na barra lateral, título de um nível só (Introdução) é "órfão" e o Storybook sempre o desenha antes das

@@ -14,11 +14,13 @@
   "exports": {
     ".": {
       "types": "./dist/lib/index.d.ts",
-      "import": "./dist/lib/index.js"
+      "import": "./dist/lib/index.js",
+      "default": "./dist/lib/index.js"
     },
     "./theme.css": "./src/styles/theme.css",
     "./styles.css": "./dist/lib/ds-goodcasting.css",
-    "./tokens.json": "./tokens/tokens.json"
+    "./tokens.json": "./tokens/tokens.json",
+    "./package.json": "./package.json"
   },
   "files": [
     "dist/lib",

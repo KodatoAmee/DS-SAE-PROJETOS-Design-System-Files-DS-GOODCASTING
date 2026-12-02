@@ -79,7 +79,9 @@ export function Radio({
       <label
         htmlFor={inputId}
         className={cn(
-          "group/choice relative inline-flex min-h-6 items-start gap-3 select-none",
+          // `self-start`: na coluna flex o <label> esticaria até a largura do contêiner, e clicar no vazio à direita marcaria a opção.
+          // `min-w-6`: sem rótulo visível, o alvo segue com 24x24 (WCAG 2.5.8).
+          "group/choice relative inline-flex min-h-6 min-w-6 items-start gap-3 self-start select-none",
           disabled ? "cursor-not-allowed" : "cursor-pointer",
         )}
       >

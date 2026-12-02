@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Button } from "../Button";
-import { IconButton } from "../IconButton";
 import { ButtonGroup } from "./ButtonGroup";
 
 const meta = {
@@ -27,9 +26,9 @@ const meta = {
         component: `
 **O que é.** Contêiner que alinha botões relacionados lado a lado ou empilhados. Com \`attached\` os botões ficam a 4px um do outro, formando um bloco compacto.
 
-**Quando usar.** Pares de ação (Cancelar / Confirmar), seletores de quantidade (− 1 +) e conjuntos de opções equivalentes. \`vertical\` em gavetas e telas estreitas; \`fullWidth\` para ocupar a largura do contêiner.
+**Quando usar.** Pares de ação (Cancelar / Confirmar) e conjuntos de opções equivalentes. \`vertical\` em gavetas e telas estreitas; \`fullWidth\` para ocupar a largura do contêiner.
 
-**Quando não usar.** Para escolher uma opção entre várias com estado, use \`ViewSelector\` ou um grupo de rádio. Para navegação, use links. Não agrupe ações sem relação entre si.
+**Quando não usar.** Para escolher uma opção entre várias com estado, use \`ViewSelector\` ou um grupo de rádio. Para navegação, use links. Para quantidade, use \`NumberStepper\`. Não agrupe ações sem relação entre si.
 
 **Anatomia.** Contêiner \`role="group"\` · filhos \`Button\` / \`IconButton\` (vão de 8px, ou 4px em \`attached\`).
 
@@ -47,19 +46,6 @@ export const Horizontal: Story = {};
 export const Vertical: Story = { args: { orientation: "vertical" } };
 export const Colado: Story = { args: { attached: true } };
 export const ColadoVertical: Story = { name: "Colado vertical", args: { attached: true, orientation: "vertical" } };
-
-export const Quantidade: Story = {
-  args: { attached: true, "aria-label": "Quantidade" },
-  render: (args) => (
-    <ButtonGroup {...args}>
-      <IconButton variant="outline" size="s" icon="minus" label="Diminuir quantidade" />
-      <span className="inline-flex h-8 min-w-8 items-center justify-center px-2 text-action font-normal tabular-nums">
-        1
-      </span>
-      <IconButton variant="outline" size="s" icon="plus" label="Aumentar quantidade" />
-    </ButtonGroup>
-  ),
-};
 
 export const LarguraTotal: Story = {
   name: "Largura total",

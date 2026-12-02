@@ -7,7 +7,7 @@ import {
   type KeyboardEvent,
   type Ref,
 } from "react";
-import { cn, focusRing } from "../../../lib/cn";
+import { cn, focusOpaque, focusRing } from "../../../lib/cn";
 import { Icon } from "../../icon";
 import { fieldLine, fieldLineState, useControllableState, useMergedRefs } from "../FormField/field";
 
@@ -127,8 +127,9 @@ export function SearchField({
             aria-controls={inputId}
             className={cn(
               "inline-flex size-6 shrink-0 items-center justify-center text-content",
-              "transition-opacity duration-200 ease-gc hover:opacity-60",
+              "transition-opacity duration-200 ease-gc hover:opacity-60 active:opacity-60",
               focusRing,
+              focusOpaque,
             )}
           >
             <Icon name="close" size={16} />

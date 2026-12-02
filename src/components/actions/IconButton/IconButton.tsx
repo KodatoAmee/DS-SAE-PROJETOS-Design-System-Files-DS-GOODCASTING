@@ -1,6 +1,6 @@
 import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentPropsWithoutRef, Ref } from "react";
-import { cn, focusRing } from "../../../lib/cn";
+import { cn, focusOpaque, focusRing } from "../../../lib/cn";
 import { Icon, type IconName } from "../../icon";
 
 export const iconButtonVariants = cva(
@@ -13,15 +13,21 @@ export const iconButtonVariants = cva(
   ],
   {
     variants: {
+      // Pressionado (`active:`) repete o hover de cada variante, sem par de cor novo (D-26): no Tailwind v4 o `hover:`
+      // só vale em `@media (hover: hover)`, e no toque o botão ficaria sem retorno visual. Desabilitado ignora o
+      // ponteiro (`pointer-events-none` na base).
       variant: {
-        /** Transparente, sem borda visível. Barras de topo e cabeçalhos. */
-        ghost: "border border-transparent bg-transparent hover:opacity-60",
         /**
-         * Contorno 1px `line`. Quantidade, fechar dentro de cartões. No hover o fundo vai a Azul Tiffany 20% (`brand/20`)
-         * e a borda segue `line`: ícone 19,00:1 no claro e 14,76:1 no escuro; borda 21:1.
+         * Transparente, sem borda visível. Barras de topo e cabeçalhos. No hover e pressionado a opacidade cai a 60%; com
+         * foco de teclado, a opacidade fica em 100% para o anel manter o contraste (D-34).
+         */
+        ghost: ["border border-transparent bg-transparent hover:opacity-60 active:opacity-60", focusOpaque],
+        /**
+         * Contorno 1px `line`. Fechar dentro de cartões; para quantidade, use o `NumberStepper`. No hover e pressionado o
+         * fundo vai a Azul Tiffany 20% (`brand/20`) e a borda segue `line`: ícone 19,00:1 no claro e 14,76:1 no escuro; borda 21:1.
          */
         outline:
-          "border border-line bg-transparent hover:bg-brand/20 disabled:border-content-disabled",
+          "border border-line bg-transparent hover:bg-brand/20 active:bg-brand/20 disabled:border-content-disabled",
       },
       size: {
         /** 32px. */

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { Tabs, type TabsItem } from "./Tabs";
 
-const panel = (text: string) => <p className="max-w-prose text-body font-normal">{text}</p>;
+const panel = (text: string) => <p className="max-w-140 text-body font-normal">{text}</p>;
 
 const items: TabsItem[] = [
   { id: "sobre", label: "Sobre", content: panel("Campanha nacional de cosméticos para TV e redes sociais.") },

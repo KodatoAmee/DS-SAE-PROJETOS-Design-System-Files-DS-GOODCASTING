@@ -8,7 +8,7 @@ import {
   type ReactNode,
   type Ref,
 } from "react";
-import { cn, focusRing } from "../../../lib/cn";
+import { cn, focusOpaque, focusRing } from "../../../lib/cn";
 import { useMergedRefs } from "../../form/FormField/field";
 import { Icon } from "../../icon";
 import { useControllableState } from "../_internal/useControllableState";
@@ -152,9 +152,10 @@ export function AccordionItem({
           className={cn(
             "flex min-h-11 w-full items-center justify-between gap-4 py-3 text-left",
             "text-action font-normal aria-expanded:font-semibold",
-            "transition-opacity duration-200 ease-gc hover:opacity-60",
-            "disabled:text-content-disabled disabled:hover:opacity-100",
+            "transition-opacity duration-200 ease-gc hover:opacity-60 active:opacity-60",
+            "disabled:text-content-disabled disabled:hover:opacity-100 disabled:active:opacity-100",
             focusRing,
+            focusOpaque,
           )}
         >
           <span className="min-w-0">{title}</span>

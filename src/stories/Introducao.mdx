@@ -60,8 +60,8 @@ Vale para rótulos, mensagens, exemplos das stories e documentação.
   <tbody>
     <tr><td>Tokens</td><td><code>tokens/tokens.json</code></td><td>Fonte canônica (W3C DTCG)</td></tr>
     <tr><td>Tema</td><td><code>src/styles/theme.css</code></td><td>Primitivas → semânticas por tema → <code>@theme</code> do Tailwind v4</td></tr>
-    <tr><td>Utilitários</td><td><code>src/lib/cn.ts</code></td><td><code>cn()</code> e <code>focusRing</code></td></tr>
-    <tr><td>Componentes</td><td><code>{"src/components/{brand,actions,form,nav,content}"}</code></td><td>React 19 + <code>cva</code></td></tr>
+    <tr><td>Utilitários</td><td><code>src/lib/cn.ts</code></td><td><code>cn()</code>, <code>focusRing</code> e <code>focusOpaque</code> (interno)</td></tr>
+    <tr><td>Componentes</td><td><code>{"src/components/{icon,brand,actions,form,nav,content}"}</code></td><td>React 19 + <code>cva</code></td></tr>
   </tbody>
 </table>
 
@@ -99,6 +99,12 @@ Com Tailwind v4 no app, use o `theme.css` no lugar do `styles.css` (ele já impo
 @import "ds-goodcasting/theme.css";
 @source "../node_modules/ds-goodcasting/dist/lib";
 ```
+
+**ESM e CommonJS.** O pacote é só ESM (`"type": "module"`, sem build CommonJS).
+
+- **Node:** `require("ds-goodcasting")` funciona no Node ≥ 20.19 ou ≥ 22.12, que carregam ESM por `require`. Em versões anteriores, use `import()`.
+- **Jest em CommonJS:** inclua o pacote na transformação, com `transformIgnorePatterns: ["/node_modules/(?!ds-goodcasting)"]` e um transform que converta ESM (por exemplo, `babel-jest` com `@babel/preset-env` num `babel.config.js`).
+- **TypeScript:** com `module` `node16` ou `node18` (e `nodenext` antes do TypeScript 5.8), importar o pacote de um arquivo CommonJS do app dá TS1479: importe de um arquivo ESM (`.mts` ou pasta com `"type": "module"`). Com `nodenext` no TypeScript 5.8 ou mais novo, ou `node20` no 5.9, o import passa.
 
 ## Tema claro e escuro
 

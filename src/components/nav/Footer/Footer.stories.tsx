@@ -79,7 +79,7 @@ export const ComNewsletter: Story = {
   name: "Com newsletter",
   args: {
     newsletter: (
-      <div className="flex max-w-md flex-col gap-4">
+      <div className="flex max-w-112 flex-col gap-4">
         <p className="text-title-s font-normal">Inscreva-se na newsletter</p>
         <p className="text-body font-normal text-content-mid">
           Receba novidades e lançamentos por e-mail.

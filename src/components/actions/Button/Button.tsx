@@ -1,6 +1,6 @@
 import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentPropsWithoutRef, ReactNode, Ref } from "react";
-import { cn, focusRing } from "../../../lib/cn";
+import { cn, focusOpaque, focusRing } from "../../../lib/cn";
 import { Icon, type IconName } from "../../icon";
 
 export const buttonVariants = cva(
@@ -13,22 +13,38 @@ export const buttonVariants = cva(
   ],
   {
     variants: {
+      // Pressionado (`active:`) repete o hover de cada variante, sem par de cor novo (D-26): no Tailwind v4 o `hover:`
+      // só vale em `@media (hover: hover)`, e no toque o botão ficaria sem retorno visual. Desabilitado e carregando
+      // ignoram o ponteiro (`pointer-events-none` na base), e `disabled:` vem depois de `active:` no CSS gerado.
+      // Onde o hover e o pressionado são por opacidade (`brand`, `tertiary`), `focusOpaque` mantém 100% com foco de
+      // teclado, para o anel não esmaecer junto (D-34).
       variant: {
         /** Fundo `inverse` (preto no claro, branco no escuro), texto `on-inverse`. Uma por tela. */
         primary:
-          "border border-inverse bg-inverse text-on-inverse hover:border-inverse-hover hover:bg-inverse-hover disabled:border-content-disabled disabled:bg-content-disabled",
-        /** Fundo `brand` (Azul Tiffany), texto `on-brand` (preto, 12,67:1). Destaque de marca: "Completar perfil", "Candidatar". */
-        brand:
-          "border border-brand bg-brand text-on-brand hover:opacity-85 disabled:border-content-disabled disabled:bg-content-disabled disabled:text-on-inverse",
+          "border border-inverse bg-inverse text-on-inverse hover:border-inverse-hover hover:bg-inverse-hover active:border-inverse-hover active:bg-inverse-hover disabled:border-content-disabled disabled:bg-content-disabled",
         /**
-         * Contorno 1px `line`, fundo transparente. No hover o fundo vai a Azul Tiffany 20% (`brand/20`) e a borda segue `line`:
+         * Fundo `brand` (Azul Tiffany), texto `on-brand` (preto, 12,67:1). Destaque de marca: "Completar perfil", "Candidatar".
+         * Com foco de teclado, a opacidade fica em 100% para o anel manter o contraste.
+         */
+        brand: [
+          "border border-brand bg-brand text-on-brand hover:opacity-85 active:opacity-85 disabled:border-content-disabled disabled:bg-content-disabled disabled:text-on-inverse",
+          focusOpaque,
+        ],
+        /**
+         * Contorno 1px `line`, fundo transparente. No hover e pressionado o fundo vai a Azul Tiffany 20% (`brand/20`) e a borda segue `line`:
          * texto 19,00:1 no claro e 14,76:1 no escuro; borda 21:1.
          */
         secondary:
-          "border border-line bg-transparent text-content hover:bg-brand/20 disabled:border-content-disabled disabled:text-content-disabled",
-        /** Só texto, sem sublinhado no hover. */
-        tertiary:
-          "border border-transparent bg-transparent text-content underline-offset-4 disabled:text-content-disabled",
+          "border border-line bg-transparent text-content hover:bg-brand/20 active:bg-brand/20 disabled:border-content-disabled disabled:text-content-disabled",
+        /**
+         * Só texto, sem sublinhado no hover. No hover e pressionado a opacidade cai a 60%, como no `IconButton` `ghost`:
+         * texto 5,74:1 sobre a base e 5,44:1 sobre `canvas` no claro; 7,37:1 e 6,97:1 no escuro. Com foco de teclado, a
+         * opacidade fica em 100% para o anel manter o contraste (a 60%, o anel cairia a 2,6:1 sobre a base no claro).
+         */
+        tertiary: [
+          "border border-transparent bg-transparent text-content hover:opacity-60 active:opacity-60 disabled:text-content-disabled",
+          focusOpaque,
+        ],
       },
       size: {
         /** 40px, `text-label` (13/18): ações compactas. */

@@ -199,9 +199,23 @@
   --shadow-overlay: var(--gc-shadow-overlay);
 }
 
+/*
+ * Só as escalas do DS (D-25). Cada namespace padrão do Tailwind que geraria classe fora do CONTRATO é zerado
+ * (`initial`) antes das redeclarações: sem isso, `font-bold`, `font-mono`, `ease-in`, `animate-spin`, `max-w-md`
+ * etc. continuam gerando CSS. Ficam com o padrão do Tailwind: `--tracking-*` (até a ML-044), `--aspect-*`
+ * (`aspect-video`) e a escala numérica (`--spacing`).
+ */
 @theme {
+  /* Famílias: `--font-*` não zera os pesos (`--font-weight-*`), zerados à parte logo abaixo. */
+  --font-*: initial;
   --font-sans: "Public Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   --font-display: "Bodoni Moda", Georgia, "Times New Roman", serif;
+
+  /* Pesos de font.weight do tokens.json: regular (400) é a classe `font-normal`. */
+  --font-weight-*: initial;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
 
   --text-*: initial;
   --text-caption: 10px;
@@ -240,6 +254,21 @@
   --breakpoint-xl: 1280px;
   --breakpoint-2xl: 1920px;
 
+  /*
+   * Sem escala própria no DS: zerados. Entrelinha só a dos tokens `text-*` (e `leading-none`, `leading-<n>` da
+   * escala numérica); larguras só na escala numérica (`max-w-112`, `w-54`), sem nomes (`max-w-md`, `max-w-prose`)
+   * nem consultas de contêiner por nome (`@md:`).
+   */
+  --leading-*: initial;
+  --container-*: initial;
+  --max-width-*: initial;
+  --drop-shadow-*: initial;
+  --inset-shadow-*: initial;
+  --text-shadow-*: initial;
+  --blur-*: initial;
+  --perspective-*: initial;
+
+  --ease-*: initial;
   --ease-gc: ease-in-out;
 
   --z-index-raised: 1;
@@ -247,6 +276,7 @@
   --z-index-overlay: 1200;
   --z-index-toast: 1300;
 
+  --animate-*: initial;
   --animate-gc-fade-in: gc-fade-in var(--gc-duration-fast) var(--ease-gc) both;
   --animate-gc-slide-up: gc-slide-up var(--gc-duration-base) var(--ease-gc) both;
   --animate-gc-pulse: gc-pulse var(--gc-duration-pulse) var(--ease-gc) infinite;
@@ -311,7 +341,10 @@
     *::before,
     *::after {
       animation-duration: 0.01ms !important;
+      /* Animação em laço (`animate-gc-pulse`, do Skeleton e do Button carregando) roda uma vez só. */
+      animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
     }
   }
 }

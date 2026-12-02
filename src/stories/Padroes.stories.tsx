@@ -19,6 +19,7 @@ import {
   MediaPlaceholder,
   MenuDrawer,
   NumberStepper,
+  SkipLink,
   StatusBadge,
   Tabs,
   TalentCard,
@@ -105,6 +106,8 @@ function Timeline() {
     // vai nele (`html:has(...)`), para o foco não ficar escondido sob o Header (WCAG 2.4.11).
     // Os controles do próprio Header anulam esse recuo (`scroll-margin-top: -48px`, no componente).
     <div className="-m-6 bg-base [html:has(&)]:scroll-pt-12">
+      {/* Primeiro focável da tela (WCAG 2.4.1): leva ao `<main id="conteudo-principal">`, o alvo padrão do SkipLink. */}
+      <SkipLink />
       <Header
         variant="solid"
         sticky
@@ -120,7 +123,8 @@ function Timeline() {
       />
       <MenuDrawer id="menu-principal" open={menu} onOpenChange={setMenu} sections={sections} />
 
-      <main className="mx-auto max-w-[1280px] px-4 pb-12 lg:px-10">
+      {/* `outline-none`: o SkipLink foca o `<main>` (com `tabindex="-1"`) só para mover o ponto de leitura. */}
+      <main id="conteudo-principal" className="mx-auto max-w-[1280px] px-4 pb-12 outline-none lg:px-10">
         <div className="py-8">
           <h1 className="font-display text-display">Castings abertos</h1>
           <p className="mt-1 text-body text-content-mid">Good Casting. Uma plataforma. Mil oportunidades.</p>
@@ -231,7 +235,7 @@ export const DetalheDoCasting: Story = {
   name: "Detalhe do casting",
   parameters: { layout: "padded" },
   render: () => (
-    <div className="mx-auto max-w-[1100px]">
+    <main className="mx-auto max-w-[1100px]">
       <Breadcrumbs items={[{ label: "Castings", href: "#" }, { label: "Publicidade", href: "#" }, { label: "Campanha de verão" }]} />
       <div className="mt-6 grid gap-10 lg:grid-cols-[1fr_360px]">
         <div className="space-y-6">
@@ -291,7 +295,7 @@ export const DetalheDoCasting: Story = {
           </Button>
         </aside>
       </div>
-    </div>
+    </main>
   ),
 };
 
@@ -307,7 +311,7 @@ const talentos = [
 function Shortlist() {
   const [fav, setFav] = useState<string[]>(["Ana Ribeiro"]);
   return (
-    <div className="mx-auto max-w-[1280px]">
+    <main className="mx-auto max-w-[1280px]">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-label text-content-mid">Campanha de verão · Personagem "Mãe"</p>
@@ -328,7 +332,7 @@ function Shortlist() {
           />
         ))}
       </CardGrid>
-    </div>
+    </main>
   );
 }
 
@@ -342,43 +346,45 @@ export const CompletarPerfil: Story = {
   name: "Completar perfil",
   parameters: { layout: "padded" },
   render: () => (
-    <form className="mx-auto max-w-[480px] space-y-8 py-6" onSubmit={(e) => e.preventDefault()}>
-      <div className="space-y-1">
-        <p className="text-label text-content-mid">Passo 2 de 4</p>
-        <h1 className="font-display text-display">Conte sobre você</h1>
-        <div className="mt-4 h-1 overflow-hidden rounded-full bg-muted" aria-hidden>
-          <div className="h-full w-1/2 rounded-full bg-brand" />
+    <main className="mx-auto max-w-[480px] py-6">
+      <form className="space-y-8" onSubmit={(e) => e.preventDefault()}>
+        <div className="space-y-1">
+          <p className="text-label text-content-mid">Passo 2 de 4</p>
+          <h1 className="font-display text-display">Conte sobre você</h1>
+          <div className="mt-4 h-1 overflow-hidden rounded-full bg-muted" aria-hidden>
+            <div className="h-full w-1/2 rounded-full bg-brand" />
+          </div>
         </div>
-      </div>
-      <TextField label="Nome artístico" autoComplete="nickname" />
-      <ChipSelector
-        label="Perfis"
-        multiple
-        max={3}
-        helperText="Escolha até 3."
-        options={["Ator / Atriz", "Modelo", "Figurante", "Locutor", "Bailarino", "Influencer"].map((value) => ({ value }))}
-        defaultValue={["Modelo"]}
-      />
-      <div className="flex flex-wrap gap-8">
-        <div className="space-y-2">
-          <p className="text-label text-content-low">Altura</p>
-          <NumberStepper label="Altura" min={100} max={220} defaultValue={170} unit="cm" size="m" />
+        <TextField label="Nome artístico" autoComplete="nickname" />
+        <ChipSelector
+          label="Perfis"
+          multiple
+          max={3}
+          helperText="Escolha até 3."
+          options={["Ator / Atriz", "Modelo", "Figurante", "Locutor", "Bailarino", "Influencer"].map((value) => ({ value }))}
+          defaultValue={["Modelo"]}
+        />
+        <div className="flex flex-wrap gap-8">
+          <div className="space-y-2">
+            <p className="text-label text-content-low">Altura</p>
+            <NumberStepper label="Altura" min={100} max={220} defaultValue={170} unit="cm" size="m" />
+          </div>
+          <div className="space-y-2">
+            <p className="text-label text-content-low">Experiência</p>
+            <NumberStepper label="Experiência" min={0} max={50} defaultValue={2} unit="anos" size="m" />
+          </div>
         </div>
-        <div className="space-y-2">
-          <p className="text-label text-content-low">Experiência</p>
-          <NumberStepper label="Experiência" min={0} max={50} defaultValue={2} unit="anos" size="m" />
+        <TextArea label="Sobre mim" helperText="Formação, trabalhos marcantes, idiomas." />
+        <div className="flex gap-3">
+          <Button variant="secondary" size="l" className="flex-1">
+            Anterior
+          </Button>
+          <Button type="submit" variant="brand" size="l" className="flex-1">
+            Próximo
+          </Button>
         </div>
-      </div>
-      <TextArea label="Sobre mim" helperText="Formação, trabalhos marcantes, idiomas." />
-      <div className="flex gap-3">
-        <Button variant="secondary" size="l" className="flex-1">
-          Anterior
-        </Button>
-        <Button type="submit" variant="brand" size="l" className="flex-1">
-          Próximo
-        </Button>
-      </div>
-    </form>
+      </form>
+    </main>
   ),
 };
 
@@ -386,24 +392,26 @@ export const Entrar: Story = {
   name: "Entrar",
   parameters: { layout: "padded" },
   render: () => (
-    <form className="mx-auto mt-10 max-w-99.5 space-y-6" onSubmit={(e) => e.preventDefault()}>
-      <Monogram width={120} className="mx-auto" />
-      <h1 className="pt-4 text-center font-display text-heading">Entrar na Good Casting</h1>
-      <TextField label="E-mail" type="email" placeholder="Digite seu e-mail" autoComplete="email" />
-      <TextField label="Senha" type="password" autoComplete="current-password" />
-      <Button type="submit" fullWidth size="l">
-        Entrar
-      </Button>
-      {/* text-body: o mesmo tamanho do Link (size="body", o padrão para link dentro de texto). */}
-      <p className="text-center text-body">
-        Ainda não tem conta?{" "}
-        <Link href="#" variant="underline">
-          Criar perfil
-        </Link>
-      </p>
-      <p className="pt-10 text-label text-content-mid">
-        Ao continuar, você aceita os termos de uso e a política de privacidade.
-      </p>
-    </form>
+    <main className="mx-auto mt-10 max-w-99.5">
+      <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
+        <Monogram width={120} className="mx-auto" />
+        <h1 className="pt-4 text-center font-display text-heading">Entrar na Good Casting</h1>
+        <TextField label="E-mail" type="email" placeholder="Digite seu e-mail" autoComplete="email" />
+        <TextField label="Senha" type="password" autoComplete="current-password" />
+        <Button type="submit" fullWidth size="l">
+          Entrar
+        </Button>
+        {/* text-body: o mesmo tamanho do Link (size="body", o padrão para link dentro de texto). */}
+        <p className="text-center text-body">
+          Ainda não tem conta?{" "}
+          <Link href="#" variant="underline">
+            Criar perfil
+          </Link>
+        </p>
+        <p className="pt-10 text-label text-content-mid">
+          Ao continuar, você aceita os termos de uso e a política de privacidade.
+        </p>
+      </form>
+    </main>
   ),
 };

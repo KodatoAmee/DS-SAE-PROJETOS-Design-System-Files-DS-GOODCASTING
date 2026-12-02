@@ -471,7 +471,7 @@ const durations = Object.entries(tokens.motion).flatMap(([k, v]) =>
 
 export const Movimento: Story = {
   render: () => (
-    <Section title="Movimento" note="200ms para hover e opacidade; 300–500ms ease-in-out para painéis e gavetas; 1600ms é o ciclo do pulso (Skeleton e carregamento do Button). Tudo cai para ~0ms com prefers-reduced-motion.">
+    <Section title="Movimento" note="200ms para hover e opacidade; 300–500ms para painéis e gavetas; 1600ms é o ciclo do pulso (Skeleton e carregamento do Button). Uma curva só, ease-gc (ease-in-out). Com prefers-reduced-motion, tudo cai para ~0ms e o pulso não se repete.">
       <div className="flex flex-wrap gap-10">
         {durations.map((m) => (
           <div key={m.k} className="group w-48 cursor-default">
@@ -706,7 +706,7 @@ const wrongUses: { caption: string; tile: ReactNode }[] = [
     caption: "Não alterar a posição dos elementos.",
     tile: (
       <span aria-hidden className="flex flex-col items-start leading-none">
-        <span className="font-display text-[40px] font-bold">GOOD</span>
+        <span className="font-display text-[40px] font-semibold">GOOD</span>
         <span className="mt-1 text-label tracking-wide">CASTING</span>
       </span>
     ),

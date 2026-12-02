@@ -1,5 +1,5 @@
 import type { ComponentPropsWithoutRef, MouseEvent, ReactNode, Ref } from "react";
-import { cn, focusRing } from "../../../lib/cn";
+import { cn, focusOpaque, focusRing } from "../../../lib/cn";
 import { Icon } from "../../icon";
 import { useControllableState } from "../_internal/useControllableState";
 
@@ -107,8 +107,14 @@ function PageControl({
 const textControl =
   "inline-flex h-8 items-center justify-center px-2 text-action font-normal underline-offset-4 decoration-1 aria-disabled:pointer-events-none aria-disabled:text-content-disabled";
 
-const iconControl =
-  "inline-flex size-10 items-center justify-center transition-opacity duration-200 ease-gc hover:opacity-60 aria-disabled:pointer-events-none aria-disabled:text-content-disabled";
+/**
+ * Setas do modo compacto. Hover e pressionado a 60% de opacidade (D-35); com foco de teclado, a opacidade fica em 100%
+ * para o anel manter o contraste (D-34).
+ */
+const iconControl = cn(
+  "inline-flex size-10 items-center justify-center transition-opacity duration-200 ease-gc hover:opacity-60 active:opacity-60 aria-disabled:pointer-events-none aria-disabled:text-content-disabled",
+  focusOpaque,
+);
 
 export function Pagination({
   ref,

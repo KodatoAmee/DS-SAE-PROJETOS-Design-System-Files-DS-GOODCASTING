@@ -15,8 +15,10 @@
  * 1/3 em `lg`) e o overlay segue visível à direita. O `footer`, quando existe, ocupa a largura
  * toda da tela, ancorado embaixo, com o mesmo fundo. Os dois ficam dentro do mesmo diálogo: o
  * foco preso e o Escape valem para ambos, e clicar neles não fecha; só o overlay fecha.
- * `className` e `...rest` vão para o diálogo, a camada de tela cheia e transparente que contém
- * os dois; para estilizar o painel de navegação (fundo, largura, respiro), use `panelClassName`.
+ * `className`, `ref` e `...rest` vão para o diálogo, a camada de tela cheia e transparente que
+ * contém os dois; para estilizar o painel de navegação (fundo, largura, respiro), use `panelClassName`.
+ * O `ref` de quem usa se junta ao interno (`useMergedRefs`): o foco preso e o retorno do foco
+ * seguem usando a mesma camada.
  *
  * Tema: o portal vai para `document.body` (ou `container`) e repete o `data-theme` do ancestral
  * mais próximo do lugar onde o MenuDrawer está na árvore (`usePortalTheme`): aberto dentro de uma
@@ -30,9 +32,11 @@ import {
   useState,
   type ComponentPropsWithoutRef,
   type ReactNode,
+  type Ref,
 } from "react";
 import { createPortal } from "react-dom";
-import { cn, focusRing } from "../../../lib/cn";
+import { cn, focusOpaque, focusRing } from "../../../lib/cn";
+import { useMergedRefs } from "../../form/FormField/field";
 import { Icon } from "../../icon";
 import { useControllableState } from "../_internal/useControllableState";
 import {
@@ -85,6 +89,8 @@ export interface MenuDrawerSection {
 
 export interface MenuDrawerProps
   extends Omit<ComponentPropsWithoutRef<"div">, "title" | "children"> {
+  /** Camada de diálogo (mesmo alvo de `className` e das demais props); `null` enquanto fechado. */
+  ref?: Ref<HTMLDivElement>;
   /** Aberto (controlado). */
   open?: boolean;
   /** Aberto inicialmente (não controlado). */
@@ -123,6 +129,7 @@ export interface MenuDrawerProps
 }
 
 export function MenuDrawer({
+  ref,
   open,
   defaultOpen = false,
   onOpenChange,
@@ -146,6 +153,8 @@ export function MenuDrawer({
   const [mounted, setMounted] = useState(isOpen);
   const [visible, setVisible] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
+  // O `ref` de quem usa e o interno (Tab preso, retorno do foco) apontam para a camada de diálogo.
+  const mergedRef = useMergedRefs(panelRef, ref);
   const closeRef = useRef<HTMLButtonElement>(null);
   const returnFocusRef = useRef<HTMLElement | null>(null);
   const titleId = useId();
@@ -275,7 +284,7 @@ export function MenuDrawer({
         )}
       />
       <div
-        ref={panelRef}
+        ref={mergedRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
@@ -305,8 +314,9 @@ export function MenuDrawer({
               aria-label={closeLabel}
               onClick={() => setOpen(false)}
               className={cn(
-                "inline-flex size-10 items-center justify-center transition-opacity duration-200 ease-gc hover:opacity-60",
+                "inline-flex size-10 items-center justify-center transition-opacity duration-200 ease-gc hover:opacity-60 active:opacity-60",
                 focusRing,
+                focusOpaque,
               )}
             >
               <Icon name="close" />

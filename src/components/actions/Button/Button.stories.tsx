@@ -21,7 +21,7 @@ const meta = {
 
 **Quando não usar.** Para navegar entre páginas, use \`Link\`. Para só um ícone, use \`IconButton\`.
 
-**Anatomia.** Contêiner (40 / 48 / 56px de altura, borda 1px, \`rounded-control\`) · ícone opcional de 16px · rótulo (\`text-label\` 13/18 no \`s\`; \`text-action\` 15/20 no \`m\` e no \`l\`). No \`secondary\` (contorno \`line\`), o hover pinta o fundo de Azul Tiffany 20% (\`bg-brand/20\`) e a borda continua \`line\`: texto 19,00:1 no claro e 14,76:1 no escuro, borda 21:1. A Tiffany não vai para a borda, que sobre branco teria 1,66:1.
+**Anatomia.** Contêiner (40 / 48 / 56px de altura, borda 1px, \`rounded-control\`) · ícone opcional de 16px · rótulo (\`text-label\` 13/18 no \`s\`; \`text-action\` 15/20 no \`m\` e no \`l\`). No \`secondary\` (contorno \`line\`), o hover pinta o fundo de Azul Tiffany 20% (\`bg-brand/20\`) e a borda continua \`line\`: texto 19,00:1 no claro e 14,76:1 no escuro, borda 21:1. A Tiffany não vai para a borda, que sobre branco teria 1,66:1. Hover e pressionado são iguais em cada variante: \`primary\` vai a \`inverse-hover\` (fundo e borda); \`brand\` a 85% de opacidade; \`secondary\` ganha o fundo \`bg-brand/20\`; \`tertiary\` cai a 60% de opacidade (texto 5,74:1 sobre a base e 5,44:1 sobre \`canvas\` no claro; 7,37:1 e 6,97:1 no escuro). O pressionado (\`active:\`) dá o retorno no toque, onde não há hover. Em \`brand\` e \`tertiary\`, com foco de teclado, a opacidade fica em 100% para o anel manter o contraste. Desabilitado e carregando ignoram o ponteiro (\`pointer-events-none\`).
 
 **Acessibilidade.** \`type="button"\` por padrão. Em \`loading\` recebe \`aria-busy\` e \`aria-disabled\`, mantendo o foco. Use \`size="l"\` (56px) em telas de toque.
         `,
@@ -49,6 +49,14 @@ export const Tamanhos: Story = {
 };
 
 export const Estados: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Desabilitado, carregando e com ícone. Hover e pressionado não dá para forçar na story: passe o ponteiro ou mantenha o clique (no toque, mantenha o dedo) sobre um botão; o pressionado repete o hover da variante.",
+      },
+    },
+  },
   render: () => (
     <div className="flex flex-wrap items-center gap-4">
       <Button disabled>Desabilitado</Button>

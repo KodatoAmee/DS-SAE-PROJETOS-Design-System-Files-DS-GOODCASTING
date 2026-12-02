@@ -14,7 +14,7 @@ import {
   type Ref,
 } from "react";
 import { createPortal } from "react-dom";
-import { cn } from "../../../lib/cn";
+import { cn, focusOpaque } from "../../../lib/cn";
 import { Icon } from "../../icon";
 import { getFocusable, usePortalTheme } from "../_internal/useOverlay";
 
@@ -88,8 +88,9 @@ export function Toast({
           className={cn(
             // `min-h-6`: alvo de pelo menos 24px de altura (WCAG 2.5.8), sem mudar o tamanho do texto.
             "inline-flex min-h-6 shrink-0 items-center text-label font-normal underline underline-offset-4",
-            "transition-opacity duration-200 ease-gc hover:opacity-70",
+            "transition-opacity duration-200 ease-gc hover:opacity-70 active:opacity-70",
             inverseFocusRing,
+            focusOpaque,
           )}
         >
           {action.label}
@@ -102,8 +103,9 @@ export function Toast({
           onClick={onClose}
           className={cn(
             "-mr-2 inline-flex size-8 shrink-0 items-center justify-center",
-            "transition-opacity duration-200 ease-gc hover:opacity-70",
+            "transition-opacity duration-200 ease-gc hover:opacity-70 active:opacity-70",
             inverseFocusRing,
+            focusOpaque,
           )}
         >
           <Icon name="close" size={16} />

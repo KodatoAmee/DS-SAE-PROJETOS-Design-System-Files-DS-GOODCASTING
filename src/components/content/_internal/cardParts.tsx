@@ -2,7 +2,7 @@
  * Peças internas dos cartões de casting e talento. Não exportadas pelo barril.
  */
 import { isValidElement, type MouseEvent, type ReactNode } from "react";
-import { cn, focusRing } from "../../../lib/cn";
+import { cn, focusOpaque, focusRing } from "../../../lib/cn";
 import { Icon, type IconName } from "../../icon";
 import { MediaPlaceholder, type MediaAspect, type MediaPlaceholderProps } from "../MediaPlaceholder";
 
@@ -73,12 +73,14 @@ export function SaveToggle({
       onClick={onToggle}
       className={cn(
         "relative z-raised inline-flex size-11 items-center justify-center rounded-full bg-base/90 text-content",
-        "transition-opacity duration-200 ease-gc hover:opacity-80",
+        // Hover e pressionado a 80% (D-35): o `active:` dá retorno no toque, onde o `hover:` não vale.
+        "transition-opacity duration-200 ease-gc hover:opacity-80 active:opacity-80",
         focusRing,
         // Anel de dois tons (fica sobre qualquer foto): halo `base` de 2px preenche o offset e o outline
         // `brand-text` corre por fora dele, então o contraste do anel é sempre brand-text × base.
-        // `opacity-100` no foco: o hover não esmaece o anel.
-        "focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-base",
+        // `focusOpaque` no foco: nem o hover nem o pressionado (Espaço ou Enter) esmaecem o anel (D-34).
+        focusOpaque,
+        "focus-visible:ring-2 focus-visible:ring-base",
         className,
       )}
     >

@@ -6,10 +6,12 @@ import {
   useState,
   type ComponentPropsWithoutRef,
   type ReactNode,
+  type Ref,
   type RefObject,
 } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "../../../lib/cn";
+import { useMergedRefs } from "../../form/FormField/field";
 import { CloseButton } from "../_internal/CloseButton";
 import { useControllableState } from "../_internal/useControllableState";
 import { useOverlay, usePortalTheme } from "../_internal/useOverlay";
@@ -43,6 +45,8 @@ export const drawerPanelVariants = cva(
 );
 
 export interface DrawerProps extends Omit<ComponentPropsWithoutRef<"div">, "title"> {
+  /** Painel do diálogo; `null` enquanto fechado. */
+  ref?: Ref<HTMLDivElement>;
   /** Aberto (controlado). */
   open?: boolean;
   /** Aberto inicial (não controlado). */
@@ -71,6 +75,7 @@ export interface DrawerProps extends Omit<ComponentPropsWithoutRef<"div">, "titl
 }
 
 export function Drawer({
+  ref,
   open: openProp,
   defaultOpen = false,
   onOpenChange,
@@ -88,6 +93,8 @@ export function Drawer({
 }: DrawerProps) {
   const [open, setOpen] = useControllableState(openProp, defaultOpen, onOpenChange);
   const panelRef = useRef<HTMLDivElement>(null);
+  // O `ref` de quem usa e o interno (foco, Tab preso, Escape do `useOverlay`) apontam para o painel.
+  const mergedRef = useMergedRefs(panelRef, ref);
   const titleId = useId();
   const descriptionId = useId();
 
@@ -136,7 +143,7 @@ export function Drawer({
         onClick={closeOnBackdrop ? close : undefined}
       />
       <div
-        ref={panelRef}
+        ref={mergedRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}

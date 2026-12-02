@@ -1,6 +1,6 @@
 import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentPropsWithoutRef, ReactNode, Ref } from "react";
-import { cn, focusRing } from "../../../lib/cn";
+import { cn, focusOpaque, focusRing } from "../../../lib/cn";
 import { Icon, type IconName } from "../../icon";
 
 export const headerVariants = cva("inset-x-0 top-0 z-sticky w-full text-content", {
@@ -72,8 +72,14 @@ export interface HeaderProps
 const actionText =
   "inline-flex min-h-6 items-center gap-1 whitespace-nowrap text-action leading-5.5 font-normal underline-offset-4 decoration-1";
 
-const iconTarget =
-  "relative inline-flex h-10 min-w-10 items-center justify-center gap-0.5 transition-opacity duration-200 ease-gc hover:opacity-60";
+/**
+ * Alvo dos ícones à direita (o botão de menu tem classes próprias, sem hover). Hover e pressionado a 60% de opacidade
+ * (D-35); com foco de teclado, a opacidade fica em 100% para o anel manter o contraste (D-34).
+ */
+const iconTarget = cn(
+  "relative inline-flex h-10 min-w-10 items-center justify-center gap-0.5 transition-opacity duration-200 ease-gc hover:opacity-60 active:opacity-60",
+  focusOpaque,
+);
 
 /** Hambúrguer de 3 linhas (20x13, traço 1px) que vira X quando aberto. */
 function MenuGlyph({ open }: { open: boolean }) {

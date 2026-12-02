@@ -90,7 +90,7 @@ export const Fixo: Story = {
       <Header {...args} />
       <div className="flex flex-col gap-4 p-5 md:px-20">
         {Array.from({ length: 6 }, (_, i) => (
-          <div key={i} className="aspect-[2/3] w-full max-w-sm bg-muted" />
+          <div key={i} className="aspect-[2/3] w-full max-w-96 bg-muted" />
         ))}
       </div>
     </div>

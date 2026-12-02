@@ -35,7 +35,7 @@ const meta = {
 
 **Anatomia.** Cabeçalho (título opcional · indicador · Anterior · Próximo, botões 32×32 \`rounded-control\`) · faixa rolável · itens (\`w-54\`, 216px).
 
-**Acessibilidade.** \`<section aria-roledescription="carrossel">\` com \`aria-label\` obrigatório. Cada item é \`role="group"\` com rótulo "x de N". Com o foco dentro do carrossel: ← / → movem um item, Home/End vão ao início/fim. A faixa é focável para rolar pelo teclado. Os botões usam \`aria-disabled\` nas pontas para não perder o foco. O indicador é região \`aria-live="polite"\` ("Item 2 de 8"). \`prefers-reduced-motion\` desliga a rolagem suave.
+**Acessibilidade.** \`<section aria-roledescription="carrossel">\` com \`aria-label\` obrigatório. Dois níveis dentro dele: a faixa rolável é focável (\`tabIndex={0}\`, para rolar pelo teclado) e tem nome próprio, \`role="group"\` com \`aria-label\` "Itens de" seguido do \`label\` (ex.: "Itens de Talentos sugeridos"); não é \`region\`, porque o \`<section>\` já é o marco. Cada item é \`role="group"\` com \`aria-roledescription="slide"\` e rótulo "x de N", anunciado como "slide, 2 de 8". Com o foco dentro do carrossel: ← / → movem um item, Home/End vão ao início/fim. Os botões usam \`aria-disabled\` nas pontas para não perder o foco. O indicador é região \`aria-live="polite"\` ("Item 2 de 8"). \`prefers-reduced-motion\` desliga a rolagem suave.
         `,
       },
     },

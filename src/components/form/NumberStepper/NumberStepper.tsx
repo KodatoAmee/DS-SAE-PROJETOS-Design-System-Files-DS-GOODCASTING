@@ -1,15 +1,16 @@
 import { useId, type ComponentPropsWithoutRef, type Ref } from "react";
 import { cva } from "class-variance-authority";
-import { cn, focusRing } from "../../../lib/cn";
+import { cn, focusOpaque, focusRing } from "../../../lib/cn";
 import { Icon, type IconName } from "../../icon";
 import { useControllableState } from "../FormField/field";
 
 const stepButton = cva(
   [
     "inline-flex shrink-0 items-center justify-center rounded-control text-content",
-    "transition-opacity duration-200 ease-gc hover:opacity-60",
-    "aria-disabled:cursor-not-allowed aria-disabled:text-content-disabled aria-disabled:hover:opacity-100",
+    "transition-opacity duration-200 ease-gc hover:opacity-60 active:opacity-60",
+    "aria-disabled:cursor-not-allowed aria-disabled:text-content-disabled aria-disabled:hover:opacity-100 aria-disabled:active:opacity-100",
     focusRing,
+    focusOpaque,
   ],
   {
     variants: {

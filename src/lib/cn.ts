@@ -47,3 +47,13 @@ export function cn(...inputs: ClassValue[]) {
  */
 export const focusRing =
   "outline-none outline-brand-text focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2";
+
+/**
+ * Hover ou pressionado por opacidade (D-34): com foco de teclado, a opacidade fica em 100% para o anel manter o
+ * contraste. A `opacity` do elemento esmaece também o `outline`: a 60%, o anel `brand-text` cai de 5,54:1 para
+ * 2,6:1 sobre a base no claro, abaixo do mínimo de 3:1 (WCAG 1.4.11). Use junto do anel em todo elemento focável
+ * com `hover:opacity-*` ou `active:opacity-*`. O clique de mouse, sem foco visível, mantém o retorno por opacidade.
+ * O `focus-visible:active:` empilhado é necessário: no CSS gerado pelo Tailwind v4, `active:` vem depois de
+ * `focus-visible:`, com a mesma especificidade, e sem ele Espaço/Enter com foco de teclado esmaeceriam o anel de novo.
+ */
+export const focusOpaque = "focus-visible:opacity-100 focus-visible:active:opacity-100";

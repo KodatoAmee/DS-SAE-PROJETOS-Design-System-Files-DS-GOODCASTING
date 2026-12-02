@@ -10,7 +10,7 @@ import {
   type ReactNode,
   type Ref,
 } from "react";
-import { cn, focusRing } from "../../../lib/cn";
+import { cn, focusOpaque, focusRing } from "../../../lib/cn";
 import { Icon, type IconName } from "../../icon";
 
 /** Botão de ícone 32x32 do carrossel. Simples e local: a frente Ações tem o IconButton completo. */
@@ -34,9 +34,10 @@ function CarouselButton({
       onClick={disabled ? undefined : onClick}
       className={cn(
         "inline-flex size-8 items-center justify-center rounded-control text-content",
-        "transition-opacity duration-200 ease-gc hover:opacity-60",
-        "aria-disabled:cursor-default aria-disabled:text-content-disabled aria-disabled:hover:opacity-100",
+        "transition-opacity duration-200 ease-gc hover:opacity-60 active:opacity-60",
+        "aria-disabled:cursor-default aria-disabled:text-content-disabled aria-disabled:hover:opacity-100 aria-disabled:active:opacity-100",
         focusRing,
+        focusOpaque,
       )}
     >
       <Icon name={icon} size={20} />
@@ -66,7 +67,7 @@ export interface CarouselProps extends Omit<ComponentPropsWithoutRef<"section">,
   /** Rótulos dos botões. */
   previousLabel?: string;
   nextLabel?: string;
-  /** Slides. Cada filho vira um item com `role="group"`. */
+  /** Slides. Cada filho vira um item com `role="group"` e `aria-roledescription="slide"`. */
   children?: ReactNode;
 }
 
@@ -202,8 +203,14 @@ export function Carousel({
           )}
         </div>
       )}
+      {/*
+        Faixa focável (rolagem pelo teclado) com nome próprio: `role="group"` para o `aria-label`
+        valer numa `<div>`. Não é `region`: o `<section>` externo já é o marco do carrossel.
+      */}
       <div
         ref={trackRef}
+        role="group"
+        aria-label={`Itens de ${label}`}
         tabIndex={0}
         onScroll={onScroll}
         className={cn(
@@ -220,6 +227,7 @@ export function Carousel({
           <div
             key={isValidElement(slide) && slide.key !== null ? slide.key : i}
             role="group"
+            aria-roledescription="slide"
             aria-label={`${i + 1} de ${total}`}
             className={cn("shrink-0 snap-start", itemSizes[itemSize], itemClassName)}
           >
