@@ -30,7 +30,7 @@ const dotClass = {
 
 export type StatusTone = keyof typeof dotClass;
 
-/** Estados de candidatura do app (ver `candidacyStatusLabel` / `candidacyStatusTone` no goodcasting-app). */
+/** Estados de candidatura do app (ver `candidacyStatusLabel` / `candidacyStatusTone` no app anterior da Good Casting). */
 export const candidacyStatus = {
   enviada: { label: "Candidatura enviada", tone: "info" },
   analise: { label: "Em análise", tone: "warning" },

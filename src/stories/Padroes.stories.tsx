@@ -142,7 +142,13 @@ function Timeline() {
             <Button variant="secondary" size="s" iconStart="filter" onClick={() => setFilters(true)}>
               Filtros
             </Button>
-            <ViewSelector options={[1, 2, 3]} value={view} onValueChange={(v) => setView(v as CardGridView)} />
+            {/* Abaixo do `md` a grade de castings tem 1 coluna em qualquer `view`: o seletor só aparece a partir dali. */}
+            <ViewSelector
+              options={[1, 2, 3]}
+              value={view}
+              onValueChange={(v) => setView(v as CardGridView)}
+              className="hidden md:inline-flex"
+            />
           </div>
         </div>
 
@@ -229,7 +235,7 @@ export const DetalheDoCasting: Story = {
       <Breadcrumbs items={[{ label: "Castings", href: "#" }, { label: "Publicidade", href: "#" }, { label: "Campanha de verão" }]} />
       <div className="mt-6 grid gap-10 lg:grid-cols-[1fr_360px]">
         <div className="space-y-6">
-          <MediaPlaceholder aspect="16/9" label="Imagem da campanha" className="rounded-lg" />
+          <MediaPlaceholder aspect="16/9" label="Imagem da campanha" />
           <div className="space-y-3">
             <StatusBadge status="enviada" />
             <h1 className="font-display text-display">Campanha de verão — marca de cosméticos</h1>

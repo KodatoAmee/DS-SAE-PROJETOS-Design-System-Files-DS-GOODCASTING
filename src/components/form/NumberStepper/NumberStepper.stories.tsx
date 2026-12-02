@@ -23,7 +23,9 @@ const meta = {
 
 **Anatomia.** Grupo · botão diminuir (\`minus\`) · valor + unidade · botão aumentar (\`plus\`).
 
-**Decimais.** Com \`step\` fracionário (ex.: \`0.1\`), cada passo é arredondado pelas casas de \`step\` e \`min\` (sem cauda de ponto flutuante: 0,1 + 0,2 = 0,3) e o valor aparece com vírgula decimal.
+**Decimais.** Com \`step\` fracionário (ex.: \`0.1\`), cada passo é arredondado pelas casas de \`step\`, \`min\`, \`max\` e do valor atual (sem cauda de ponto flutuante: 0,1 + 0,2 = 0,3), até 20 casas. O valor aparece com vírgula decimal; com \`name\`, vai ao formulário com ponto (\`1.7\`).
+
+**Passo.** "+" e "−" somam ou subtraem \`step\` ao valor atual, sem encaixá-lo na grade \`min + n × step\`: com \`step\` 1, um valor 0,5 vai a 1,5 ou a −0,5 (sempre dentro de \`min\` e \`max\`).
 
 **Acessibilidade.** \`role="group"\` com nome (\`label\`, padrão "Valor"). Botões "Diminuir"/"Aumentar" com \`aria-controls\` no valor. O valor é um \`<output aria-live="polite">\`: cada mudança é anunciada com a unidade. No limite, o botão recebe \`aria-disabled\` (não \`disabled\`) para não perder o foco. \`size="m"\` dá alvos de 44px.
         `,

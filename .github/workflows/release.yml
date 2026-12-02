@@ -38,9 +38,15 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
           TGZ: ${{ steps.pack.outputs.tgz }}
+        # Só "release not found" (HTTP 404 do gh, que também procura rascunho) cria a release.
+        # Qualquer outro erro da consulta (autenticação, rede, API) falha o job com a mensagem do gh.
         run: |
-          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+          if ERRO="$(gh release view "$GITHUB_REF_NAME" --json tagName 2>&1 > /dev/null)"; then
             gh release upload "$GITHUB_REF_NAME" "$TGZ" --clobber
-          else
+          elif printf '%s\n' "$ERRO" | grep -qx 'release not found'; then
             gh release create "$GITHUB_REF_NAME" "$TGZ" --title "$GITHUB_REF_NAME" --generate-notes --verify-tag
+          else
+            printf '%s\n' "$ERRO" >&2
+            echo "::error::Não foi possível consultar a release $GITHUB_REF_NAME (erro do gh acima). Nada foi criado nem enviado."
+            exit 1
           fi

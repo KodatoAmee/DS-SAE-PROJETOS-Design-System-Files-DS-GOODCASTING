@@ -45,7 +45,7 @@
 
 ## Ciclo de release
 
-Minor a cada 2 semanas quando houver mudança; patch quando necessário. Toda release gera o Storybook estático.
+Minor a cada 2 semanas quando houver mudança; patch quando necessário. Toda release gera o Storybook estático e, pela tag `vX.Y.Z` (igual à versão do `package.json`), o workflow `release.yml` gera o pacote `.tgz` e o anexa à GitHub Release.
 
 ## Métricas de adoção
 

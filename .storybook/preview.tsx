@@ -52,13 +52,25 @@ function ThemedDocsContainer({ context, children }: PropsWithChildren<DocsContai
   );
 }
 
-function ThemeDecorator({ theme, fullHeight, children }: PropsWithChildren<{ theme: DocsThemeName; fullHeight: boolean }>) {
+/**
+ * Altura mínima do decorator na story isolada, por `layout`. Em `padded` o Storybook põe 16px de padding no `<body>`
+ * (`.sb-main-padded`): `min-h-screen` somado a ele deixava 32px de rolagem vertical em toda story; por isso desconta
+ * 2rem. Em `centered` o Storybook já centraliza no `<body>`, e o fundo do `<body>` segue o tema (theme.css), então
+ * não há altura mínima.
+ */
+function storyMinHeight(layout: unknown) {
+  if (layout === "padded") return "min-h-[calc(100vh-2rem)]";
+  if (layout === "centered") return undefined;
+  return "min-h-screen";
+}
+
+function ThemeDecorator({ theme, minHeight, children }: PropsWithChildren<{ theme: DocsThemeName; minHeight?: string }>) {
   useHtmlTheme(theme);
   return (
     <div
       data-theme={theme}
       // Altura de tela só na story isolada: nas docs, cada story embutida ocupa a altura do conteúdo (ML-009).
-      className={cn("bg-base p-6 font-sans text-body font-normal text-content", fullHeight && "min-h-screen")}
+      className={cn("bg-base p-6 font-sans text-body font-normal text-content", minHeight)}
     >
       {children}
     </div>
@@ -106,7 +118,10 @@ const preview: Preview = {
   },
   decorators: [
     (Story, ctx) => (
-      <ThemeDecorator theme={toDocsThemeName(ctx.globals.theme)} fullHeight={ctx.viewMode === "story"}>
+      <ThemeDecorator
+        theme={toDocsThemeName(ctx.globals.theme)}
+        minHeight={ctx.viewMode === "story" ? storyMinHeight(ctx.parameters.layout) : undefined}
+      >
         <Story />
       </ThemeDecorator>
     ),

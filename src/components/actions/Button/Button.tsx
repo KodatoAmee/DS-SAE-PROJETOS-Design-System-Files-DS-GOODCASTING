@@ -86,8 +86,8 @@ export function Button({
       {loading ? (
         <span aria-hidden className="inline-flex gap-1">
           <span className="size-1 animate-gc-pulse bg-current" />
-          <span className="size-1 animate-gc-pulse bg-current [animation-delay:200ms]" />
-          <span className="size-1 animate-gc-pulse bg-current [animation-delay:400ms]" />
+          <span className="size-1 animate-gc-pulse bg-current [animation-delay:var(--gc-duration-fast)]" />
+          <span className="size-1 animate-gc-pulse bg-current [animation-delay:calc(var(--gc-duration-fast)*2)]" />
         </span>
       ) : (
         iconStart && <Icon name={iconStart} size={16} />

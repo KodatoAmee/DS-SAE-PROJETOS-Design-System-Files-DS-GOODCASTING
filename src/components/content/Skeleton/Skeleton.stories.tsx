@@ -29,30 +29,32 @@ const meta = {
       },
     },
   },
-  decorators: [
-    (Story) => (
-      <div className="max-w-[280px]">
-        <Story />
-      </div>
-    ),
-  ],
 } satisfies Meta<typeof Skeleton>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Texto: Story = {};
-export const Midia: Story = { name: "Mídia", args: { variant: "media", aspect: "2/3" } };
-export const Bloco: Story = { args: { variant: "block", className: "h-10 w-32" } };
+// 280px só nas stories do `Skeleton` solto: os cartões usam a própria largura (casting 380px, talento 240px).
+const narrow: Story["decorators"] = [
+  (Story) => (
+    <div className="max-w-70">
+      <Story />
+    </div>
+  ),
+];
+
+export const Texto: Story = { decorators: narrow };
+export const Midia: Story = { name: "Mídia", decorators: narrow, args: { variant: "media", aspect: "2/3" } };
+export const Bloco: Story = { decorators: narrow, args: { variant: "block", className: "h-10 w-32" } };
 
 export const CartaoDeCasting: Story = {
   name: "Cartão de casting",
-  render: () => <CastingCardSkeleton className="max-w-[380px]" />,
+  render: () => <CastingCardSkeleton className="max-w-95" />,
 };
 
 export const CartaoDeTalento: Story = {
   name: "Cartão de talento",
-  render: () => <TalentCardSkeleton className="max-w-[240px]" />,
+  render: () => <TalentCardSkeleton className="max-w-60" />,
 };
 
-export const Playground: Story = { name: "Área de testes" };
+export const Playground: Story = { name: "Área de testes", decorators: narrow };

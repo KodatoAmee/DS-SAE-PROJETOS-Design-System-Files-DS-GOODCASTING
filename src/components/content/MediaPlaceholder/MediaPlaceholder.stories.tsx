@@ -36,7 +36,7 @@ type Story = StoryObj<typeof meta>;
 
 const narrow: Story["decorators"] = [
   (Story) => (
-    <div className="max-w-[280px]">
+    <div className="max-w-70">
       <Story />
     </div>
   ),

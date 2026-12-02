@@ -13,7 +13,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Fundações do DS-GoodCasting. Marca do brandbook Good Casting (Azul Tiffany #81D8D0, preto, branco); tipo do DS: Bodoni Moda + Public Sans; apoio e feedback do GC-DS2 / app. Dois temas: o escuro é o espelho do claro (Cor). Fonte canônica: `tokens/tokens.json`; runtime: `src/styles/theme.css`.",
+          "Fundações do DS-GoodCasting. Marca do brandbook Good Casting (Azul Tiffany #81D8D0, preto, branco); tipo do DS: Bodoni Moda + Public Sans; tons de apoio e feedback herdados do app anterior da Good Casting. Dois temas: o escuro é o espelho do claro (Cor). Fonte canônica: `tokens/tokens.json`; runtime: `src/styles/theme.css`.",
       },
     },
   },
@@ -461,14 +461,17 @@ export const Espaco: Story = {
 
 const motionNames: Record<string, string> = { "duration-fast": "rápido", "duration-base": "base", "duration-slow": "lento" };
 
-/** Durações lidas de tokens/tokens.json (`motion.duration-*`); a amostra usa a variável `--gc-duration-*` do theme.css. */
+/**
+ * Durações de transição lidas de tokens/tokens.json (`motion.duration-fast`, `-base`, `-slow`); a amostra usa a
+ * variável `--gc-duration-*` do theme.css. `duration-pulse` fica de fora: é o ciclo do `animate-gc-pulse`, não transição.
+ */
 const durations = Object.entries(tokens.motion).flatMap(([k, v]) =>
-  v.$type === "duration" && typeof v.$value === "string" ? [{ k, value: v.$value, name: motionNames[k] ?? k }] : [],
+  k in motionNames && v.$type === "duration" && typeof v.$value === "string" ? [{ k, value: v.$value, name: motionNames[k] }] : [],
 );
 
 export const Movimento: Story = {
   render: () => (
-    <Section title="Movimento" note="200ms para hover e opacidade; 300–500ms ease-in-out para painéis e gavetas. Tudo cai para ~0ms com prefers-reduced-motion.">
+    <Section title="Movimento" note="200ms para hover e opacidade; 300–500ms ease-in-out para painéis e gavetas; 1600ms é o ciclo do pulso (Skeleton e carregamento do Button). Tudo cai para ~0ms com prefers-reduced-motion.">
       <div className="flex flex-wrap gap-10">
         {durations.map((m) => (
           <div key={m.k} className="group w-48 cursor-default">

@@ -4,7 +4,7 @@ import { Meta } from "@storybook/addon-docs/blocks";
 
 # DS-GoodCasting
 
-Design system da **Good Casting**: plataforma que conecta talentos, produtoras, agências, marcas e diretores de casting. Estrutura herdada do DS-Zara; identidade do brandbook (logotipo, Azul Tiffany); tipo: Bodoni Moda + Public Sans.
+Design system da **Good Casting**: plataforma que conecta talentos, produtoras, agências, marcas e diretores de casting. Identidade do brandbook (logotipo, Azul Tiffany); tipo: Bodoni Moda + Public Sans.
 
 > Good Casting. Uma plataforma. Mil oportunidades.
 
@@ -69,13 +69,19 @@ Vale para rótulos, mensagens, exemplos das stories e documentação.
 
 Requisitos: React 19 (`react` e `react-dom` `^19.0.0`) e, só se usar `theme.css`, Tailwind v4.
 
-O pacote é privado (não está no npm). Instale direto do GitHub; ainda não há tags, então use `#main` até existir a tag da versão:
+O pacote é privado (não está no npm). Cada versão sai como `.tgz` anexado à GitHub Release da tag `vX.Y.Z`, já com `dist/lib`; a instalação não roda script nem baixa devDependencies:
 
 ```powershell
-npm install github:KodatoAmee/DS-SAE-PROJETOS-Design-System-Files-DS-GOODCASTING#<tag-ou-branch>
+npm install https://github.com/KodatoAmee/DS-SAE-PROJETOS-Design-System-Files-DS-GOODCASTING/releases/download/v<versão>/ds-goodcasting-<versão>.tgz
 ```
 
-Na instalação, o npm roda o `prepare` do DS (`npm run build`), que gera `dist/lib`.
+No npm 12, a opção `allow-remote` passou a valer `none` por padrão e bloqueia dependência por URL. Libere com `allow-remote=root` (só as URLs declaradas no `package.json` do app), no `.npmrc` do app ou com `--allow-remote=root` no comando. Alternativa: guarde o `.tgz` em `vendor/` e instale como arquivo (`file:`; `allow-file` segue `all` no npm 12):
+
+```powershell
+npm install ./vendor/ds-goodcasting-<versão>.tgz
+```
+
+Instalação via git (`github:…`) não é suportada: o pacote viria sem `dist/lib`.
 
 ```tsx
 import "ds-goodcasting/styles.css";          // sem Tailwind no app
@@ -84,6 +90,8 @@ import { Button, Logo } from "ds-goodcasting";
 <Logo width={160} />
 <Button variant="brand">Completar perfil</Button>
 ```
+
+Em TypeScript com `noUncheckedSideEffectImports`, o `import "ds-goodcasting/styles.css"` dá erro TS2307 se o app não tiver tipos para CSS: adicione `declare module "*.css";` num `.d.ts` do app ou use os tipos `vite/client` (que já declaram `*.css`).
 
 Com Tailwind v4 no app, use o `theme.css` no lugar do `styles.css` (ele já importa o `tailwindcss`) e aponte o `@source` para os componentes, com caminho relativo ao arquivo CSS:
 

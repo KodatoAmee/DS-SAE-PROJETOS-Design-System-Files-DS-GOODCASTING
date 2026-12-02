@@ -1,13 +1,21 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { StatusBadge, candidacyStatus, type CandidacyStatus, type StatusTone } from "./StatusBadge";
 
+/**
+ * Só as chaves de status de `candidacyStatus`. No Storybook, o react-docgen-typescript injeta `displayName` e
+ * `__docgenInfo` no objeto (exportado do módulo do componente), e `Object.keys` os levaria ao select e à vitrine.
+ */
+const statusKeys = Object.entries(candidacyStatus)
+  .filter(([, v]) => typeof v === "object" && v !== null && "label" in v && "tone" in v)
+  .map(([k]) => k as CandidacyStatus);
+
 const meta = {
   title: "Conteúdo/StatusBadge",
   component: StatusBadge,
   tags: ["autodocs"],
   args: { status: "analise" },
   argTypes: {
-    status: { control: "select", options: Object.keys(candidacyStatus) },
+    status: { control: "select", options: statusKeys },
     tone: { control: "select", options: ["neutral", "brand", "info", "success", "warning", "danger"] },
     dot: { control: "boolean" },
     children: { control: "text" },
@@ -41,7 +49,7 @@ export const Candidatura: Story = {
   name: "Estados de candidatura",
   render: () => (
     <div className="flex flex-wrap gap-2">
-      {(Object.keys(candidacyStatus) as CandidacyStatus[]).map((s) => (
+      {statusKeys.map((s) => (
         <StatusBadge key={s} status={s} />
       ))}
     </div>

@@ -74,7 +74,7 @@ export const Tamanhos: Story = {
 export const EmTextoCorrido: Story = {
   name: "Em texto corrido",
   render: () => (
-    <p className="max-w-[480px] text-body font-normal">
+    <p className="max-w-120 text-body font-normal">
       Ao continuar, você aceita os{" "}
       <Link href="#" variant="underline">
         termos de uso

@@ -74,7 +74,7 @@ export function Logo({
   fetchPriority,
   ...rest
 }: LogoProps) {
-  // `isDevEnv` (src/lib/env.ts): `import.meta.env.DEV` no Storybook do DS; em quem consome, `process.env.NODE_ENV`
+  // `isDevEnv` (src/lib/env.ts): `import.meta.env.DEV` no Storybook do DS em `npm run dev`; em quem consome, `process.env.NODE_ENV`
   // substituído pelo bundler. Sem a guarda `typeof process`, que barrava o aviso onde `process` não existe no navegador.
   const warned = useRef(false);
   useEffect(() => {

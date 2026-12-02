@@ -63,7 +63,10 @@ export interface NumberStepperProps
   min?: number;
   /** Sem limite se ausente. */
   max?: number;
-  /** Padrão 1. */
+  /**
+   * Padrão 1. "+" e "−" somam ou subtraem `step` ao valor atual, sem encaixá-lo na grade `min + n × step`:
+   * com `step` 1, 0,5 vai a 1,5 e a −0,5 (limitado por `min`/`max`).
+   */
   step?: number;
   /** `s` = botões de 32px; `m` = 44px (toque). Padrão `s`. */
   size?: "s" | "m";
@@ -108,9 +111,20 @@ export function NumberStepper({
   const valueId = useId();
   const [current, setCurrent] = useControllableState(value, defaultValue ?? min, onValueChange);
   const clamp = (n: number) => Math.min(max ?? Number.POSITIVE_INFINITY, Math.max(min, n));
-  // Arredonda pelas casas de `step` e `min`: 0.1 + 0.2 dá 0.3, não 0.30000000000000004.
-  const places = Math.max(decimalPlaces(step), decimalPlaces(min));
-  const stepTo = (n: number) => setCurrent(clamp(Number(n.toFixed(places))));
+  // Arredonda pelas casas de `step`, `min`, `max` e do valor atual: 0.1 + 0.2 dá 0.3, não 0.30000000000000004, e um
+  // valor fora da grade não perde casas (1.5 + 1 dá 2.5, não 3). Teto de 20 casas: acima disso o `toLocaleString`
+  // abaixo lança RangeError (mínimo de casas maior que o máximo). `|| 0` troca o -0 (0.6 − 1 arredondado) por 0.
+  const places = Math.min(
+    20,
+    Math.max(
+      decimalPlaces(step),
+      decimalPlaces(min),
+      decimalPlaces(current),
+      max != null ? decimalPlaces(max) : 0,
+    ),
+  );
+  // Os botões somam ou subtraem `step` ao valor atual; não encaixam o valor na grade `min + n × step`.
+  const stepTo = (n: number) => setCurrent(clamp(Number(n.toFixed(places)) || 0));
   // Vírgula decimal (pt-BR) e casas fixas; inteiros saem como antes.
   const display = current.toLocaleString("pt-BR", {
     minimumFractionDigits: places,

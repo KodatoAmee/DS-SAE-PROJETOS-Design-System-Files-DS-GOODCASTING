@@ -25,6 +25,10 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      # O npm ci não gera mais o build da lib (o script é prepack): typecheck e build aqui, para um build
+      # quebrado aparecer já na main, e não só na tag.
+      - run: npm run typecheck
+      - run: npm run build
       - run: npm run build-storybook
       - uses: actions/upload-pages-artifact@v3
         with:

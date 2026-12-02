@@ -72,6 +72,8 @@ const meta = {
 - \`talents\` 2: 2 colunas, 4 no \`md\`, 5 no \`lg\`; espaço 12px entre colunas e 24px entre linhas.
 - \`talents\` 3: 3 colunas, 5 no \`md\`, 6 no \`lg\`; espaço 8px entre colunas e 16px entre linhas.
 
+Em \`castings\`, \`view\` só muda a grade a partir do \`md\`: abaixo dele, as três densidades dão 1 coluna. Esconda o \`ViewSelector\` abaixo do \`md\` (\`hidden md:inline-flex\`), como no padrão Timeline de castings. Em \`talents\`, abaixo do \`md\`, 1 e 2 dão 2 colunas e 3 dá 3.
+
 **Acessibilidade.** A lista anuncia o total de itens. Cada filho é embrulhado em \`<li>\` (um \`<li>\` passado como filho é mantido). Dê \`aria-label\` à lista ("Talentos", "Castings") quando houver mais de uma na página. A 320px não há rolagem horizontal: o cartão encolhe com a coluna (WCAG 1.4.10).
         `,
       },

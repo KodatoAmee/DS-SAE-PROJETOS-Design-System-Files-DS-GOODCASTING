@@ -1,8 +1,16 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { fn } from "storybook/test";
-import { candidacyStatus } from "../StatusBadge";
+import { candidacyStatus, type CandidacyStatus } from "../StatusBadge";
 import { CastingCard } from "./CastingCard";
+
+/**
+ * Só as chaves de status de `candidacyStatus`. No Storybook, o react-docgen-typescript injeta `displayName` e
+ * `__docgenInfo` no objeto, e `Object.keys` os levaria ao select.
+ */
+const statusKeys = Object.entries(candidacyStatus)
+  .filter(([, v]) => typeof v === "object" && v !== null && "label" in v && "tone" in v)
+  .map(([k]) => k as CandidacyStatus);
 
 const meta = {
   title: "Conteúdo/CastingCard",
@@ -21,7 +29,7 @@ const meta = {
     cover: { label: "Capa do casting" },
   },
   argTypes: {
-    status: { control: "select", options: Object.keys(candidacyStatus) },
+    status: { control: "select", options: statusKeys },
     titleAs: { control: "inline-radio", options: ["h2", "h3", "h4", "p"] },
     roles: { control: "number" },
     slots: { control: "number" },
@@ -30,7 +38,7 @@ const meta = {
   },
   decorators: [
     (Story) => (
-      <div className="max-w-[380px]">
+      <div className="max-w-95">
         <Story />
       </div>
     ),
@@ -48,7 +56,7 @@ const meta = {
 
 **Anatomia.** Moldura \`rounded-md\` (10px) com borda 1px \`line-subtle\` · capa 16:9 (\`MediaPlaceholder\` ou nó próprio) com os cantos de cima arredondados e os de baixo retos (\`rounded-b-none\`), colados ao corpo, com categoria e faixa "prazo expirado" · \`StatusBadge\` opcional · título 2 linhas · metadados · prazo + \`FeeLabel\` · "Seu personagem" opcional · coração opcional. No hover do cartão, sombra \`shadow-card\` e, se a capa tiver imagem, ela amplia 1,15× (200ms, \`ease-gc\`).
 
-**Acessibilidade.** \`<article>\` rotulado pelo título. Um único link, no título, estendido sobre o cartão com \`::after\`. O coração fica **fora** do link, com nome fixo "Salvar <título>" e o estado só em \`aria-pressed\` (o nome não muda quando salva: nome e estado trocando juntos confundem o leitor de tela). Salvo, o coração tem miolo Azul Tiffany (\`brand\`) e contorno \`brand-text\` (\`#057571\` no claro, porque o Tiffany sozinho some no branco); no escuro \`brand-text\` é o próprio Tiffany, então o coração fica Tiffany sólido de propósito (12,67:1 contra o fundo \`base/90\`). O anel de foco do coração é de dois tons, halo \`base\` de 2px com contorno \`brand-text\` por fora, e por isso aparece sobre qualquer foto. Prazo urgente usa texto vermelho **e** a frase do prazo (cor não é a única pista).
+**Acessibilidade.** \`<article>\` rotulado pelo título. Um único link, no título, estendido sobre o cartão com \`::after\`. O coração fica **fora** do link, com nome fixo \`Salvar <título>\` e o estado só em \`aria-pressed\` (o nome não muda quando salva: nome e estado trocando juntos confundem o leitor de tela). Salvo, o coração tem miolo Azul Tiffany (\`brand\`) e contorno \`brand-text\` (\`#057571\` no claro, porque o Tiffany sozinho some no branco); no escuro \`brand-text\` é o próprio Tiffany, então o coração fica Tiffany sólido de propósito (12,67:1 contra o fundo \`base/90\`). O anel de foco do coração é de dois tons, halo \`base\` de 2px com contorno \`brand-text\` por fora, e por isso aparece sobre qualquer foto. Prazo urgente usa texto vermelho **e** a frase do prazo (cor não é a única pista).
         `,
       },
     },

@@ -297,8 +297,8 @@ export function MenuDrawer({
           )}
         >
           {/* Fechar à direita da navegação, alinhado ao respiro lateral dos links. */}
-          {/* 26 px por pedido do Mario (fora da escala) */}
-          <div className="flex shrink-0 justify-end pr-5 pt-[26px] md:pr-10">
+          {/* 26px (`pt-6.5`): meio passo, fora da grade de 4px, por pedido de design. */}
+          <div className="flex shrink-0 justify-end pr-5 pt-6.5 md:pr-10">
             <button
               ref={closeRef}
               type="button"

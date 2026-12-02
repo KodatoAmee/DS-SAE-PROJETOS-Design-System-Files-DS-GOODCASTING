@@ -42,7 +42,7 @@ export interface CastingCardProps extends Omit<ComponentPropsWithoutRef<"article
 }
 
 /**
- * Cartão de casting da timeline do talento. Fonte: `TalentCastingCard` do goodcasting-app.
+ * Cartão de casting da timeline do talento. Fonte: `TalentCastingCard` do app anterior da Good Casting.
  */
 export function CastingCard({
   title,

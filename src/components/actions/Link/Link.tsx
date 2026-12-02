@@ -34,11 +34,11 @@ export const linkVariants = cva(
 let capsWarned = false;
 
 function warnCapsDeprecated() {
-  // `isDevEnv` (src/lib/env.ts): `import.meta.env.DEV` no Storybook do DS; em quem consome, `process.env.NODE_ENV`
+  // `isDevEnv` (src/lib/env.ts): `import.meta.env.DEV` no Storybook do DS em `npm run dev`; em quem consome, `process.env.NODE_ENV`
   // substituído pelo bundler. Sem a guarda `typeof process`, que barrava o aviso onde `process` não existe no navegador.
   if (capsWarned || !isDevEnv()) return;
   capsWarned = true;
-  console.warn('Link: a prop "caps" está depreciada e não tem efeito. Remova-a; ela sai na próxima versão com quebra de compatibilidade (em 0.x, uma minor).');
+  console.warn('Link: a prop "caps" está depreciada e não tem efeito. Remova-a; ela sai na 0.3.0.');
 }
 
 export interface LinkProps
@@ -48,9 +48,10 @@ export interface LinkProps
   /** Abre em nova janela (`target="_blank"`, `rel="noopener"`) e avisa leitores de tela. */
   external?: boolean;
   /**
-   * @deprecated Sem efeito: o link não usa caixa alta. Remova a prop; ela sai na próxima versão com quebra de compatibilidade (em 0.x, uma minor).
+   * @deprecated Sem efeito: o link não usa caixa alta. Remova a prop; ela sai na 0.3.0.
    * Em desenvolvimento, passar `caps` gera um aviso no console (uma vez por página), sem efeito visual: no Storybook
-   * do DS e, em quem consome, quando o bundler define `process.env.NODE_ENV` com valor diferente de `"production"`.
+   * do DS em `npm run dev` (o Storybook estático publicado não avisa) e, em quem consome, quando o bundler define
+   * `process.env.NODE_ENV` com valor diferente de `"production"`.
    * Se o bundler não define `process.env.NODE_ENV`, o aviso não aparece.
    */
   caps?: boolean | null;
