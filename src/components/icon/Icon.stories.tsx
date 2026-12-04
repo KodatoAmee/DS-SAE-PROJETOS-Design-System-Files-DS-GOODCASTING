@@ -1,5 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Icon, circumIconNames, iconNames } from "./Icon";
+import { Icon, circumIconNames, iconNames, type IconName } from "./Icon";
+
+/** Logos de marca que estão em `iconNames`: contados à parte dos semânticos na descrição. */
+const logosDeMarca: readonly IconName[] = ["facebook", "instagram", "tiktok", "google", "apple"];
+const totalSemanticos = iconNames.filter((n) => !logosDeMarca.includes(n)).length;
 
 const meta = {
   title: "Conteúdo/Icon",
@@ -16,11 +20,11 @@ const meta = {
     docs: {
       description: {
         component: `
-**O que é.** Ícone de traço fino do React Icons: Circum Icons (\`react-icons/ci\`) e, onde ele não tem par sem moldura, Phosphor Light (\`react-icons/pi\`). ${iconNames.length} nomes semânticos do DS (\`search\`, \`close\`, \`chevron-down\`…) e os ${circumIconNames.length} do Circum Icons com prefixo \`ci-\` (ex.: \`ci-bag-1\`).
+**O que é.** Ícone de traço fino do React Icons: Circum Icons (\`react-icons/ci\`) e, onde ele não tem par sem moldura, Phosphor Light (\`react-icons/pi\`). ${totalSemanticos} nomes semânticos do DS (\`search\`, \`close\`, \`chevron-down\`…), ${logosDeMarca.length} logos de marca (${logosDeMarca.map((n) => `\`${n}\``).join(", ")}), também do Phosphor Light, e os ${circumIconNames.length} do Circum Icons com prefixo \`ci-\` (ex.: \`ci-bag-1\`).
 
 **Quando usar.** Reforçar um rótulo (ícone ao lado do texto), compor botões e campos, marcar metadados (data, local, horário). Nos componentes do DS use os nomes semânticos; \`ci-…\` só para o que o conjunto semântico não cobre.
 
-**Quando não usar.** Não é botão: para ação só com ícone use \`IconButton\`. Não substitui o logotipo nem o monograma (use \`Logo\` e \`Monogram\`). Não use ícone como único sinal de estado (erro, sucesso) sem texto ao lado.
+**Quando não usar.** Não é botão: para ação só com ícone use \`IconButton\`. Não substitui o logotipo nem o monograma (use \`Logo\` e \`Monogram\`). Não use ícone como único sinal de estado (erro, sucesso) sem texto ao lado. Logos de marca só em login social e links de redes, sempre monocromáticos, na cor do texto: nunca com as cores das marcas.
 
 **Anatomia.** Um \`<svg>\` quadrado de \`size\` px (20 por padrão), traço fino, cor herdada do texto (\`currentColor\`): pinte com \`text-*\` no pai ou em \`className\`. Não encolhe em linha flexível (\`shrink-0\`).
 

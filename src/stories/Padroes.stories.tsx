@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Monogram } from "../components/brand";
 import {
   Accordion,
@@ -388,6 +388,91 @@ export const CompletarPerfil: Story = {
   ),
 };
 
+const redesSociais = [
+  { icon: "facebook", nome: "Facebook" },
+  { icon: "instagram", nome: "Instagram" },
+  { icon: "google", nome: "Google" },
+] as const;
+
+/**
+ * Tela Entrar-redes, em português de Portugal (`lang="pt-PT"` no `main`). A ordem dos elementos segue a referência Tock
+ * no Mobbin: primeiro as redes sociais, depois "ou", depois e-mail e palavra-passe (D-42). O visual é o do DS.
+ */
+function TelaEntrarRedes() {
+  // O id vem de `useId` para não se repetir se a tela for montada mais de uma vez.
+  const palavraPasseId = useId();
+  const [palavraPasseVisivel, setPalavraPasseVisivel] = useState(false);
+  return (
+    <main lang="pt-PT" className="mx-auto mt-10 max-w-99.5">
+      <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
+        <Monogram width={120} className="mx-auto" />
+        <h1 className="pt-4 text-center font-display text-heading">Iniciar sessão na Good Casting</h1>
+        {/* Um botão por rede, com ícone e nome, na largura da coluna, com 10px entre eles (D-42). 40px de altura (tamanho
+            s), a altura dos botões de rede desde a D-37. Hover e pressionado com fundo Azul Tiffany 30% e borda Tiffany,
+            só nesta tela; em repouso a borda segue `line`, e a variante secondary do DS segue com fundo a 20% (D-40).
+            type="button": não envia o form. */}
+        <div className="space-y-2.5">
+          {redesSociais.map(({ icon, nome }) => (
+            <Button
+              key={icon}
+              type="button"
+              variant="secondary"
+              size="s"
+              fullWidth
+              iconStart={icon}
+              className="hover:border-brand hover:bg-brand/30 active:border-brand active:bg-brand/30"
+            >
+              Continuar com {nome}
+            </Button>
+          ))}
+        </div>
+        {/* "ou" entre duas linhas separa as redes do e-mail. As linhas são decorativas e saem da árvore de acessibilidade. */}
+        <div className="flex items-center gap-3">
+          <Divider decorative className="w-auto flex-1" />
+          <span className="text-label text-content-mid">ou</span>
+          <Divider decorative className="w-auto flex-1" />
+        </div>
+        <TextField label="E-mail" type="email" placeholder="Introduza o seu e-mail" autoComplete="email" />
+        {/* O botão Mostrar/Ocultar vem por `endAdornment` para o nome acessível dizer "palavra-passe" (o padrão do
+            TextField diz "senha"). A recuperação fica logo abaixo do campo, alinhada à esquerda, como no Tock. */}
+        <div className="space-y-2">
+          <TextField
+            id={palavraPasseId}
+            label="Palavra-passe"
+            type={palavraPasseVisivel ? "text" : "password"}
+            autoComplete="current-password"
+            endAdornment={
+              <TextField.AdornmentButton
+                onClick={() => setPalavraPasseVisivel((v) => !v)}
+                aria-label={palavraPasseVisivel ? "Ocultar palavra-passe" : "Mostrar palavra-passe"}
+                aria-controls={palavraPasseId}
+              >
+                {palavraPasseVisivel ? "Ocultar" : "Mostrar"}
+              </TextField.AdornmentButton>
+            }
+          />
+          <Link href="#" className="inline-block">
+            Esqueceu-se da palavra-passe?
+          </Link>
+        </div>
+        <Button type="submit" fullWidth size="l">
+          Iniciar sessão
+        </Button>
+        {/* text-body: o mesmo tamanho do Link (size="body", o padrão para link dentro de texto). */}
+        <p className="text-center text-body">
+          Ainda não tem conta?{" "}
+          <Link href="#" variant="underline">
+            Criar perfil
+          </Link>
+        </p>
+        <p className="pt-10 text-label text-content-mid">
+          Ao continuar, aceita os termos de utilização e a política de privacidade.
+        </p>
+      </form>
+    </main>
+  );
+}
+
 export const Entrar: Story = {
   name: "Entrar",
   parameters: { layout: "padded" },
@@ -414,4 +499,10 @@ export const Entrar: Story = {
       </form>
     </main>
   ),
+};
+
+export const EntrarRedes: Story = {
+  name: "Entrar-redes",
+  parameters: { layout: "padded" },
+  render: () => <TelaEntrarRedes />,
 };

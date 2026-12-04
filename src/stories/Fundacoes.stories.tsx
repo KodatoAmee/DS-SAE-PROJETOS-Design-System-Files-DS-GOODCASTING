@@ -508,7 +508,7 @@ export const Grade: Story = {
 
 export const Iconografia: Story = {
   render: () => (
-    <Section title="Iconografia" note="React Icons em traço fino: Circum Icons (`react-icons/ci`) e, onde ele não tem par sem moldura, Phosphor Light (`react-icons/pi`). 20px por padrão. Decorativo por padrão; passe `label` quando o ícone for o único rótulo.">
+    <Section title="Iconografia" note="React Icons em traço fino: Circum Icons (`react-icons/ci`) e, onde ele não tem par sem moldura, Phosphor Light (`react-icons/pi`), que dá também os logos de marca, só para login social e links de redes, sempre monocromáticos. 20px por padrão. Decorativo por padrão; passe `label` quando o ícone for o único rótulo.">
       <div className="grid grid-cols-3 gap-6 md:grid-cols-6">
         {iconNames.map((n) => (
           <div key={n} className="flex flex-col items-center gap-2 border border-line-subtle py-6">
